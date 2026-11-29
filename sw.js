@@ -1,5 +1,5 @@
-// Service Worker for MB-500 Offline Quiz Tool - v26 (Fix Q79 hotspot & re-translate 199 line-broken JA questions)
-const CACHE_NAME = 'mb500-cache-v26';
+// Service Worker for MB-500 Offline Quiz Tool - v27 (Translate Hotspot Dropdown Options)
+const CACHE_NAME = 'mb500-cache-v27';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',

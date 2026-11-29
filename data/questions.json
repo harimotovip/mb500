@@ -373,7 +373,13 @@
           "Trace Parser",
           "SQL Profiler"
         ],
-        "answer": "LCS Environment Monitoring tool"
+        "answer": "LCS Environment Monitoring tool",
+        "options_ja": [
+          "LCS 環境監視ツール",
+          "Fiddler",
+          "Trace Parser",
+          "SQL Profiler"
+        ]
       },
       {
         "box_id": 2,
@@ -385,7 +391,13 @@
           "Trace Parser",
           "SQL Profiler"
         ],
-        "answer": "Trace Parser"
+        "answer": "Trace Parser",
+        "options_ja": [
+          "LCS 環境監視ツール",
+          "Fiddler",
+          "Trace Parser",
+          "SQL Profiler"
+        ]
       },
       {
         "box_id": 3,
@@ -397,7 +409,13 @@
           "Trace Parser",
           "SQL Profiler"
         ],
-        "answer": "SQL Profiler"
+        "answer": "SQL Profiler",
+        "options_ja": [
+          "LCS 環境監視ツール",
+          "Fiddler",
+          "Trace Parser",
+          "SQL Profiler"
+        ]
       }
     ]
   },
@@ -639,7 +657,13 @@
           "packRangeAndSortOrder",
           "mergeFilters"
         ],
-        "answer": "range"
+        "answer": "range",
+        "options_ja": [
+          "addRangesFromKeyData",
+          "range",
+          "packRangeAndSortOrder",
+          "mergeFilters"
+        ]
       },
       {
         "box_id": 2,
@@ -651,7 +675,13 @@
           "dateRange",
           "monthRange"
         ],
-        "answer": "dateRange"
+        "answer": "dateRange",
+        "options_ja": [
+          "lessThanDate",
+          "currentDate",
+          "dateRange",
+          "monthRange"
+        ]
       },
       {
         "box_id": 3,
@@ -663,7 +693,13 @@
           "Wholesales*",
           "*Wholesales*"
         ],
-        "answer": "*Wholesales*"
+        "answer": "*Wholesales*",
+        "options_ja": [
+          "*Wholesales",
+          "..Wholesales",
+          "Wholesales*",
+          "*Wholesales*"
+        ]
       }
     ]
   },
@@ -2838,7 +2874,13 @@
           "Dashboard",
           "Self-service BI"
         ],
-        "answer": "Tile"
+        "answer": "Tile",
+        "options_ja": [
+          "Tile",
+          "Enumeration",
+          "Dashboard",
+          "セルフサービス BI"
+        ]
       },
       {
         "box_id": 2,
@@ -2850,7 +2892,13 @@
           "Self-service BI",
           "Embedded BI"
         ],
-        "answer": "Dashboard"
+        "answer": "Dashboard",
+        "options_ja": [
+          "Tile",
+          "Dashboard",
+          "セルフサービス BI",
+          "組み込み BI"
+        ]
       },
       {
         "box_id": 3,
@@ -2862,7 +2910,13 @@
           "Contextual BI",
           "Self-service BI"
         ],
-        "answer": "Self-service BI"
+        "answer": "Self-service BI",
+        "options_ja": [
+          "Tile",
+          "Dashboard",
+          "コンテキスト BI",
+          "セルフサービス BI"
+        ]
       }
     ]
   },
@@ -3807,7 +3861,12 @@
           "Production control",
           "Accounts payable"
         ],
-        "answer": "Procurement and Sourcing"
+        "answer": "Procurement and Sourcing",
+        "options_ja": [
+          "調達とソーシング",
+          "製造管理",
+          "買掛金管理"
+        ]
       },
       {
         "box_id": 2,
@@ -3817,7 +3876,11 @@
           "PurchTableListPage",
           "SalesTableListPage"
         ],
-        "answer": "PurchTableListPage"
+        "answer": "PurchTableListPage",
+        "options_ja": [
+          "PurchTableListPage",
+          "SalesTableListPage"
+        ]
       }
     ],
     "case_summary": {
@@ -4228,7 +4291,12 @@
           "Select LCS project and then Solution Management.",
           "Select LCS project and then Asset library."
         ],
-        "answer": "Select LCS project and then Issue Search."
+        "answer": "Select LCS project and then Issue Search.",
+        "options_ja": [
+          "LCS プロジェクトを選択し、[問題の検索] を選択します。",
+          "LCS プロジェクトを選択し、[ソリューション管理] を選択します。",
+          "LCS プロジェクトを選択し、[資産ライブラリ] を選択します。"
+        ]
       },
       {
         "box_id": 2,
@@ -4239,7 +4307,12 @@
           "Select LCS project, Asset library, and then Solution package.",
           "Select LCS project, Asset library, and then NuGet packages."
         ],
-        "answer": "Select LCS project, Asset library, and then Software deployable package."
+        "answer": "Select LCS project, Asset library, and then Software deployable package.",
+        "options_ja": [
+          "LCS プロジェクト、[資産ライブラリ]、[ソフトウェア配置可能パッケージ] の順に選択します。",
+          "LCS プロジェクト、[資産ライブラリ]、[ソリューション パッケージ] の順に選択します。",
+          "LCS プロジェクト、[資産ライブラリ]、[NuGet パッケージ] の順に選択します。"
+        ]
       },
       {
         "box_id": 3,
@@ -4251,7 +4324,13 @@
           "Select LCS project and then Asset library.",
           "Select LCS project and then Code upgrade."
         ],
-        "answer": "Select Maintain and then Apply updates."
+        "answer": "Select Maintain and then Apply updates.",
+        "options_ja": [
+          "[メンテナンス]、[更新プログラムの適用] の順に選択します。",
+          "「メンテナンス」を選択し、「パッケージの検証」を選択します。",
+          "LCS プロジェクトを選択し、[資産ライブラリ] を選択します。",
+          "LCS プロジェクトを選択し、[コード アップグレード] を選択します。"
+        ]
       }
     ]
   },
@@ -4599,7 +4678,12 @@
           "Export the Visual Studio project as an axpp file.",
           "Export the Visual Studio solution as a file."
         ],
-        "answer": "Build the code in a DevOps pipeline."
+        "answer": "Build the code in a DevOps pipeline.",
+        "options_ja": [
+          "DevOps パイプラインでコードをビルドする。",
+          "Visual Studio プロジェクトを axpp ファイルとしてエクスポートします。",
+          "Visual Studio ソリューションをファイルとしてエクスポートします。"
+        ]
       },
       {
         "box_id": 2,
@@ -4610,7 +4694,12 @@
           "Work items",
           "Solution management"
         ],
-        "answer": "Asset library"
+        "answer": "Asset library",
+        "options_ja": [
+          "資産ライブラリ",
+          "作業項目",
+          "ソリューション管理"
+        ]
       },
       {
         "box_id": 3,
@@ -4622,7 +4711,13 @@
           "Select LCS project and then Business process modeler.",
           "Select LCS project and then Code upgrade."
         ],
-        "answer": "Select Maintain and then Apply updates."
+        "answer": "Select Maintain and then Apply updates.",
+        "options_ja": [
+          "[メンテナンス]、[更新プログラムの適用] の順に選択します。",
+          "[メンテナンス]、[アップグレード] の順に選択します。",
+          "LCS プロジェクトを選択し、[ビジネス プロセス モデラー] を選択します。",
+          "LCS プロジェクトを選択し、[コード アップグレード] を選択します。"
+        ]
       }
     ]
   },
@@ -5318,7 +5413,13 @@
           "Export the model from the Application Object Tree (AOT)",
           "Export the project and create an axpp file"
         ],
-        "answer": "Create a deployment package from the model"
+        "answer": "Create a deployment package from the model",
+        "options_ja": [
+          "モデルから配置可能パッケージを作成する",
+          "管理ソリューションとして拡張機能を作成する",
+          "アプリケーション オブジェクト ツリー (AOT) からモデルをエクスポートします",
+          "プロジェクトをエクスポートして axpp ファイルを作成します"
+        ]
       },
       {
         "box_id": 2,
@@ -5330,7 +5431,13 @@
           "Import the extension to Azure Data Lake",
           "Upload the extension into the Lifecycle Services Asset library"
         ],
-        "answer": "Apply the update to the environment in Lifecycle Services"
+        "answer": "Apply the update to the environment in Lifecycle Services",
+        "options_ja": [
+          "Lifecycle Services で環境に更新プログラムを適用する",
+          "拡張機能を管理ソリューションとしてインポートします",
+          "拡張機能を Azure Data Lake にインポートします",
+          "拡張機能を Lifecycle Services の資産ライブラリにアップロードする"
+        ]
       }
     ]
   },
@@ -5455,7 +5562,11 @@
           "Main",
           "Dev"
         ],
-        "answer": "Main"
+        "answer": "Main",
+        "options_ja": [
+          "Main",
+          "Dev"
+        ]
       },
       {
         "box_id": 2,
@@ -5465,7 +5576,11 @@
           "Dev",
           "Main"
         ],
-        "answer": "Dev"
+        "answer": "Dev",
+        "options_ja": [
+          "Dev",
+          "Main"
+        ]
       },
       {
         "box_id": 3,
@@ -5475,7 +5590,11 @@
           "Main",
           "Dev"
         ],
-        "answer": "Main"
+        "answer": "Main",
+        "options_ja": [
+          "Main",
+          "Dev"
+        ]
       }
     ]
   },
@@ -5612,7 +5731,12 @@
           "type:table method name:insert?",
           "type:tables method name:insert"
         ],
-        "answer": "type:table,method name:insert"
+        "answer": "type:table,method name:insert",
+        "options_ja": [
+          "type:table,method name:insert",
+          "type:table method name:insert?",
+          "type:tables method name:insert"
+        ]
       },
       {
         "box_id": 2,
@@ -5623,7 +5747,12 @@
           "type:form like ccount",
           "type:forms like ccount"
         ],
-        "answer": "type:form ccount"
+        "answer": "type:form ccount",
+        "options_ja": [
+          "type:form ccount",
+          "type:form like ccount",
+          "type:forms like ccount"
+        ]
       }
     ]
   },
@@ -5836,7 +5965,13 @@
           "Get latest version",
           "Source Control Annotate"
         ],
-        "answer": "Add files to source control"
+        "answer": "Add files to source control",
+        "options_ja": [
+          "ソース管理にファイルを追加する",
+          "編集のためにチェックアウトする",
+          "最新バージョンを取得",
+          "ソース管理の注釈"
+        ]
       },
       {
         "box_id": 2,
@@ -5847,7 +5982,12 @@
           "Work Items",
           "Source Control Explorer"
         ],
-        "answer": "Pending Changes"
+        "answer": "Pending Changes",
+        "options_ja": [
+          "保留中の変更",
+          "作業項目",
+          "ソース管理エクスプローラー"
+        ]
       }
     ]
   },
@@ -8202,7 +8342,13 @@
           "Create a new enumeration that extends SalesStatus.",
           "Duplicate SalesStatus and add an element."
         ],
-        "answer": "Create an extension of SalesStatus."
+        "answer": "Create an extension of SalesStatus.",
+        "options_ja": [
+          "SalesStatus の拡張を作成する。",
+          "SalesStatus のオーバーレイを作成する。",
+          "SalesStatus を拡張する新しい列挙型を作成する。",
+          "SalesStatus を複製して要素を追加する。"
+        ]
       },
       {
         "box_id": 2,
@@ -8214,7 +8360,13 @@
           "NewSalesStatus:InTransit",
           "SalesTable.SalesStatus"
         ],
-        "answer": "SalesStatus: InTransit"
+        "answer": "SalesStatus: InTransit",
+        "options_ja": [
+          "SalesStatus: InTransit",
+          "SalesStatus.Extension::InTransit",
+          "NewSalesStatus:InTransit",
+          "SalesTable.SalesStatus"
+        ]
       }
     ]
   },
@@ -8645,7 +8797,11 @@
           "true",
           "false"
         ],
-        "answer": "true"
+        "answer": "true",
+        "options_ja": [
+          "true",
+          "false"
+        ]
       },
       {
         "box_id": 2,
@@ -8655,7 +8811,11 @@
           "true",
           "false"
         ],
-        "answer": "false"
+        "answer": "false",
+        "options_ja": [
+          "true",
+          "false"
+        ]
       },
       {
         "box_id": 3,
@@ -8665,7 +8825,11 @@
           "true",
           "false"
         ],
-        "answer": "false"
+        "answer": "false",
+        "options_ja": [
+          "true",
+          "false"
+        ]
       },
       {
         "box_id": 4,
@@ -8675,7 +8839,11 @@
           "true",
           "false"
         ],
-        "answer": "false"
+        "answer": "false",
+        "options_ja": [
+          "true",
+          "false"
+        ]
       }
     ]
   },
@@ -10309,7 +10477,13 @@
           "Create a new enum extension.",
           "Create an option set."
         ],
-        "answer": "Create a new enum base data type."
+        "answer": "Create a new enum base data type.",
+        "options_ja": [
+          "新しい enum 基本データ型を作成する。",
+          "複合エンティティを作成する。",
+          "新しい enum 拡張を作成する。",
+          "オプション セットを作成する。"
+        ]
       },
       {
         "box_id": 2,
@@ -10320,7 +10494,12 @@
           "Create an aggregate data entity.",
           "Create an enum extension."
         ],
-        "answer": "Create a table extension."
+        "answer": "Create a table extension.",
+        "options_ja": [
+          "テーブル拡張を作成する。",
+          "集計データ エンティティを作成する。",
+          "enum 拡張を作成する。"
+        ]
       },
       {
         "box_id": 3,
@@ -10331,7 +10510,12 @@
           "Use a relationship.",
           "Use an index."
         ],
-        "answer": "Use a field group"
+        "answer": "Use a field group",
+        "options_ja": [
+          "フィールド グループを使用する",
+          "リレーションシップを使用する。",
+          "インデックスを使用する。"
+        ]
       }
     ]
   },
@@ -11813,7 +11997,11 @@
           "Computed",
           "Virtual"
         ],
-        "answer": "Computed"
+        "answer": "Computed",
+        "options_ja": [
+          "Computed",
+          "Virtual"
+        ]
       },
       {
         "box_id": 2,
@@ -11823,7 +12011,11 @@
           "Virtual",
           "Computed"
         ],
-        "answer": "Virtual"
+        "answer": "Virtual",
+        "options_ja": [
+          "Virtual",
+          "Computed"
+        ]
       },
       {
         "box_id": 3,
@@ -11833,7 +12025,11 @@
           "Computed",
           "Virtual"
         ],
-        "answer": "Computed"
+        "answer": "Computed",
+        "options_ja": [
+          "Computed",
+          "Virtual"
+        ]
       },
       {
         "box_id": 4,
@@ -11843,7 +12039,11 @@
           "Virtual",
           "Computed"
         ],
-        "answer": "Virtual"
+        "answer": "Virtual",
+        "options_ja": [
+          "Virtual",
+          "Computed"
+        ]
       }
     ]
   },
@@ -13662,7 +13862,11 @@
           "itemId;",
           "onhand;"
         ],
-        "answer": "itemId;"
+        "answer": "itemId;",
+        "options_ja": [
+          "itemId;",
+          "onhand;"
+        ]
       },
       {
         "box_id": 3,
@@ -13672,7 +13876,11 @@
           "itemId;",
           "onhand;"
         ],
-        "answer": "itemId;"
+        "answer": "itemId;",
+        "options_ja": [
+          "itemId;",
+          "onhand;"
+        ]
       },
       {
         "box_id": 4,
@@ -13684,7 +13892,13 @@
           "= itemId",
           "_itemId"
         ],
-        "answer": "itemId;"
+        "answer": "itemId;",
+        "options_ja": [
+          "itemId;",
+          "onhand;",
+          "= itemId",
+          "_itemId"
+        ]
       },
       {
         "box_id": 5,
@@ -13694,7 +13908,11 @@
           "= itemId",
           "_itemId"
         ],
-        "answer": "= itemId"
+        "answer": "= itemId",
+        "options_ja": [
+          "= itemId",
+          "_itemId"
+        ]
       }
     ]
   },
@@ -15651,7 +15869,11 @@
           "Yes",
           "No"
         ],
-        "answer": "No"
+        "answer": "No",
+        "options_ja": [
+          "Yes",
+          "No"
+        ]
       },
       {
         "box_id": 2,
@@ -15661,7 +15883,11 @@
           "Yes",
           "No"
         ],
-        "answer": "Yes"
+        "answer": "Yes",
+        "options_ja": [
+          "Yes",
+          "No"
+        ]
       }
     ]
   },
@@ -16193,7 +16419,12 @@
           "SID1234-Updated",
           "SID1234 SID1234-Updated"
         ],
-        "answer": "SID1234"
+        "answer": "SID1234",
+        "options_ja": [
+          "SID1234",
+          "SID1234-Updated",
+          "SID1234 SID1234-Updated"
+        ]
       },
       {
         "box_id": 2,
@@ -16204,7 +16435,12 @@
           "10",
           "15"
         ],
-        "answer": "5"
+        "answer": "5",
+        "options_ja": [
+          "5",
+          "10",
+          "15"
+        ]
       }
     ]
   },
@@ -16642,7 +16878,11 @@
           "Yes",
           "No"
         ],
-        "answer": "Yes"
+        "answer": "Yes",
+        "options_ja": [
+          "Yes",
+          "No"
+        ]
       },
       {
         "box_id": 3,
@@ -16652,7 +16892,11 @@
           "Yes",
           "No"
         ],
-        "answer": "Yes"
+        "answer": "Yes",
+        "options_ja": [
+          "Yes",
+          "No"
+        ]
       },
       {
         "box_id": 4,
@@ -16662,7 +16906,11 @@
           "Yes",
           "No"
         ],
-        "answer": "No"
+        "answer": "No",
+        "options_ja": [
+          "Yes",
+          "No"
+        ]
       }
     ]
   },
@@ -16829,7 +17077,12 @@
           "One, Two, Five",
           "One, Three, Four, Five"
         ],
-        "answer": "One, Two, Four, Five"
+        "answer": "One, Two, Four, Five",
+        "options_ja": [
+          "1、2、4、5",
+          "1、2、5",
+          "1、3、4、5"
+        ]
       },
       {
         "box_id": 2,
@@ -16840,7 +17093,12 @@
           "One, Four, Five",
           "One, Two, Four, Five"
         ],
-        "answer": "One, Three, Four, Five"
+        "answer": "One, Three, Four, Five",
+        "options_ja": [
+          "1、3、4、5",
+          "1、4、5",
+          "1、2、4、5"
+        ]
       },
       {
         "box_id": 3,
@@ -16851,7 +17109,12 @@
           "One, Three",
           "One, Three, Four, Five"
         ],
-        "answer": "One, Three, Four"
+        "answer": "One, Three, Four",
+        "options_ja": [
+          "1、3、4",
+          "1、3",
+          "1、3、4、5"
+        ]
       },
       {
         "box_id": 4,
@@ -16862,7 +17125,12 @@
           "One, Three, One, Two, Four, Five",
           "One, Three, Four, One, Two, Four, Five"
         ],
-        "answer": "One, Two, Four, Five"
+        "answer": "One, Two, Four, Five",
+        "options_ja": [
+          "1、2、4、5",
+          "1、3、1、2、4、5",
+          "1、3、4、1、2、4、5"
+        ]
       }
     ]
   },
@@ -16967,7 +17235,11 @@
           "Yes",
           "No"
         ],
-        "answer": "Yes"
+        "answer": "Yes",
+        "options_ja": [
+          "Yes",
+          "No"
+        ]
       },
       {
         "box_id": 2,
@@ -16977,7 +17249,11 @@
           "Yes",
           "No"
         ],
-        "answer": "No"
+        "answer": "No",
+        "options_ja": [
+          "Yes",
+          "No"
+        ]
       }
     ]
   },
@@ -17215,7 +17491,11 @@
           "[ExtensionOf(classStr(UnitConv))]",
           "[ExtensionOf(tableStr(UnitConv))]"
         ],
-        "answer": "[ExtensionOf(classStr(UnitConv))]"
+        "answer": "[ExtensionOf(classStr(UnitConv))]",
+        "options_ja": [
+          "[ExtensionOf(classStr(UnitConv))]",
+          "[ExtensionOf(tableStr(UnitConv))]"
+        ]
       },
       {
         "box_id": 2,
@@ -17226,7 +17506,12 @@
           "final class UnitConv_MyExtension",
           "static class UnitConvMy_Extension"
         ],
-        "answer": "final class CustUnitConv_Extension"
+        "answer": "final class CustUnitConv_Extension",
+        "options_ja": [
+          "final class CustUnitConv_Extension",
+          "final class UnitConv_MyExtension",
+          "static class UnitConvMy_Extension"
+        ]
       }
     ]
   },
@@ -17774,7 +18059,13 @@
           "static class WebShopOrderValidationsMy_Extension",
           "class WebShopOrderValidations_Extension"
         ],
-        "answer": "final class WebShopOrderVal_Extension"
+        "answer": "final class WebShopOrderVal_Extension",
+        "options_ja": [
+          "final class WebShopOrderVal_Extension",
+          "final class WebShopOrderValidations_MyExtension",
+          "static class WebShopOrderValidationsMy_Extension",
+          "class WebShopOrderValidations_Extension"
+        ]
       },
       {
         "box_id": 2,
@@ -17786,7 +18077,13 @@
           "public static int checkQtyValue(int Qty)",
           "public static void checkQtyValue(int Qty = 0)"
         ],
-        "answer": "public static void checkQtyValue(int Qty)"
+        "answer": "public static void checkQtyValue(int Qty)",
+        "options_ja": [
+          "public static void checkQtyValue(int Qty)",
+          "public void checkQtyValue(int Qty)",
+          "public static int checkQtyValue(int Qty)",
+          "public static void checkQtyValue(int Qty = 0)"
+        ]
       }
     ]
   },
@@ -17932,7 +18229,11 @@
           "Yes",
           "No"
         ],
-        "answer": "No"
+        "answer": "No",
+        "options_ja": [
+          "Yes",
+          "No"
+        ]
       },
       {
         "box_id": 2,
@@ -17942,7 +18243,11 @@
           "Yes",
           "No"
         ],
-        "answer": "Yes"
+        "answer": "Yes",
+        "options_ja": [
+          "Yes",
+          "No"
+        ]
       },
       {
         "box_id": 3,
@@ -17952,7 +18257,11 @@
           "Yes",
           "No"
         ],
-        "answer": "No"
+        "answer": "No",
+        "options_ja": [
+          "Yes",
+          "No"
+        ]
       }
     ]
   },
@@ -18329,7 +18638,12 @@
           "One, Two, Five",
           "One, Three, Four, Five"
         ],
-        "answer": "One, Two, Four, Five"
+        "answer": "One, Two, Four, Five",
+        "options_ja": [
+          "1、2、4、5",
+          "1、2、5",
+          "1、3、4、5"
+        ]
       },
       {
         "box_id": 2,
@@ -18340,7 +18654,12 @@
           "One, Four, Five",
           "One, Two, Four, Five"
         ],
-        "answer": "One, Three, Four, Five"
+        "answer": "One, Three, Four, Five",
+        "options_ja": [
+          "1、3、4、5",
+          "1、4、5",
+          "1、2、4、5"
+        ]
       }
     ]
   },
@@ -18555,7 +18874,11 @@
           "Yes",
           "No"
         ],
-        "answer": "Yes"
+        "answer": "Yes",
+        "options_ja": [
+          "Yes",
+          "No"
+        ]
       }
     ]
   },
@@ -19754,7 +20077,11 @@
           "Yes",
           "No"
         ],
-        "answer": "Yes"
+        "answer": "Yes",
+        "options_ja": [
+          "Yes",
+          "No"
+        ]
       },
       {
         "box_id": 2,
@@ -19764,7 +20091,11 @@
           "Yes",
           "No"
         ],
-        "answer": "No"
+        "answer": "No",
+        "options_ja": [
+          "Yes",
+          "No"
+        ]
       }
     ]
   },
@@ -22068,7 +22399,11 @@
           "SysExtensionIAttribute",
           "SysExtensionISearchStrategy"
         ],
-        "answer": "SysExtensionIAttribute"
+        "answer": "SysExtensionIAttribute",
+        "options_ja": [
+          "SysExtensionIAttribute",
+          "SysExtensionISearchStrategy"
+        ]
       },
       {
         "box_id": 3,
@@ -22079,7 +22414,12 @@
           "Protected",
           "Private"
         ],
-        "answer": "Abstract"
+        "answer": "Abstract",
+        "options_ja": [
+          "Abstract",
+          "Protected",
+          "Private"
+        ]
       }
     ],
     "case_summary": {
@@ -22747,7 +23087,11 @@
           "where salesline.SalesId == _salesId",
           "where salesline.SalesId = _salesId"
         ],
-        "answer": "where salesline.SalesId == _salesId"
+        "answer": "where salesline.SalesId == _salesId",
+        "options_ja": [
+          "where salesline.SalesId == _salesId",
+          "where salesline.SalesId = _salesId"
+        ]
       },
       {
         "box_id": 2,
@@ -22757,7 +23101,11 @@
           "totalAmount += salesline.LineAmount;",
           "totalAmount = salesline.LineAmount;"
         ],
-        "answer": "totalAmount += salesline.LineAmount;"
+        "answer": "totalAmount += salesline.LineAmount;",
+        "options_ja": [
+          "totalAmount += salesline.LineAmount;",
+          "totalAmount = salesline.LineAmount;"
+        ]
       }
     ]
   },
@@ -22837,7 +23185,12 @@
           "var operation = new SysOperationController();",
           "var operation = new SysOperationServiceController();"
         ],
-        "answer": "var operation = new CustomServiceController();"
+        "answer": "var operation = new CustomServiceController();",
+        "options_ja": [
+          "var operation = new CustomServiceController();",
+          "var operation = new SysOperationController();",
+          "var operation = new SysOperationServiceController();"
+        ]
       },
       {
         "box_id": 2,
@@ -22848,7 +23201,12 @@
           "operation.doBatch();",
           "operation.startOperation();"
         ],
-        "answer": "operation.startOperation();"
+        "answer": "operation.startOperation();",
+        "options_ja": [
+          "operation.run();",
+          "operation.doBatch();",
+          "operation.startOperation();"
+        ]
       }
     ]
   },
@@ -22998,7 +23356,12 @@
           "SalesStatus::BackOrder",
           "SalesStatus::Invoiced"
         ],
-        "answer": "SalesStatus::BackOrder"
+        "answer": "SalesStatus::BackOrder",
+        "options_ja": [
+          "SalesStatus::None",
+          "SalesStatus::BackOrder",
+          "SalesStatus::Invoiced"
+        ]
       },
       {
         "box_id": 4,
@@ -23009,7 +23372,12 @@
           "SalesStatus::None",
           "SalesStatus:BackOrder"
         ],
-        "answer": "&& salesTable.SalesStatus --"
+        "answer": "&& salesTable.SalesStatus --",
+        "options_ja": [
+          "&& salesTable.SalesStatus --",
+          "SalesStatus::None",
+          "SalesStatus:BackOrder"
+        ]
       }
     ]
   },
@@ -23423,7 +23791,11 @@
           "Use the Controller class",
           "Use the ReportDataProvider class"
         ],
-        "answer": "Use the Controller class"
+        "answer": "Use the Controller class",
+        "options_ja": [
+          "Controller クラスを使用する",
+          "ReportDataProvider クラスを使用する"
+        ]
       }
     ]
   },
@@ -23889,7 +24261,12 @@
           "Global::runAsync(classNum(CallReport), staticMethodStr(CallReport, RunReport), ...)",
           "SysOperationSandbox::callStaticMethod(classNum(CallReport), staticMethodStr(CallReport, RunReport), ...)"
         ],
-        "answer": "SysOperationSandbox::callStaticMethod(classNum(CallReport), staticMethodStr(CallReport, RunReport), ...)"
+        "answer": "SysOperationSandbox::callStaticMethod(classNum(CallReport), staticMethodStr(CallReport, RunReport), ...)",
+        "options_ja": [
+          "element.runAsync(classNum(CallReport), staticMethodStr(CallReport, RunReport), ...)",
+          "Global::runAsync(classNum(CallReport), staticMethodStr(CallReport, RunReport), ...)",
+          "SysOperationSandbox::callStaticMethod(classNum(CallReport), staticMethodStr(CallReport, RunReport), ...)"
+        ]
       }
     ]
   },
@@ -24666,7 +25043,13 @@
           "Report controller class",
           "Report Ul builder class"
         ],
-        "answer": "Data contract class"
+        "answer": "Data contract class",
+        "options_ja": [
+          "データ コントラクト クラス",
+          "レポート データ プロバイダー クラス",
+          "レポート コントローラー クラス",
+          "レポート UI ビルダー クラス"
+        ]
       },
       {
         "box_id": 2,
@@ -24678,7 +25061,13 @@
           "Data contract class",
           "Report data provider class"
         ],
-        "answer": "Report data provider class"
+        "answer": "Report data provider class",
+        "options_ja": [
+          "レポート コントローラー クラス",
+          "レポート UI ビルダー クラス",
+          "データ コントラクト クラス",
+          "レポート データ プロバイダー クラス"
+        ]
       },
       {
         "box_id": 3,
@@ -24692,7 +25081,15 @@
           "SysOperationContractProcessingAttribute",
           "SysOperationGroupAttribute"
         ],
-        "answer": "DataContractAttribute"
+        "answer": "DataContractAttribute",
+        "options_ja": [
+          "レポート コントローラー クラス",
+          "レポート UI ビルダー クラス",
+          "DataContractAttribute",
+          "DataMemberAttribute",
+          "SysOperationContractProcessingAttribute",
+          "SysOperationGroupAttribute"
+        ]
       },
       {
         "box_id": 4,
@@ -24704,7 +25101,13 @@
           "DataContractAttribute",
           "DataMemberAttribute"
         ],
-        "answer": "DataMemberAttribute"
+        "answer": "DataMemberAttribute",
+        "options_ja": [
+          "SysOperationContractProcessingAttribute",
+          "SysOperationGroupAttribute",
+          "DataContractAttribute",
+          "DataMemberAttribute"
+        ]
       },
       {
         "box_id": 5,
@@ -24718,7 +25121,15 @@
           "SRSReportParameterAttribute",
           "SRSReportDataProviderBase"
         ],
-        "answer": "DataMemberAttribute"
+        "answer": "DataMemberAttribute",
+        "options_ja": [
+          "DataMemberAttribute",
+          "SysOperationContractProcessingAttribute",
+          "SysOperationGroupAttribute",
+          "SRSReportQueryAttribute",
+          "SRSReportParameterAttribute",
+          "SRSReportDataProviderBase"
+        ]
       }
     ]
   },
@@ -25204,7 +25615,13 @@
           "Report data provider",
           "Report UI builder"
         ],
-        "answer": "Report data provider"
+        "answer": "Report data provider",
+        "options_ja": [
+          "データ コントラクト",
+          "レポート コントローラー",
+          "レポート データ プロバイダー",
+          "レポート UI ビルダー"
+        ]
       },
       {
         "box_id": 2,
@@ -25214,7 +25631,11 @@
           "Report Ul builder",
           "Report data provider"
         ],
-        "answer": "Report Ul builder"
+        "answer": "Report Ul builder",
+        "options_ja": [
+          "レポート UI ビルダー",
+          "レポート データ プロバイダー"
+        ]
       }
     ]
   },
@@ -25308,7 +25729,11 @@
           "Reporting data store",
           "Bring your own database (BYOD"
         ],
-        "answer": "Bring your own database (BYOD"
+        "answer": "Bring your own database (BYOD",
+        "options_ja": [
+          "レポート データ ストア",
+          "Bring your own database (BYOD)"
+        ]
       },
       {
         "box_id": 2,
@@ -25319,7 +25744,12 @@
           "Entity store",
           "MongoDB"
         ],
-        "answer": "AxDB"
+        "answer": "AxDB",
+        "options_ja": [
+          "AxDB",
+          "エンティティ ストア",
+          "MongoDB"
+        ]
       }
     ]
   },
@@ -25487,7 +25917,11 @@
           "Solution Component",
           "I Lifecycle Services"
         ],
-        "answer": "Solution Component"
+        "answer": "Solution Component",
+        "options_ja": [
+          "ソリューション コンポーネント",
+          "I Lifecycle Services"
+        ]
       },
       {
         "box_id": 2,
@@ -25497,7 +25931,11 @@
           "Dynamics 365 Supply Chain Management",
           "Taa"
         ],
-        "answer": "Dynamics 365 Supply Chain Management"
+        "answer": "Dynamics 365 Supply Chain Management",
+        "options_ja": [
+          "Dynamics 365 Supply Chain Management",
+          "Taa"
+        ]
       }
     ]
   },
@@ -26404,7 +26842,11 @@
           "Type",
           "SRSReportDataProviderBase"
         ],
-        "answer": "Type"
+        "answer": "Type",
+        "options_ja": [
+          "Type",
+          "SRSReportDataProviderBase"
+        ]
       },
       {
         "box_id": 3,
@@ -26414,7 +26856,11 @@
           "sRsReportDataProviderPreProcessTempDB",
           "InMemory"
         ],
-        "answer": "sRsReportDataProviderPreProcessTempDB"
+        "answer": "sRsReportDataProviderPreProcessTempDB",
+        "options_ja": [
+          "sRsReportDataProviderPreProcessTempDB",
+          "InMemory"
+        ]
       }
     ]
   },
@@ -26653,7 +27099,12 @@
           "OrderHeaderStaging",
           "OrderLineStaging"
         ],
-        "answer": "Object"
+        "answer": "Object",
+        "options_ja": [
+          "Object",
+          "OrderHeaderStaging",
+          "OrderLineStaging"
+        ]
       },
       {
         "box_id": 2,
@@ -26663,7 +27114,11 @@
           "OrderLineStaging",
           "Rowld, ParentRowld"
         ],
-        "answer": "OrderLineStaging"
+        "answer": "OrderLineStaging",
+        "options_ja": [
+          "OrderLineStaging",
+          "Rowld、ParentRowld"
+        ]
       },
       {
         "box_id": 3,
@@ -26673,7 +27128,11 @@
           "ParentTableld, ParentRecId",
           "OrderHeaderStaging only"
         ],
-        "answer": "ParentTableld, ParentRecId"
+        "answer": "ParentTableld, ParentRecId",
+        "options_ja": [
+          "ParentTableld、ParentRecId",
+          "OrderHeaderStaging のみ"
+        ]
       }
     ]
   },
@@ -26770,7 +27229,11 @@
           "OData REST API",
           "Data management framework's package API"
         ],
-        "answer": "OData REST API"
+        "answer": "OData REST API",
+        "options_ja": [
+          "OData REST API",
+          "データ管理フレームワークのパッケージ API"
+        ]
       },
       {
         "box_id": 2,
@@ -26780,7 +27243,11 @@
           "Business events",
           "Recurring integration API"
         ],
-        "answer": "Business events"
+        "answer": "Business events",
+        "options_ja": [
+          "ビジネス イベント",
+          "定期的な統合 API"
+        ]
       }
     ]
   },
@@ -27486,7 +27953,12 @@
           "Export",
           "View map"
         ],
-        "answer": "Import"
+        "answer": "Import",
+        "options_ja": [
+          "Import",
+          "Export",
+          "マップの表示"
+        ]
       },
       {
         "box_id": 2,
@@ -27496,7 +27968,11 @@
           "View map",
           "Define an XML manifest"
         ],
-        "answer": "Define an XML manifest"
+        "answer": "Define an XML manifest",
+        "options_ja": [
+          "マップの表示",
+          "XML マニフェストを定義する"
+        ]
       },
       {
         "box_id": 3,
@@ -27506,7 +27982,11 @@
           "Generate mapping",
           "Generate integration"
         ],
-        "answer": "Generate mapping"
+        "answer": "Generate mapping",
+        "options_ja": [
+          "マッピングを生成",
+          "統合を生成"
+        ]
       }
     ]
   },
@@ -28127,7 +28607,13 @@
           "create a recurring data job.",
           "tab, enter the ID for the application."
         ],
-        "answer": "Actions"
+        "answer": "Actions",
+        "options_ja": [
+          "Actions",
+          "新しいデータ プロジェクトを作成する。",
+          "定期的なデータ ジョブを作成する。",
+          "タブで、アプリケーションの ID を入力します。"
+        ]
       }
     ]
   },
@@ -29134,7 +29620,12 @@
           "Batch data API",
           "Custom web servicel"
         ],
-        "answer": "Custom web servicel"
+        "answer": "Custom web servicel",
+        "options_ja": [
+          "データ統合 API",
+          "バッチ データ API",
+          "カスタム Web サービス"
+        ]
       },
       {
         "box_id": 2,
@@ -29145,7 +29636,12 @@
           "Batch data API",
           "Custom web service"
         ],
-        "answer": "OData service endpoints"
+        "answer": "OData service endpoints",
+        "options_ja": [
+          "OData サービス エンドポイント",
+          "バッチ データ API",
+          "カスタム Web サービス"
+        ]
       },
       {
         "box_id": 3,
@@ -29156,7 +29652,12 @@
           "Batch data API",
           "Custom web service"
         ],
-        "answer": "Batch data API"
+        "answer": "Batch data API",
+        "options_ja": [
+          "OData サービス エンドポイント",
+          "バッチ データ API",
+          "カスタム Web サービス"
+        ]
       }
     ]
   },
@@ -29478,7 +29979,11 @@
           ".pbix file",
           ".pbit file"
         ],
-        "answer": ".pbix file"
+        "answer": ".pbix file",
+        "options_ja": [
+          "`.pbix` ファイル",
+          "`.pbit` ファイル"
+        ]
       },
       {
         "box_id": 2,
@@ -29488,7 +29993,11 @@
           "pbix file",
           "pbit file"
         ],
-        "answer": "pbix file"
+        "answer": "pbix file",
+        "options_ja": [
+          "pbix ファイル",
+          "pbit ファイル"
+        ]
       },
       {
         "box_id": 3,
@@ -29499,7 +30008,12 @@
           "SQL Server import",
           "OData feed"
         ],
-        "answer": "SQL Server DirectQuery"
+        "answer": "SQL Server DirectQuery",
+        "options_ja": [
+          "SQL Server DirectQuery",
+          "SQL Server インポート",
+          "OData フィード"
+        ]
       },
       {
         "box_id": 4,
@@ -29509,7 +30023,11 @@
           "SQL Server DirectQuery",
           "SQL Server import"
         ],
-        "answer": "SQL Server DirectQuery"
+        "answer": "SQL Server DirectQuery",
+        "options_ja": [
+          "SQL Server DirectQuery",
+          "SQL Server インポート"
+        ]
       }
     ]
   },
@@ -30458,7 +30976,11 @@
           "Asynchronous",
           "Synchronous"
         ],
-        "answer": "Asynchronous"
+        "answer": "Asynchronous",
+        "options_ja": [
+          "Asynchronous",
+          "Synchronous"
+        ]
       },
       {
         "box_id": 2,
@@ -30468,7 +30990,11 @@
           "Recurring job",
           "Real-time sync"
         ],
-        "answer": "Recurring job"
+        "answer": "Recurring job",
+        "options_ja": [
+          "定期ジョブ",
+          "リアルタイム同期"
+        ]
       },
       {
         "box_id": 3,
@@ -30478,7 +31004,11 @@
           "Non-real time",
           "Real time"
         ],
-        "answer": "Non-real time"
+        "answer": "Non-real time",
+        "options_ja": [
+          "非リアルタイム",
+          "リアルタイム"
+        ]
       }
     ],
     "case_summary": {
@@ -31156,7 +31686,11 @@
           "Dual-write configuration",
           "Bidirectional sync, Default transform"
         ],
-        "answer": "Dual-write configuration"
+        "answer": "Dual-write configuration",
+        "options_ja": [
+          "Dual-write 構成",
+          "双方向同期、既定の変換"
+        ]
       },
       {
         "box_id": 2,
@@ -31166,7 +31700,11 @@
           "unidirectional sync Value man transform",
           "numberotemplovees at 1000 and containsiname, \"ARC"
         ],
-        "answer": "unidirectional sync Value man transform"
+        "answer": "unidirectional sync Value man transform",
+        "options_ja": [
+          "unidirectional sync Value man transform",
+          "numberotemplovees at 1000 and containsiname, \"ARC"
+        ]
       }
     ]
   },
@@ -31423,7 +31961,13 @@
           "Dataverse virtual entity authenticated user",
           "Dataverse virtual entity integration app"
         ],
-        "answer": "Virtual entities configuration value"
+        "answer": "Virtual entities configuration value",
+        "options_ja": [
+          "仮想エンティティの構成値",
+          "Dataverse 仮想エンティティの匿名ユーザー",
+          "Dataverse 仮想エンティティの認証済みユーザー",
+          "Dataverse 仮想エンティティの統合アプリ"
+        ]
       },
       {
         "box_id": 2,
@@ -31435,7 +31979,13 @@
           "DSVirtualEntityAuthorizationService",
           "DMFEntityWriterService"
         ],
-        "answer": "Data management operations user"
+        "answer": "Data management operations user",
+        "options_ja": [
+          "データ管理操作ユーザー",
+          "DSVirtualEntityAdaptcrService",
+          "DSVirtualEntityAuthorizationService",
+          "DMFEntityWriterService"
+        ]
       },
       {
         "box_id": 3,
@@ -31447,7 +31997,13 @@
           "Business-to-Consumer (B2C",
           "Consumer-to-Consumer (C2C"
         ],
-        "answer": "DMFStagingService"
+        "answer": "DMFStagingService",
+        "options_ja": [
+          "DMFStagingService",
+          "企業間取引 (B2B)",
+          "企業対消費者 (B2C)",
+          "消費者間取引 (C2C)"
+        ]
       }
     ]
   },
@@ -33397,7 +33953,11 @@
           "Property",
           "Entire table"
         ],
-        "answer": "Entire table"
+        "answer": "Entire table",
+        "options_ja": [
+          "Property",
+          "テーブル全体"
+        ]
       },
       {
         "box_id": 2,
@@ -33407,7 +33967,11 @@
           "FoundandEmpty",
           "Found"
         ],
-        "answer": "FoundandEmpty"
+        "answer": "FoundandEmpty",
+        "options_ja": [
+          "FoundandEmpty",
+          "Found"
+        ]
       }
     ]
   },
@@ -33687,7 +34251,11 @@
           "Add the menu item for the form to the entry point node of a new privilege.",
           "Add the form object to the entry point node of a new privilege."
         ],
-        "answer": "Add the menu item for the form to the entry point node of a new privilege."
+        "answer": "Add the menu item for the form to the entry point node of a new privilege.",
+        "options_ja": [
+          "新しい権限のエントリ ポイント ノードに、そのフォームのメニュー項目を追加する。",
+          "新しい権限のエントリ ポイント ノードにフォーム オブジェクトを追加する。"
+        ]
       },
       {
         "box_id": 2,
@@ -33697,7 +34265,11 @@
           "Add the privilege to the existing Accounts payable clerk duty.",
           "Add the privilege directly to the user profile."
         ],
-        "answer": "Add the privilege to the existing Accounts payable clerk duty."
+        "answer": "Add the privilege to the existing Accounts payable clerk duty.",
+        "options_ja": [
+          "既存の買掛金担当者の職務に権限を追加する。",
+          "権限をユーザー プロファイルに直接追加する。"
+        ]
       }
     ]
   },
@@ -33805,7 +34377,11 @@
           "Property",
           "Operation"
         ],
-        "answer": "Property"
+        "answer": "Property",
+        "options_ja": [
+          "Property",
+          "Operation"
+        ]
       },
       {
         "box_id": 2,
@@ -33815,7 +34391,11 @@
           "InsertUpdateDelete",
           "Primary Table"
         ],
-        "answer": "InsertUpdateDelete"
+        "answer": "InsertUpdateDelete",
+        "options_ja": [
+          "InsertUpdateDelete",
+          "プライマリ テーブル"
+        ]
       }
     ]
   },
@@ -33920,7 +34500,13 @@
           "The number of open forms and the rate at which they are opened and closed (per minute).",
           "The total number of forms and the rate at which they are opened and closed (per minute)."
         ],
-        "answer": "The number of open forms and the rate at which they are opened and closed (per second)."
+        "answer": "The number of open forms and the rate at which they are opened and closed (per second).",
+        "options_ja": [
+          "開いているフォームの数と、フォームが開閉される頻度 (1 秒あたり)。",
+          "フォームの合計数と、フォームが開閉される頻度 (1 秒あたり)。",
+          "開いているフォームの数と、フォームが開閉される頻度 (1 分あたり)。",
+          "フォームの合計数と、フォームが開閉される頻度 (1 分あたり)。"
+        ]
       },
       {
         "box_id": 2,
@@ -33931,7 +34517,12 @@
           "The number of current web client sessions and how many are in use.",
           "Information about the garbage collection processes on the server."
         ],
-        "answer": "The total number of sessions created."
+        "answer": "The total number of sessions created.",
+        "options_ja": [
+          "作成されたセッションの合計数。",
+          "現在の Web クライアント セッション数と、そのうち使用中の数。",
+          "サーバー上のガベージ コレクション プロセスに関する情報。"
+        ]
       }
     ]
   },
@@ -34432,7 +35023,12 @@
           "private",
           "protected"
         ],
-        "answer": "private"
+        "answer": "private",
+        "options_ja": [
+          "public",
+          "private",
+          "protected"
+        ]
       },
       {
         "box_id": 2,
@@ -34442,7 +35038,11 @@
           "static SalesorderSingleton instance;",
           "void new("
         ],
-        "answer": "static SalesorderSingleton instance;"
+        "answer": "static SalesorderSingleton instance;",
+        "options_ja": [
+          "static SalesorderSingleton instance;",
+          "void new("
+        ]
       },
       {
         "box_id": 3,
@@ -34453,7 +35053,12 @@
           "private",
           "protected"
         ],
-        "answer": "private"
+        "answer": "private",
+        "options_ja": [
+          "public",
+          "private",
+          "protected"
+        ]
       },
       {
         "box_id": 4,
@@ -34463,7 +35068,11 @@
           "static SalesorderSingleton getInstance (",
           "instance = new SalesOrderSingleton ();"
         ],
-        "answer": "static SalesorderSingleton getInstance ("
+        "answer": "static SalesorderSingleton getInstance (",
+        "options_ja": [
+          "static SalesorderSingleton getInstance (",
+          "instance = new SalesOrderSingleton ();"
+        ]
       },
       {
         "box_id": 5,
@@ -34474,7 +35083,12 @@
           "private",
           "protected"
         ],
-        "answer": "public"
+        "answer": "public",
+        "options_ja": [
+          "public",
+          "private",
+          "protected"
+        ]
       }
     ]
   },
@@ -34559,7 +35173,11 @@
           "Optimistic",
           "Pessimistic"
         ],
-        "answer": "Optimistic"
+        "answer": "Optimistic",
+        "options_ja": [
+          "Optimistic",
+          "Pessimistic"
+        ]
       }
     ]
   },
@@ -34844,7 +35462,11 @@
           "Composite query",
           "Simple query"
         ],
-        "answer": "Composite query"
+        "answer": "Composite query",
+        "options_ja": [
+          "複合クエリ",
+          "単純クエリ"
+        ]
       },
       {
         "box_id": 2,
@@ -34854,7 +35476,11 @@
           "Constraint table",
           "Context string"
         ],
-        "answer": "Constraint table"
+        "answer": "Constraint table",
+        "options_ja": [
+          "制約テーブル",
+          "コンテキスト文字列"
+        ]
       },
       {
         "box_id": 3,
@@ -34864,7 +35490,11 @@
           "Constraint table",
           "Context string"
         ],
-        "answer": "Constraint table"
+        "answer": "Constraint table",
+        "options_ja": [
+          "制約テーブル",
+          "コンテキスト文字列"
+        ]
       },
       {
         "box_id": 4,
@@ -34874,7 +35504,11 @@
           "RoleName",
           "RoleProperty"
         ],
-        "answer": "RoleName"
+        "answer": "RoleName",
+        "options_ja": [
+          "RoleName",
+          "RoleProperty"
+        ]
       }
     ]
   },
@@ -36837,7 +37471,12 @@
           "Azure Logic Apps",
           "Azure Event Grid"
         ],
-        "answer": "Azure Logic Apps"
+        "answer": "Azure Logic Apps",
+        "options_ja": [
+          "Azure Service Bus",
+          "Azure Logic Apps",
+          "Azure Event Grid"
+        ]
       },
       {
         "box_id": 2,
@@ -36847,7 +37486,11 @@
           "Service",
           "Azure Service Bus"
         ],
-        "answer": "Service"
+        "answer": "Service",
+        "options_ja": [
+          "Service",
+          "Azure Service Bus"
+        ]
       },
       {
         "box_id": 3,
@@ -36857,7 +37500,11 @@
           "Azure Event Grid",
           "Azure Data Lake"
         ],
-        "answer": "Azure Event Grid"
+        "answer": "Azure Event Grid",
+        "options_ja": [
+          "Azure Event Grid",
+          "Azure Data Lake"
+        ]
       },
       {
         "box_id": 4,
@@ -36867,7 +37514,11 @@
           "lAzure Synapse Analytics",
           "Azure Storage Account"
         ],
-        "answer": "lAzure Synapse Analytics"
+        "answer": "lAzure Synapse Analytics",
+        "options_ja": [
+          "Azure Synapse Analytics",
+          "Azure ストレージ アカウント"
+        ]
       }
     ]
   },
@@ -37117,7 +37768,12 @@
           "a relation between the Vendor exclusions table and the Vendors table",
           "a table extension for Vendors and add a Delete Action for Vendor exclusions"
         ],
-        "answer": "a table extension for Vendors and a relation for Vendor exclusions"
+        "answer": "a table extension for Vendors and a relation for Vendor exclusions",
+        "options_ja": [
+          "Vendors のテーブル拡張と Vendor exclusions のリレーション",
+          "Vendor exclusions テーブルと Vendors テーブル間のリレーション",
+          "Vendors のテーブル拡張を作成し、Vendor exclusions に削除アクションを追加する"
+        ]
       },
       {
         "box_id": 2,
@@ -37128,7 +37784,12 @@
           "OnDelete",
           "Relationship Type"
         ],
-        "answer": "Validate"
+        "answer": "Validate",
+        "options_ja": [
+          "Validate",
+          "OnDelete",
+          "リレーションシップの種類"
+        ]
       },
       {
         "box_id": 3,
@@ -37138,7 +37799,11 @@
           "Validate",
           "OnDelete"
         ],
-        "answer": "Validate"
+        "answer": "Validate",
+        "options_ja": [
+          "Validate",
+          "OnDelete"
+        ]
       },
       {
         "box_id": 4,
@@ -37148,7 +37813,11 @@
           "OnDelete",
           "Relationship Type"
         ],
-        "answer": "Relationship Type"
+        "answer": "Relationship Type",
+        "options_ja": [
+          "OnDelete",
+          "リレーションシップの種類"
+        ]
       }
     ]
   },
@@ -38379,7 +39048,12 @@
           "Create a new duty and privilege and add both to the role.",
           "Customize the standard role directly."
         ],
-        "answer": "Duplicate the role and modify the existing privilege entry point access."
+        "answer": "Duplicate the role and modify the existing privilege entry point access.",
+        "options_ja": [
+          "ロールを複製し、既存の権限のエントリ ポイント アクセスを変更する。",
+          "新しい職務と権限を作成し、両方をロールに追加する。",
+          "標準ロールを直接カスタマイズする。"
+        ]
       },
       {
         "box_id": 2,
@@ -38390,7 +39064,12 @@
           "Duplicate the role and modify the privilege.",
           "Remove duty from user."
         ],
-        "answer": "Create a new duty and privilege and add both to the role."
+        "answer": "Create a new duty and privilege and add both to the role.",
+        "options_ja": [
+          "新しい職務と権限を作成し、両方をロールに追加する。",
+          "ロールを複製し、権限を変更する。",
+          "ユーザーから職務を削除します。"
+        ]
       }
     ]
   },
@@ -38920,7 +39599,12 @@
           "Table extension",
           "Data Entity"
         ],
-        "answer": "Table extension"
+        "answer": "Table extension",
+        "options_ja": [
+          "Option",
+          "テーブル拡張",
+          "データ エンティティ"
+        ]
       },
       {
         "box_id": 2,
@@ -38930,7 +39614,11 @@
           "Query",
           "Unique key"
         ],
-        "answer": "Unique key"
+        "answer": "Unique key",
+        "options_ja": [
+          "Query",
+          "一意キー"
+        ]
       },
       {
         "box_id": 3,
@@ -38940,7 +39628,11 @@
           "Foreign key",
           "Build the project."
         ],
-        "answer": "Foreign key"
+        "answer": "Foreign key",
+        "options_ja": [
+          "外部キー",
+          "プロジェクトをビルドする。"
+        ]
       }
     ]
   },
@@ -39068,7 +39760,11 @@
           "Add the firstonly keyword to the query and",
           "choose a field list in the select statement."
         ],
-        "answer": "Add the firstonly keyword to the query and"
+        "answer": "Add the firstonly keyword to the query and",
+        "options_ja": [
+          "クエリに firstonly キーワードを追加し、",
+          "select ステートメントでフィールド リストを選択する。"
+        ]
       }
     ]
   },
@@ -39173,7 +39869,11 @@
           "duplicate",
           "extension"
         ],
-        "answer": "duplicate"
+        "answer": "duplicate",
+        "options_ja": [
+          "duplicate",
+          "extension"
+        ]
       },
       {
         "box_id": 2,
@@ -39188,7 +39888,16 @@
           "map",
           "relation"
         ],
-        "answer": "index"
+        "answer": "index",
+        "options_ja": [
+          "inheritance",
+          "overlayering",
+          "テーブルに追加し、そのオブジェクトを既存の",
+          "index",
+          "フィールド グループ",
+          "map",
+          "relation"
+        ]
       },
       {
         "box_id": 3,
@@ -39198,7 +39907,11 @@
           "relation",
           "of the CashDisc form."
         ],
-        "answer": "relation"
+        "answer": "relation",
+        "options_ja": [
+          "relation",
+          "CashDisc フォームの。"
+        ]
       }
     ]
   },
@@ -39607,7 +40320,11 @@
           "[ExtensionOf(tableStr(WHSTmpStatusChange))]",
           "[ExtensionOf(classStr(WHSTmpStatusChange))]"
         ],
-        "answer": "[ExtensionOf(tableStr(WHSTmpStatusChange))]"
+        "answer": "[ExtensionOf(tableStr(WHSTmpStatusChange))]",
+        "options_ja": [
+          "[ExtensionOf(tableStr(WHSTmpStatusChange))]",
+          "[ExtensionOf(classStr(WHSTmpStatusChange))]"
+        ]
       },
       {
         "box_id": 2,
@@ -39618,7 +40335,12 @@
           "public",
           "static"
         ],
-        "answer": "final"
+        "answer": "final",
+        "options_ja": [
+          "final",
+          "public",
+          "static"
+        ]
       }
     ]
   },
@@ -39755,7 +40477,12 @@
           "SQL Server Reporting Services",
           "Financial Reporting"
         ],
-        "answer": "Power Platform"
+        "answer": "Power Platform",
+        "options_ja": [
+          "Power Platform",
+          "SQL Server Reporting Services",
+          "財務報告"
+        ]
       },
       {
         "box_id": 2,
@@ -39765,7 +40492,11 @@
           "Controller class",
           "ReportDataP rovider class"
         ],
-        "answer": "Controller class"
+        "answer": "Controller class",
+        "options_ja": [
+          "コントローラー クラス",
+          "ReportDataP rovider クラス"
+        ]
       }
     ]
   },

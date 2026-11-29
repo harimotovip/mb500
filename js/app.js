@@ -568,11 +568,16 @@ class MB500App {
                           data-box-id="${box.box_id}" 
                           onchange="window.mbApp.handleHotspotDropdownChange(${box.box_id}, this.value)">
                           <option value="" disabled ${!currentVal ? 'selected' : ''}>-- 请点击下拉选择 (Select option) --</option>
-                          ${box.options.map(opt => `
+                          ${box.options.map((opt, oIdx) => {
+                            const optJa = (box.options_ja && box.options_ja[oIdx]) ? box.options_ja[oIdx] : opt;
+                            let dispOpt = opt;
+                            if (this.language === 'ja') dispOpt = optJa;
+                            else if (this.language !== 'en' && optJa && optJa !== opt) dispOpt = `${optJa} (${opt})`;
+                            return `
                             <option value="${this.escapeHtml(opt)}" ${currentVal === opt ? 'selected' : ''}>
-                              ${this.escapeHtml(opt)}
-                            </option>
-                          `).join('')}
+                              ${this.escapeHtml(dispOpt)}
+                            </option>`;
+                          }).join('')}
                         </select>
                         <div class="dropdown-feedback" id="feedback-box-${box.box_id}"></div>
                       </div>
