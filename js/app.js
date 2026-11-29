@@ -279,7 +279,9 @@ class MB500App {
     // Images in question
     let questionImagesHtml = '';
     if (q.question_images && q.question_images.length > 0) {
-      if (q.type === 'hotspot' && q.hotspot_boxes && q.hotspot_boxes.length > 0) {
+      const hasExhibitInQuestionImg = (q.answer_images && q.answer_images.length >= 2) ||
+        /following\s+(code|table|exhibit|x\+\+|output|xml|json)/i.test(q.question_en || '');
+      if (q.type === 'hotspot' && q.hotspot_boxes && q.hotspot_boxes.length > 0 && !hasExhibitInQuestionImg) {
         questionImagesHtml = `
           <div class="original-scan-toggle-wrap">
             <button type="button" class="btn-toggle-scan" onclick="window.mbApp.toggleOriginalScan()">

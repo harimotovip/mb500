@@ -1,5 +1,5 @@
-// Service Worker for MB-500 Offline Quiz Tool - v28 (Case Study Grouped Practice & Exam Modes)
-const CACHE_NAME = 'mb500-cache-v28';
+// Service Worker for MB-500 Offline Quiz Tool - v29 (Fix Q152 Box 3 & show code/exhibit images on hotspot questions)
+const CACHE_NAME = 'mb500-cache-v29';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
