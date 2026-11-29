@@ -157,16 +157,38 @@ class MB500App {
     const sel = document.getElementById('topic-select');
     if (!sel) return;
     sel.innerHTML = '<option value="all">📚 所有章节 (Topic 1 ~ 20)</option>';
+    const csGroup = document.createElement('optgroup');
+    csGroup.label = '🏢 Case Study 案例专题 (同背景连刷)';
+    csGroup.innerHTML = `
+      <option value="cs_all">🏢 全部 Case Study 合集 (35题)</option>
+      <option value="cs_munson">🏢 Case Study 1: Munson's Pickles (11题)</option>
+      <option value="cs_adatum">🏢 Case Study 2: ADatum Corporation (10题)</option>
+      <option value="cs_wideworld">🏢 Case Study 3: Wide World Importers (14题)</option>
+    `;
+    sel.appendChild(csGroup);
+    const topicGroup = document.createElement('optgroup');
+    topicGroup.label = '📖 按章节筛选 (Topic 1 ~ 20)';
     this.topics.forEach(t => {
-      sel.innerHTML += `<option value="${t.id}">Topic ${t.id}: ${t.name_ja} (${t.total_questions}题)</option>`;
+      topicGroup.innerHTML += `<option value="${t.id}">Topic ${t.id}: ${t.name_ja} (${t.total_questions}题)</option>`;
     });
+    sel.appendChild(topicGroup);
   }
 
   applyFilters() {
     let list = [...this.questions];
 
     if (this.filterTopic !== 'all') {
-      list = list.filter(q => q.topic === parseInt(this.filterTopic));
+      if (this.filterTopic === 'cs_all') {
+        const order = { munson: 1, adatum: 2, wideworld: 3 };
+        list = list
+          .filter(q => q.case_study_group)
+          .sort((a, b) => (order[a.case_study_group] - order[b.case_study_group]) || (a.id - b.id));
+      } else if (this.filterTopic.startsWith('cs_')) {
+        const grp = this.filterTopic.slice(3);
+        list = list.filter(q => q.case_study_group === grp);
+      } else {
+        list = list.filter(q => q.topic === parseInt(this.filterTopic));
+      }
     }
 
     if (this.filterType !== 'all') {
@@ -1250,6 +1272,41 @@ class MB500App {
             <h3>错题巩固专项考</h3>
             <p>只考当前错题本里的薄弱题目，各个击破</p>
             <span class="btn btn-outline-primary">错题专项</span>
+          </div>
+        </div>
+
+        <div class="exam-header-banner" style="margin-top: 1.75rem; padding: 1rem 1.25rem;">
+          <h3 style="margin:0 0 0.35rem 0;">🏢 Case Study 真实案例专项模考（同背景连续出题）</h3>
+          <p style="margin:0;font-size:0.9rem;">按真实考试形式，同一家公司背景连续作答所有关联题目，再也不用跨题翻找背景</p>
+        </div>
+
+        <div class="exam-modes-grid">
+          <div class="mode-card" onclick="window.mbApp.startExamWithConfig('cs_munson')">
+            <div class="mode-icon">🥒</div>
+            <h3>Case Study 1: Munson's Pickles</h3>
+            <p>AX 2009 升级至 D365 Finance、SFTP 货运集成与窗体/实体扩展</p>
+            <span class="btn btn-outline-primary">开始案例 1 (11题)</span>
+          </div>
+
+          <div class="mode-card" onclick="window.mbApp.startExamWithConfig('cs_adatum')">
+            <div class="mode-icon">🏭</div>
+            <h3>Case Study 2: ADatum Corp</h3>
+            <p>铝业系统升级、销售订单性能、打印管理与工作流/集成</p>
+            <span class="btn btn-outline-primary">开始案例 2 (10题)</span>
+          </div>
+
+          <div class="mode-card" onclick="window.mbApp.startExamWithConfig('cs_wideworld')">
+            <div class="mode-icon">🌐</div>
+            <h3>Case Study 3: Wide World</h3>
+            <p>Vendor Exclusion List 供应商排除列表、直发采购单与工资集成</p>
+            <span class="btn btn-outline-primary">开始案例 3 (14题)</span>
+          </div>
+
+          <div class="mode-card" onclick="window.mbApp.startExamWithConfig('cs_all')">
+            <div class="mode-icon">📚</div>
+            <h3>全部 Case Study 连刷</h3>
+            <p>按 Case 1 ➔ Case 2 ➔ Case 3 顺序一次刷完全部 35 道案例题</p>
+            <span class="btn btn-primary">全部连刷 (35题)</span>
           </div>
         </div>
 

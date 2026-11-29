@@ -1,5 +1,5 @@
-// Service Worker for MB-500 Offline Quiz Tool - v27 (Translate Hotspot Dropdown Options)
-const CACHE_NAME = 'mb500-cache-v27';
+// Service Worker for MB-500 Offline Quiz Tool - v28 (Case Study Grouped Practice & Exam Modes)
+const CACHE_NAME = 'mb500-cache-v28';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
