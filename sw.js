@@ -1,5 +1,5 @@
-// Service Worker for MB-500 Offline Quiz Tool - v25 (Fix all 11 remaining broken drag_drop questions)
-const CACHE_NAME = 'mb500-cache-v25';
+// Service Worker for MB-500 Offline Quiz Tool - v26 (Fix Q79 hotspot & re-translate 199 line-broken JA questions)
+const CACHE_NAME = 'mb500-cache-v26';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
