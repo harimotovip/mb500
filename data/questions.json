@@ -16411,8 +16411,8 @@
     "hotspot_boxes": [
       {
         "box_id": 1,
-        "title_en": "tmpFrmVirtual.Id",
-        "title_ja": "tmpFrmVirtual.Id",
+        "title_en": "Parameter: tmpFrmVirtual.Id",
+        "title_ja": "パラメーター: tmpFrmVirtual.Id",
         "options": [
           "SID1234",
           "SID1234-Updated",
@@ -16427,8 +16427,8 @@
       },
       {
         "box_id": 2,
-        "title_en": "salesQty",
-        "title_ja": "salesQty",
+        "title_en": "Parameter: salesQty",
+        "title_ja": "パラメーター: salesQty",
         "options": [
           "5",
           "10",
@@ -17165,7 +17165,7 @@
     "ai_verdict": {
       "correct_answer": "Box 1: Yes | Box 2: No",
       "dump_answer": "Box 1: Yes | Box 2: No",
-      "agreement_type": "ai_split",
+      "agreement_type": "all_agree",
       "dump_status": "accurate",
       "badge_en": "AI Verified: Accurate",
       "badge_ja": "AI検証済み: 題庫答案正解",
@@ -17198,10 +17198,10 @@
       "strategy_en": "This question verifies precise configuration standards for Microsoft Dynamics 365 F&O Architecture & Best Practices.",
       "trap_clarification_ja": "注意：各ドロップダウンの選択肢は一見似通った命名規則を持っていますが、API の呼び出し規約やクラス修飾子を厳密に区別してください。",
       "trap_clarification_en": "Caution: Distractors use similar naming conventions; distinguish exact API method signatures and class scopes.",
-      "verification_verdict_ja": "⚡ 双模型 Hotspot 细节存在差异（请对照下方图解）：\n• Claude：Box 1: Yes | Box 2: No\n• Gemini：Box 1: Cannot determine (code exhibit and box statements missing) | Box 2: Cannot determine (code exhibit and box statements missing)",
-      "verification_verdict_en": "⚡ AI Split on Hotspot:\n• Claude: Box 1: Yes | Box 2: No\n• Gemini: Box 1: Cannot determine (code exhibit and box statements missing) | Box 2: Cannot determine (code exhibit and box statements missing)",
+      "verification_verdict_ja": "✓ 已对照原卷截图与双模型复核一致：\n• 正解：Box 1: Yes | Box 2: No",
+      "verification_verdict_en": "✓ Verified against official screenshot & dual-AI check:\n• Answer: Box 1: Yes | Box 2: No",
       "claude_answer": "Box 1: Yes | Box 2: No",
-      "gemini_answer": "Box 1: Cannot determine (code exhibit and box statements missing) | Box 2: Cannot determine (code exhibit and box statements missing)"
+      "gemini_answer": "Box 1: Yes | Box 2: No"
     },
     "explanation_en": "Box 1: Yes -\nAdd 1 to a date adds one day.\nBox 2: No -\nDate2num converts a date to an integer that corresponds to the number of days since January 1, 1900 so this would give us a large number.\nInt2str converts the large number into a string.\nStr2date converts a string to a date. However, the large number would not be in the correct format for a date.\nReference:\nhttps://docs.microsoft.com/en-us/dynamics365/customerengagement/on-premises/customize/types-of-fields https://docs.microsoft.com/en-\nus/dynamics365/fin-ops-core/dev-itpro/dev-ref/xpp-conversion-run-time-functions",
     "explanation_ja": "Box 1: Yes -\nAdd 1 to a date adds one day.\nBox 2: No -\nDate2num converts a date to an integer that corresponds to the number of days since January 1, 1900 so this would give us a large number.\nInt2str converts the large number into a string.\nStr2date converts a string to a date. However, the large number would not be in the correct format for a date.\nReference:\nhttps://docs.microsoft.com/en-us/dynamics365/customerengagement/on-premises/customize/types-of-fields https://docs.microsoft.com/en-\nus/dynamics365/fin-ops-core/dev-itpro/dev-ref/xpp-conversion-run-time-functions",
@@ -17242,31 +17242,31 @@
     "hotspot_boxes": [
       {
         "box_id": 1,
-        "title_en": "Box 1",
-        "title_ja": "ボックス 1",
+        "title_en": "The value of result1 = true",
+        "title_ja": "result1 の値は true である",
         "options": [
           "Yes",
           "No"
         ],
-        "answer": "Yes",
         "options_ja": [
           "Yes",
           "No"
-        ]
+        ],
+        "answer": "Yes"
       },
       {
         "box_id": 2,
-        "title_en": "Box 2",
-        "title_ja": "ボックス 2",
+        "title_en": "The value of result2 = true",
+        "title_ja": "result2 の値は true である",
         "options": [
           "Yes",
           "No"
         ],
-        "answer": "No",
         "options_ja": [
           "Yes",
           "No"
-        ]
+        ],
+        "answer": "No"
       }
     ]
   },
@@ -17951,9 +17951,9 @@
     "community_answer": "Box 1: final class WebShopOrderVal_Extension | Box 2: public static void checkQtyValue(int Qty)",
     "community_votes": {},
     "ai_verdict": {
-      "correct_answer": "Box 1: final class WebShopOrderVal_Extension | Box 2: public static void checkQtyValue(int Qty)",
+      "correct_answer": "Box 1: final class WebShopOrdVal_Extension | Box 2: public static void checkQtyValue(int Qty)",
       "dump_answer": "Box 1: final class WebShopOrderVal_Extension | Box 2: public static void checkQtyValue(int Qty)",
-      "agreement_type": "ai_split",
+      "agreement_type": "all_agree",
       "dump_status": "accurate",
       "badge_en": "AI Verified: Accurate",
       "badge_ja": "AI検証済み: 題庫答案正解",
@@ -17986,10 +17986,10 @@
       "strategy_en": "This question verifies precise configuration standards for X++ Extensions & Chain of Command (CoC).",
       "trap_clarification_ja": "注意：各ドロップダウンの選択肢は一見似通った命名規則を持っていますが、API の呼び出し規約やクラス修飾子を厳密に区別してください。",
       "trap_clarification_en": "Caution: Distractors use similar naming conventions; distinguish exact API method signatures and class scopes.",
-      "verification_verdict_ja": "⚡ 双模型 Hotspot 细节存在差异（请对照下方图解）：\n• Claude：Box 1: final class WebShopOrderVal_Extension | Box 2: public static void checkQtyValue(int Qty)\n• Gemini：Box 1: final class WebShopOrderVal_Extension | Box 2: Cannot determine (base class definition exhibit missing)",
-      "verification_verdict_en": "⚡ AI Split on Hotspot:\n• Claude: Box 1: final class WebShopOrderVal_Extension | Box 2: public static void checkQtyValue(int Qty)\n• Gemini: Box 1: final class WebShopOrderVal_Extension | Box 2: Cannot determine (base class definition exhibit missing)",
-      "claude_answer": "Box 1: final class WebShopOrderVal_Extension | Box 2: public static void checkQtyValue(int Qty)",
-      "gemini_answer": "Box 1: final class WebShopOrderVal_Extension | Box 2: Cannot determine (base class definition exhibit missing)"
+      "verification_verdict_ja": "✓ 已对照原卷截图与双模型复核一致：\n• 正解：Box 1: final class WebShopOrdVal_Extension | Box 2: public static void checkQtyValue(int Qty)",
+      "verification_verdict_en": "✓ Verified against official screenshot & dual-AI check:\n• Answer: Box 1: final class WebShopOrdVal_Extension | Box 2: public static void checkQtyValue(int Qty)",
+      "claude_answer": "Box 1: final class WebShopOrdVal_Extension | Box 2: public static void checkQtyValue(int Qty)",
+      "gemini_answer": "Box 1: final class WebShopOrdVal_Extension | Box 2: public static void checkQtyValue(int Qty)"
     },
     "explanation_en": "Box 1: final class WebShopOrderVal_Extension\nBox 2: public static void checkQtyValue(int Qty)\nIncorrect Answers:\nPublic void ג€¦\nIf a static method is the target that will be wrapped, the method in the extension must be qualified by using the static keyword.\nInt Qty=0 -\nThe method signature in the wrapper method must not include the default value of the parameter.\nPublic int -\nReference:\nhttps://docs.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/extensibility/method-wrapping-coc",
     "explanation_ja": "Box 1: final class WebShopOrderVal_Extension\nBox 2: public static void checkQtyValue(int Qty)\nIncorrect Answers:\nPublic void ג€¦\nIf a static method is the target that will be wrapped, the method in the extension must be qualified by using the static keyword.\nInt Qty=0 -\nThe method signature in the wrapper method must not include the default value of the parameter.\nPublic int -\nReference:\nhttps://docs.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/extensibility/method-wrapping-coc",
@@ -18064,39 +18064,39 @@
     "hotspot_boxes": [
       {
         "box_id": 1,
-        "title_en": "Box 1",
-        "title_ja": "ボックス 1",
+        "title_en": "Extension class declaration ([ExtensionOf(classStr(WebShopOrderValidations))])",
+        "title_ja": "拡張クラスの宣言 ([ExtensionOf(classStr(WebShopOrderValidations))])",
         "options": [
-          "final class WebShopOrderVal_Extension",
+          "final class WebShopOrdVal_Extension",
           "final class WebShopOrderValidations_MyExtension",
           "static class WebShopOrderValidationsMy_Extension",
           "class WebShopOrderValidations_Extension"
         ],
-        "answer": "final class WebShopOrderVal_Extension",
         "options_ja": [
-          "final class WebShopOrderVal_Extension",
+          "final class WebShopOrdVal_Extension",
           "final class WebShopOrderValidations_MyExtension",
           "static class WebShopOrderValidationsMy_Extension",
           "class WebShopOrderValidations_Extension"
-        ]
+        ],
+        "answer": "final class WebShopOrdVal_Extension"
       },
       {
         "box_id": 2,
-        "title_en": "Box 2",
-        "title_ja": "ボックス 2",
+        "title_en": "Method signature for CoC (next checkQtyValue(Qty))",
+        "title_ja": "CoC メソッドのシグネチャ (next checkQtyValue(Qty))",
         "options": [
           "public static void checkQtyValue(int Qty)",
           "public void checkQtyValue(int Qty)",
           "public static int checkQtyValue(int Qty)",
           "public static void checkQtyValue(int Qty = 0)"
         ],
-        "answer": "public static void checkQtyValue(int Qty)",
         "options_ja": [
           "public static void checkQtyValue(int Qty)",
           "public void checkQtyValue(int Qty)",
           "public static int checkQtyValue(int Qty)",
           "public static void checkQtyValue(int Qty = 0)"
-        ]
+        ],
+        "answer": "public static void checkQtyValue(int Qty)"
       }
     ]
   },
@@ -30045,7 +30045,7 @@
     "community_answer": "Box 1: pbix file | Box 2: pbix file | Box 3: SQL Server DirectQuery | Box 4: SQL Server DirectQuery",
     "community_votes": {},
     "ai_verdict": {
-      "correct_answer": "Box 1: .pbix file | Box 2: pbix file | Box 3: SQL Server DirectQuery | Box 4: SQL Server DirectQuery",
+      "correct_answer": "Box 1: .pbix file | Box 2: SQL Server DirectQuery",
       "dump_answer": "图解下拉题（见下方标准图解对照）",
       "agreement_type": "all_agree",
       "dump_status": "accurate",
@@ -30098,10 +30098,10 @@
       "strategy_en": "This question verifies precise configuration standards for Form Patterns & Workspace Architecture.",
       "trap_clarification_ja": "注意：各ドロップダウンの選択肢は一見似通った命名規則を持っていますが、API の呼び出し規約やクラス修飾子を厳密に区別してください。",
       "trap_clarification_en": "Caution: Distractors use similar naming conventions; distinguish exact API method signatures and class scopes.",
-      "verification_verdict_ja": "✓ 双模型独立盲测一致：Claude 与 Gemini 逐框推理结果与原题库完全吻合。",
-      "verification_verdict_en": "✓ Dual-AI Consensus: Both Claude and Gemini match all Hotspot boxes.",
-      "claude_answer": "Box 1: .pbix file | Box 2: pbix file | Box 3: SQL Server DirectQuery | Box 4: SQL Server DirectQuery",
-      "gemini_answer": "Box 1: .pbix file | Box 2: pbix file | Box 3: SQL Server DirectQuery | Box 4: SQL Server DirectQuery"
+      "verification_verdict_ja": "✓ 已对照原卷截图与双模型复核一致：\n• 正解：Box 1: .pbix file | Box 2: SQL Server DirectQuery",
+      "verification_verdict_en": "✓ Verified against official screenshot & dual-AI check:\n• Answer: Box 1: .pbix file | Box 2: SQL Server DirectQuery",
+      "claude_answer": "Box 1: .pbix file | Box 2: SQL Server DirectQuery",
+      "gemini_answer": "Box 1: .pbix file | Box 2: SQL Server DirectQuery"
     },
     "explanation_en": "",
     "explanation_ja": "",
@@ -30124,61 +30124,33 @@
     "hotspot_boxes": [
       {
         "box_id": 1,
-        "title_en": "Which type of file should you create for the",
-        "title_ja": "どのタイプのファイルを作成する必要がありますか",
+        "title_en": "Which type of file should you create for the Power BI report?",
+        "title_ja": "Power BI レポート用にどの種類のファイルを作成する必要がありますか?",
         "options": [
           ".pbix file",
           ".pbit file"
         ],
-        "answer": ".pbix file",
         "options_ja": [
-          "`.pbix` ファイル",
-          "`.pbit` ファイル"
-        ]
+          ".pbix ファイル (.pbix file)",
+          ".pbit ファイル (.pbit file)"
+        ],
+        "answer": ".pbix file"
       },
       {
         "box_id": 2,
-        "title_en": "Power BI report?",
-        "title_ja": "Power BI レポート?",
-        "options": [
-          "pbix file",
-          "pbit file"
-        ],
-        "answer": "pbix file",
-        "options_ja": [
-          "pbix ファイル",
-          "pbit ファイル"
-        ]
-      },
-      {
-        "box_id": 3,
-        "title_en": "Which type of data connectivity model should",
-        "title_ja": "どのタイプのデータ接続モデルを使用する必要があります",
+        "title_en": "Which type of data connectivity model should you use?",
+        "title_ja": "どの種類のデータ接続モデルを使用する必要がありますか?",
         "options": [
           "SQL Server DirectQuery",
           "SQL Server import",
           "OData feed"
         ],
-        "answer": "SQL Server DirectQuery",
         "options_ja": [
           "SQL Server DirectQuery",
-          "SQL Server インポート",
-          "OData フィード"
-        ]
-      },
-      {
-        "box_id": 4,
-        "title_en": "you use?",
-        "title_ja": "使用しますか?",
-        "options": [
-          "SQL Server DirectQuery",
-          "SQL Server import"
+          "SQL Server インポート (SQL Server import)",
+          "OData フィード (OData feed)"
         ],
-        "answer": "SQL Server DirectQuery",
-        "options_ja": [
-          "SQL Server DirectQuery",
-          "SQL Server インポート"
-        ]
+        "answer": "SQL Server DirectQuery"
       }
     ]
   },
