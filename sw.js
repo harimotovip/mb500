@@ -1,5 +1,5 @@
-// Service Worker for MB-500 Offline Quiz Tool - v33 (Fix Q174 3rd drag_slot)
-const CACHE_NAME = 'mb500-cache-v33';
+// Service Worker for MB-500 Offline Quiz Tool - v34 (Fix Q174 Step 1 answer)
+const CACHE_NAME = 'mb500-cache-v34';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
