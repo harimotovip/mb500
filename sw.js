@@ -1,5 +1,5 @@
-// Service Worker for MB-500 Offline Quiz Tool - v29 (Fix Q152 Box 3 & show code/exhibit images on hotspot questions)
-const CACHE_NAME = 'mb500-cache-v29';
+// Service Worker for MB-500 Offline Quiz Tool - v30 (Fix Q162 + all 12 Hotspot missing boxes)
+const CACHE_NAME = 'mb500-cache-v30';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',

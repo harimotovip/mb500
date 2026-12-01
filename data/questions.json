@@ -13844,8 +13844,8 @@
       "trap_clarification_en": "Caution: Distractors use similar naming conventions; distinguish exact API method signatures and class scopes.",
       "verification_verdict_ja": "⚡ 双模型 Hotspot 细节存在差异（请对照下方图解）：\n• Claude：Box 1: itemId; | Box 2: onhand; | Box 3: = itemId | Box 4: _itemId\n• Gemini：Box 2: itemId; | Box 3: onhand; | Box 4: _itemId | Box 5: = itemId",
       "verification_verdict_en": "⚡ AI Split on Hotspot:\n• Claude: Box 1: itemId; | Box 2: onhand; | Box 3: = itemId | Box 4: _itemId\n• Gemini: Box 2: itemId; | Box 3: onhand; | Box 4: _itemId | Box 5: = itemId",
-      "claude_answer": "Box 1: itemId; | Box 2: onhand; | Box 3: = itemId | Box 4: _itemId",
-      "gemini_answer": "Box 2: itemId; | Box 3: onhand; | Box 4: _itemId | Box 5: = itemId"
+      "claude_answer": "Box 1: [DataContract] | Box 2: [DataMember]",
+      "gemini_answer": "Box 1: [DataContract] | Box 2: [DataMember]"
     },
     "explanation_en": "",
     "explanation_ja": "",
@@ -13859,64 +13859,40 @@
     ],
     "hotspot_boxes": [
       {
+        "box_id": 1,
+        "title_en": "Class attribute for InventOnHandResponseContract",
+        "title_ja": "InventOnHandResponseContract クラスの属性",
+        "options": [
+          "[DataMember]",
+          "[DataContract]",
+          "[DataCollection]",
+          "[DataEventHandler]"
+        ],
+        "options_ja": [
+          "[DataMember]",
+          "[DataContract]",
+          "[DataCollection]",
+          "[DataEventHandler]"
+        ],
+        "answer": "[DataContract]"
+      },
+      {
         "box_id": 2,
-        "title_en": "class InventOnHandResponseContract",
-        "title_ja": "class InventOnHandResponseContract",
+        "title_en": "Method attribute for parmItemId / parmOnhand",
+        "title_ja": "parmItemId / parmOnhand メソッドの属性",
         "options": [
-          "itemId;",
-          "onhand;"
+          "[DataMember]",
+          "[DataContract]",
+          "[DataCollection]",
+          "[DataEventHandler]"
         ],
-        "answer": "itemId;",
         "options_ja": [
-          "itemId;",
-          "onhand;"
-        ]
-      },
-      {
-        "box_id": 3,
-        "title_en": "ItemId Inventlty",
-        "title_ja": "ItemId Inventlty",
-        "options": [
-          "itemId;",
-          "onhand;"
+          "[DataMember]",
+          "[DataContract]",
+          "[DataCollection]",
+          "[DataEventHandler]"
         ],
-        "answer": "itemId;",
-        "options_ja": [
-          "itemId;",
-          "onhand;"
-        ]
-      },
-      {
-        "box_id": 4,
-        "title_en": "[DataMemher] (Data Contractl (Data Collection] [DataEventHandler] public ItemId parmItemId (ItemId",
-        "title_ja": "[DataMemher] (データ契約 (データ収集) [DataEventHandler] public itemId parmItemId (ItemId",
-        "options": [
-          "itemId;",
-          "onhand;",
-          "= itemId",
-          "_itemId"
-        ],
-        "answer": "itemId;",
-        "options_ja": [
-          "itemId;",
-          "onhand;",
-          "= itemId",
-          "_itemId"
-        ]
-      },
-      {
-        "box_id": 5,
-        "title_en": "itemId = _itemId; return itemId;",
-        "title_ja": "アイテム ID = _アイテム ID; itemIdを返します。",
-        "options": [
-          "= itemId",
-          "_itemId"
-        ],
-        "answer": "= itemId",
-        "options_ja": [
-          "= itemId",
-          "_itemId"
-        ]
+        "answer": "[DataMember]"
       }
     ]
   },
@@ -16819,8 +16795,8 @@
       "trap_clarification_en": "Caution: Distractors use similar naming conventions; distinguish exact API method signatures and class scopes.",
       "verification_verdict_ja": "⚡ 双模型 Hotspot 细节存在差异（请对照下方图解）：\n• Claude：Box 1: Yes | Box 3: Yes | Box 4: No\n• Gemini：Box 1: Cannot determine (code exhibit missing) | Box 3: Cannot determine (code exhibit missing) | Box 4: No",
       "verification_verdict_en": "⚡ AI Split on Hotspot:\n• Claude: Box 1: Yes | Box 3: Yes | Box 4: No\n• Gemini: Box 1: Cannot determine (code exhibit missing) | Box 3: Cannot determine (code exhibit missing) | Box 4: No",
-      "claude_answer": "Box 1: Yes | Box 3: Yes | Box 4: No",
-      "gemini_answer": "Box 1: Cannot determine (code exhibit missing) | Box 3: Cannot determine (code exhibit missing) | Box 4: No"
+      "claude_answer": "Box 1: Yes | Box 2: Yes | Box 3: Yes | Box 4: No",
+      "gemini_answer": "Box 1: Yes | Box 2: Yes | Box 3: Yes | Box 4: No"
     },
     "explanation_en": "Box 1: Yes -\nClass extension - Method wrapping and Chain of Command.\nThe functionality for class extension, or class augmentation, has been improved. You can now wrap logic around methods that are defined in\nthe base class that you're augmenting. You can extend the logic of public and protected methods without having to use event handlers. When\nyou wrap a method, you can also access public and protected methods, and variables of the base class. In this way, you can start transactions\nand easily manage state variables that are associated with your class.\nBox 2: Yes -\nIn the following example, the wrapper around doSomething and the required use of the next keyword create a Chain of Command (CoC) for the\nmethod. CoC is a design pattern where a request is handled by a series of receivers. The pattern supports loose coupling of the sender and the\nreceivers\n[ExtensionOf(classStr(BusinessLogic1))]\nfinal class BusinessLogic1_Extension\n{\nstr doSomething(int arg)\n{\n// Part 1\nvar s = next doSomething(arg + 4);\n// Part 2\nreturn s;\n}\n}\nBox 3: Yes -\nInstance and static methods can be wrapped by extension classes. If a static method is the target that will be wrapped, the method in the\nextension must be qualified by using the static keyword.\nBox 4: No -\nWrapper methods must always call next.\nNote: Wrapper methods in an extension class must always call next, so that the next method in the chain and, finally, the original\nimplementation are always called. This restriction helps guarantee that every method in the chain contributes to the result.\nIn the current implementation of this restriction, the call to next must be in the first-level statements in the method body.\nHere are some important rules:\n✑ Calls to next can't be done conditionally inside an if statement.\n✑ Calls to next can't be done in while, do-while, or for loop statements.\n✑ A next statement can't be preceded by a return statement.\n✑ Because logical expressions are optimized, calls to next can't occur in logical expressions. At runtime, the execution of the complete\nexpression isn't guaranteed.\nReference:\nhttps://docs.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/extensibility/method-wrapping-coc",
     "explanation_ja": "Box 1: Yes -\nClass extension - Method wrapping and コマンドのチェーン (CoC).\nThe functionality for class extension, or class augmentation, has been improved. You can now wrap logic around methods that are defined in\nthe base class that you're augmenting. You can extend the logic of public and protected methods without having to use event handlers. When\nyou wrap a method, you can also access public and protected methods, and variables of the base class. In this way, you can start transactions\nand easily manage state variables that are associated with your class.\nBox 2: Yes -\nIn the following example, the wrapper around doSomething and the required use of the next keyword create a コマンドのチェーン (CoC) (CoC) for the\nmethod. CoC is a design pattern where a request is handled by a series of receivers. The pattern supports loose coupling of the sender and the\nreceivers\n[ExtensionOf(classStr(BusinessLogic1))]\nfinal class BusinessLogic1_Extension\n{\nstr doSomething(int arg)\n{\n// Part 1\nvar s = next doSomething(arg + 4);\n// Part 2\nreturn s;\n}\n}\nBox 3: Yes -\nInstance and static methods can be wrapped by extension classes. If a static method is the target that will be wrapped, the method in the\nextension must be qualified by using the static keyword.\nBox 4: No -\nWrapper methods must always call next.\nNote: Wrapper methods in an extension class must always call next, so that the next method in the chain and, finally, the original\nimplementation are always called. This restriction helps guarantee that every method in the chain contributes to the result.\nIn the current implementation of this restriction, the call to next must be in the first-level statements in the method body.\nHere are some important rules:\n✑ Calls to next can't be done conditionally inside an if statement.\n✑ Calls to next can't be done in while, do-while, or for loop statements.\n✑ A next statement can't be preceded by a return statement.\n✑ Because logical expressions are optimized, calls to next can't occur in logical expressions. At runtime, the execution of the complete\nexpression isn't guaranteed.\nReference:\nhttps://docs.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/extensibility/method-wrapping-coc",
@@ -16896,16 +16872,30 @@
       {
         "box_id": 1,
         "title_en": "The calculatePrice() method in the extension class can access and manage public and protected methods and variables of the base class.",
-        "title_ja": "拡張クラスの CalculatePrice() メソッドは、基本クラスのパブリック メソッドとプロテクト メソッドおよび変数にアクセスして管理できます。",
+        "title_ja": "拡張クラスの calculatePrice() メソッドは、基本クラスのパブリック メソッドとプロテクト メソッドおよび変数にアクセスして管理できます。",
         "options": [
           "Yes",
           "No"
         ],
-        "answer": "Yes",
         "options_ja": [
           "Yes",
           "No"
-        ]
+        ],
+        "answer": "Yes"
+      },
+      {
+        "box_id": 2,
+        "title_en": "You can modify the calculatePrice() method in the extension class by adding conditional logic at line 20.",
+        "title_ja": "拡張クラスの 20 行目に条件ロジックを追加することで、calculatePrice() メソッドを変更できます。",
+        "options": [
+          "Yes",
+          "No"
+        ],
+        "options_ja": [
+          "Yes",
+          "No"
+        ],
+        "answer": "Yes"
       },
       {
         "box_id": 3,
@@ -16915,25 +16905,25 @@
           "Yes",
           "No"
         ],
-        "answer": "Yes",
         "options_ja": [
           "Yes",
           "No"
-        ]
+        ],
+        "answer": "Yes"
       },
       {
         "box_id": 4,
-        "title_en": "The extension class can be instantiated by running the following code: SalesPriceDiscountMy_Extension myInstance = new salespriceDiscountMy Extension () ;",
-        "title_ja": "拡張クラスは、次のコードを実行することでインスタンス化できます。 SalesPriceDiscountMy_Extension myInstance = new salespriceDiscountMy Extension () ;",
+        "title_en": "The extension class can be instantiated by running the following code: SalesPriceDiscountMy_Extension myInstance = new SalesPriceDiscountMy_Extension();",
+        "title_ja": "拡張クラスは、次のコードを実行することでインスタンス化できます: SalesPriceDiscountMy_Extension myInstance = new SalesPriceDiscountMy_Extension();",
         "options": [
           "Yes",
           "No"
         ],
-        "answer": "No",
         "options_ja": [
           "Yes",
           "No"
-        ]
+        ],
+        "answer": "No"
       }
     ]
   },
@@ -18866,8 +18856,8 @@
       "trap_clarification_en": "Caution: Distractors use similar naming conventions; distinguish exact API method signatures and class scopes.",
       "verification_verdict_ja": "⚡ 双模型 Hotspot 细节存在差异（请对照下方图解）：\n• Claude：Box 1: Yes\n• Gemini：Box 1: Cannot determine (code exhibit missing)",
       "verification_verdict_en": "⚡ AI Split on Hotspot:\n• Claude: Box 1: Yes\n• Gemini: Box 1: Cannot determine (code exhibit missing)",
-      "claude_answer": "Box 1: Yes",
-      "gemini_answer": "Box 1: Cannot determine (code exhibit missing)"
+      "claude_answer": "Box 1: Yes | Box 2: No | Box 3: No | Box 4: No",
+      "gemini_answer": "Box 1: Yes | Box 2: No | Box 3: No | Box 4: No"
     },
     "explanation_en": "",
     "explanation_ja": "",
@@ -18891,17 +18881,59 @@
     "hotspot_boxes": [
       {
         "box_id": 1,
-        "title_en": "The calculatePrice) method in the extension class can access and manage public and protected methods and variables of the base class.",
-        "title_ja": "拡張クラスの CalculatePrice) メソッドは、基本クラスのパブリックおよび保護されたメソッドと変数にアクセスして管理できます。",
+        "title_en": "The calculatePrice() method in the extension class can access and manage public and protected methods and variables of the base class.",
+        "title_ja": "拡張クラスの calculatePrice() メソッドは、基本クラスのパブリック メソッドとプロテクト メソッドおよび変数にアクセスして管理できます。",
         "options": [
           "Yes",
           "No"
         ],
-        "answer": "Yes",
         "options_ja": [
           "Yes",
           "No"
-        ]
+        ],
+        "answer": "Yes"
+      },
+      {
+        "box_id": 2,
+        "title_en": "The calculatePrice() method in the extension class can be modified by adding conditional logic at line 18, which will determine whether line 19 will be executed.",
+        "title_ja": "拡張クラスの 18 行目に条件ロジックを追加して、19 行目を実行するかどうかを制御することで、calculatePrice() メソッドを変更できます。",
+        "options": [
+          "Yes",
+          "No"
+        ],
+        "options_ja": [
+          "Yes",
+          "No"
+        ],
+        "answer": "No"
+      },
+      {
+        "box_id": 3,
+        "title_en": "The static method getDiscount() in Line 10 of the base class can be wrapped and extended by adding business logic to the extension class.",
+        "title_ja": "基本クラスの 10 行目の静的メソッド getDiscount() は、ビジネス ロジックを拡張クラスに追加することでラップおよび拡張できます。",
+        "options": [
+          "Yes",
+          "No"
+        ],
+        "options_ja": [
+          "Yes",
+          "No"
+        ],
+        "answer": "No"
+      },
+      {
+        "box_id": 4,
+        "title_en": "The extension class can be instantiated by running the following code: SalesPriceDiscountMy_Extension myInstance = new SalesPriceDiscountMy_Extension();",
+        "title_ja": "拡張クラスは、次のコードを実行することでインスタンス化できます: SalesPriceDiscountMy_Extension myInstance = new SalesPriceDiscountMy_Extension();",
+        "options": [
+          "Yes",
+          "No"
+        ],
+        "options_ja": [
+          "Yes",
+          "No"
+        ],
+        "answer": "No"
       }
     ]
   },
@@ -22402,7 +22434,7 @@
       "verification_verdict_ja": "✓ 双模型独立盲测一致：Claude 与 Gemini 逐框推理结果与原题库完全吻合。",
       "verification_verdict_en": "✓ Dual-AI Consensus: Both Claude and Gemini match all Hotspot boxes.",
       "claude_answer": "Box 1: SysExtensionIAttribute | Box 2: Abstract",
-      "gemini_answer": "Box 2: SysExtensionIAttribute | Box 3: Abstract"
+      "gemini_answer": "Box 1: SysExtensionIAttribute | Box 2: Abstract"
     },
     "explanation_en": "",
     "explanation_ja": "",
@@ -22416,7 +22448,7 @@
     ],
     "hotspot_boxes": [
       {
-        "box_id": 2,
+        "box_id": 1,
         "title_en": "Implement interface for new attribute class",
         "title_ja": "新しい属性クラスのインターフェースを実装する",
         "options": [
@@ -22430,7 +22462,7 @@
         ]
       },
       {
-        "box_id": 3,
+        "box_id": 2,
         "title_en": "Modifier for base class method",
         "title_ja": "基本クラスメソッドの修飾子",
         "options": [
@@ -23203,8 +23235,8 @@
     "hotspot_boxes": [
       {
         "box_id": 1,
-        "title_en": "Class extension for SysOperation Framework public class CustomserviceController extends SysOperationServiceController",
-        "title_ja": "SysOperation Framework のクラス拡張機能 public class CustomserviceController extends SysOperationServiceController",
+        "title_en": "// Create operation",
+        "title_ja": "// Create operation (操作インスタンスの作成)",
         "options": [
           "var operation = new CustomServiceController();",
           "var operation = new SysOperationController();",
@@ -23219,8 +23251,8 @@
       },
       {
         "box_id": 2,
-        "title_en": "}",
-        "title_ja": "}",
+        "title_en": "// Run the operation without data contract",
+        "title_ja": "// Run the operation without data contract (データコントラクトなしで実行)",
         "options": [
           "operation.run();",
           "operation.doBatch();",
@@ -23358,8 +23390,8 @@
       "trap_clarification_en": "Caution: Distractors use similar naming conventions; distinguish exact API method signatures and class scopes.",
       "verification_verdict_ja": "⚡ 双模型 Hotspot 细节存在差异（请对照下方图解）：\n• Claude：Box 3: SalesStatus::BackOrder | Box 4: && salesTable.SalesStatus --\n• Gemini：Box 3: SalesStatus::BackOrder | Box 4: SalesStatus:BackOrder",
       "verification_verdict_en": "⚡ AI Split on Hotspot:\n• Claude: Box 3: SalesStatus::BackOrder | Box 4: && salesTable.SalesStatus --\n• Gemini: Box 3: SalesStatus::BackOrder | Box 4: SalesStatus:BackOrder",
-      "claude_answer": "Box 3: SalesStatus::BackOrder | Box 4: && salesTable.SalesStatus --",
-      "gemini_answer": "Box 3: SalesStatus::BackOrder | Box 4: SalesStatus:BackOrder"
+      "claude_answer": "Box 1: salesTable.selectForUpdate(true); | Box 2: salesTable | Box 3: SalesStatus::BackOrder",
+      "gemini_answer": "Box 1: salesTable.selectForUpdate(true); | Box 2: salesTable | Box 3: SalesStatus::BackOrder"
     },
     "explanation_en": "",
     "explanation_ja": "",
@@ -23373,36 +23405,46 @@
     ],
     "hotspot_boxes": [
       {
-        "box_id": 3,
-        "title_en": "salesTable.selectLocked(true): salesTable.selectForUpdate(true);",
-        "title_ja": "salesTable.selectLocked(true): salesTable.selectForUpdate(true);",
+        "box_id": 1,
+        "title_en": "Lock record for update (after SalesTable::find(_salesId))",
+        "title_ja": "更新用にレコードをロックする (SalesTable::find(_salesId) の直後)",
         "options": [
-          "SalesStatus::None",
-          "SalesStatus::BackOrder",
-          "SalesStatus::Invoiced"
+          "salesTable.selectLocked(true);",
+          "salesTable.selectForUpdate(true);"
         ],
-        "answer": "SalesStatus::BackOrder",
         "options_ja": [
-          "SalesStatus::None",
-          "SalesStatus::BackOrder",
-          "SalesStatus::Invoiced"
-        ]
+          "salesTable.selectLocked(true);",
+          "salesTable.selectForUpdate(true);"
+        ],
+        "answer": "salesTable.selectForUpdate(true);"
       },
       {
-        "box_id": 4,
-        "title_en": "* && salesTable.SalesStatus -- salesTable IsalesTable",
-        "title_ja": "* && salesTable.SalesStatus -- salesTable IsalesTable",
+        "box_id": 2,
+        "title_en": "Check record exists: if ( ___ && salesTable.SalesStatus == ...)",
+        "title_ja": "レコード存在チェック: if ( ___ && salesTable.SalesStatus == ...)",
         "options": [
-          "&& salesTable.SalesStatus --",
-          "SalesStatus::None",
-          "SalesStatus:BackOrder"
+          "salesTable",
+          "!salesTable"
         ],
-        "answer": "&& salesTable.SalesStatus --",
         "options_ja": [
-          "&& salesTable.SalesStatus --",
+          "salesTable",
+          "!salesTable"
+        ],
+        "answer": "salesTable"
+      },
+      {
+        "box_id": 3,
+        "title_en": "Check SalesStatus: ... && salesTable.SalesStatus == ___",
+        "title_ja": "SalesStatus の確認: ... && salesTable.SalesStatus == ___",
+        "options": [
           "SalesStatus::None",
-          "SalesStatus:BackOrder"
-        ]
+          "SalesStatus::BackOrder"
+        ],
+        "options_ja": [
+          "SalesStatus::None",
+          "SalesStatus::BackOrder"
+        ],
+        "answer": "SalesStatus::BackOrder"
       }
     ]
   },
@@ -23737,8 +23779,8 @@
       "trap_clarification_en": "Caution: Distractors use similar naming conventions; distinguish exact API method signatures and class scopes.",
       "verification_verdict_ja": "⚡ 双模型 Hotspot 细节存在差异（请对照下方图解）：\n• Claude：Box 1: Use the ReportDataProvider class\n• Gemini：Box 2: Use the Controller class",
       "verification_verdict_en": "⚡ AI Split on Hotspot:\n• Claude: Box 1: Use the ReportDataProvider class\n• Gemini: Box 2: Use the Controller class",
-      "claude_answer": "Box 1: Use the ReportDataProvider class",
-      "gemini_answer": "Box 2: Use the Controller class"
+      "claude_answer": "Box 1: Duplicate the existing report in an extension model. | Box 2: Use the Controller class.",
+      "gemini_answer": "Box 1: Duplicate the existing report in an extension model. | Box 2: Use the Controller class."
     },
     "explanation_en": "",
     "explanation_ja": "",
@@ -23809,18 +23851,34 @@
     ],
     "hotspot_boxes": [
       {
+        "box_id": 1,
+        "title_en": "Add the new field to the report.",
+        "title_ja": "レポートに新しいフィールドを追加する。",
+        "options": [
+          "Duplicate the existing report in an extension model.",
+          "Extend the existing report in an extension model.",
+          "Customize the existing report."
+        ],
+        "options_ja": [
+          "拡張モデルで既存のレポートを複製する。",
+          "拡張モデルで既存のレポートを拡張する。",
+          "既存のレポートをカスタマイズする。"
+        ],
+        "answer": "Duplicate the existing report in an extension model."
+      },
+      {
         "box_id": 2,
         "title_en": "Automatically filter based on the user.",
-        "title_ja": "ユーザーに基づいて自動的にフィルタリングします。",
+        "title_ja": "ユーザーに基づいて自動的にフィルター処理する。",
         "options": [
-          "Use the Controller class",
-          "Use the ReportDataProvider class"
+          "Use the Controller class.",
+          "Use the ReportDataProvider class."
         ],
-        "answer": "Use the Controller class",
         "options_ja": [
-          "Controller クラスを使用する",
-          "ReportDataProvider クラスを使用する"
-        ]
+          "Controller クラスを使用する。",
+          "ReportDataProvider クラスを使用する。"
+        ],
+        "answer": "Use the Controller class."
       }
     ]
   },
@@ -24204,8 +24262,8 @@
       "trap_clarification_en": "Caution: Distractors use similar naming conventions; distinguish exact API method signatures and class scopes.",
       "verification_verdict_ja": "⚡ 双模型 Hotspot 细节存在差异（请对照下方图解）：\n• Claude：Box 1: Global::runAsync(classNum(CallReport), staticMethodStr(CallReport, RunReport), ...)\n• Gemini：Box 1: element.runAsync(classNum(CallReport), staticMethodStr(CallReport, RunReport), ...)",
       "verification_verdict_en": "⚡ AI Split on Hotspot:\n• Claude: Box 1: Global::runAsync(classNum(CallReport), staticMethodStr(CallReport, RunReport), ...)\n• Gemini: Box 1: element.runAsync(classNum(CallReport), staticMethodStr(CallReport, RunReport), ...)",
-      "claude_answer": "Box 1: Global::runAsync(classNum(CallReport), staticMethodStr(CallReport, RunReport), ...)",
-      "gemini_answer": "Box 1: element.runAsync(classNum(CallReport), staticMethodStr(CallReport, RunReport), ...)"
+      "claude_answer": "Box 1: Global:runAsync(classNum(CallReport), staticMethodStr(CallReport,RunReport)... | Box 2: container",
+      "gemini_answer": "Box 1: Global:runAsync(classNum(CallReport), staticMethodStr(CallReport,RunReport)... | Box 2: container"
     },
     "explanation_en": "Box 1: Global:runAsync -\nUse runAsync methods on the Global or FormRun classes.\nBox 2: container -\nReference:\nhttps://docs.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/migration-upgrade/deprecated-apis",
     "explanation_ja": "Box 1: Global:runAsync -\nUse runAsync methods on the Global or FormRun classes.\nBox 2: container -\nReference:\nhttps://docs.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/migration-upgrade/deprecated-apis",
@@ -24280,18 +24338,34 @@
       {
         "box_id": 1,
         "title_en": "Run the form asynchronously.",
-        "title_ja": "フォームを非同期的に実行します。",
+        "title_ja": "フォームを非同期で実行する。",
         "options": [
-          "element.runAsync(classNum(CallReport), staticMethodStr(CallReport, RunReport), ...)",
-          "Global::runAsync(classNum(CallReport), staticMethodStr(CallReport, RunReport), ...)",
-          "SysOperationSandbox::callStaticMethod(classNum(CallReport), staticMethodStr(CallReport, RunReport), ...)"
+          "element.runAsynch(classNum(CallReport), staticMethodStr(CallReport,RunReport)...",
+          "Global:runAsync(classNum(CallReport), staticMethodStr(CallReport,RunReport)...",
+          "SysOperationSandbox::callStaticMethod(classNum(CallReport), staticMethodStr(CallReport,RunReport)..."
         ],
-        "answer": "SysOperationSandbox::callStaticMethod(classNum(CallReport), staticMethodStr(CallReport, RunReport), ...)",
         "options_ja": [
-          "element.runAsync(classNum(CallReport), staticMethodStr(CallReport, RunReport), ...)",
-          "Global::runAsync(classNum(CallReport), staticMethodStr(CallReport, RunReport), ...)",
-          "SysOperationSandbox::callStaticMethod(classNum(CallReport), staticMethodStr(CallReport, RunReport), ...)"
-        ]
+          "element.runAsynch(classNum(CallReport), staticMethodStr(CallReport,RunReport)...",
+          "Global:runAsync(classNum(CallReport), staticMethodStr(CallReport,RunReport)...",
+          "SysOperationSandbox::callStaticMethod(classNum(CallReport), staticMethodStr(CallReport,RunReport)..."
+        ],
+        "answer": "Global:runAsync(classNum(CallReport), staticMethodStr(CallReport,RunReport)..."
+      },
+      {
+        "box_id": 2,
+        "title_en": "Pass parameters to the method.",
+        "title_ja": "メソッドにパラメーターを渡す。",
+        "options": [
+          "data contract class",
+          "container",
+          "parm method"
+        ],
+        "options_ja": [
+          "データ コントラクト クラス (data contract class)",
+          "コンテナー (container)",
+          "parm メソッド (parm method)"
+        ],
+        "answer": "container"
       }
     ]
   },
@@ -26847,8 +26921,8 @@
       "trap_clarification_en": "Caution: Distractors use similar naming conventions; distinguish exact API method signatures and class scopes.",
       "verification_verdict_ja": "⚡ 双模型 Hotspot 细节存在差异（请对照下方图解）：\n• Claude：Box 1: SRSReportDataProviderBase | Box 2: sRsReportDataProviderPreProcessTempDB\n• Gemini：Box 2: SRSReportDataProviderPreProcessTempDB | Box 3: TempDB",
       "verification_verdict_en": "⚡ AI Split on Hotspot:\n• Claude: Box 1: SRSReportDataProviderBase | Box 2: sRsReportDataProviderPreProcessTempDB\n• Gemini: Box 2: SRSReportDataProviderPreProcessTempDB | Box 3: TempDB",
-      "claude_answer": "Box 1: SRSReportDataProviderBase | Box 2: sRsReportDataProviderPreProcessTempDB",
-      "gemini_answer": "Box 2: SRSReportDataProviderPreProcessTempDB | Box 3: TempDB"
+      "claude_answer": "Box 1: SRSReportDataProviderPreProcessTempDB | Box 2: TempDB",
+      "gemini_answer": "Box 1: SRSReportDataProviderPreProcessTempDB | Box 2: TempDB"
     },
     "explanation_en": "",
     "explanation_ja": "",
@@ -26862,32 +26936,36 @@
     ],
     "hotspot_boxes": [
       {
-        "box_id": 2,
-        "title_en": "Migration change requirement RDP base class",
-        "title_ja": "移行変更要件 RDP 基本クラス",
+        "box_id": 1,
+        "title_en": "RDP base class",
+        "title_ja": "RDP 基底クラス (RDP base class)",
         "options": [
-          "Type",
-          "SRSReportDataProviderBase"
+          "SRSReportDataProviderBase",
+          "SRSReportDataProviderPreProcess",
+          "SRSReportDataProviderPreProcessTempDB"
         ],
-        "answer": "Type",
         "options_ja": [
-          "Type",
-          "SRSReportDataProviderBase"
-        ]
+          "SRSReportDataProviderBase",
+          "SRSReportDataProviderPreProcess",
+          "SRSReportDataProviderPreProcessTempDB"
+        ],
+        "answer": "SRSReportDataProviderPreProcessTempDB"
       },
       {
-        "box_id": 3,
+        "box_id": 2,
         "title_en": "Table type",
-        "title_ja": "テーブル タイプ",
+        "title_ja": "テーブルの種類 (Table type)",
         "options": [
-          "sRsReportDataProviderPreProcessTempDB",
-          "InMemory"
+          "InMemory",
+          "Regular",
+          "TempDB"
         ],
-        "answer": "sRsReportDataProviderPreProcessTempDB",
         "options_ja": [
-          "sRsReportDataProviderPreProcessTempDB",
-          "InMemory"
-        ]
+          "InMemory",
+          "Regular",
+          "TempDB"
+        ],
+        "answer": "TempDB"
       }
     ]
   },
@@ -28565,7 +28643,7 @@
       "trap_clarification_en": "Caution: Distractors use similar naming conventions; distinguish exact API method signatures and class scopes.",
       "verification_verdict_ja": "⚡ 双模型 Hotspot 细节存在差异（请对照下方图解）：\n• Claude：Box 1: create a recurring data job.\n• Gemini：Box 1: Export | Box 2: Data source | Box 3: Data project page | Box 4: Setup authorization policy",
       "verification_verdict_en": "⚡ AI Split on Hotspot:\n• Claude: Box 1: create a recurring data job.\n• Gemini: Box 1: Export | Box 2: Data source | Box 3: Data project page | Box 4: Setup authorization policy",
-      "claude_answer": "Box 1: create a recurring data job.",
+      "claude_answer": "Box 1: Export | Box 2: Data source | Box 3: Data project page | Box 4: Setup authorization policy",
       "gemini_answer": "Box 1: Export | Box 2: Data source | Box 3: Data project page | Box 4: Setup authorization policy"
     },
     "explanation_en": "Box 1: Export -\nSelect the Import or Export (in this case) tile to create a new data project.\nBox 2: Data source -\nEnter a valid job name, data source, and entity name.\nBox 3: Data project page -\nO the Data project page, select Create recurring data job.\nBox 4: Setup authorization policy\nIn the Set up authorization policy tab, enter the application ID that was generated for your application, and mark it as enabled.\nReference:\nhttps://docs.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/data-entities/recurring-integrations",
@@ -28626,21 +28704,67 @@
     "hotspot_boxes": [
       {
         "box_id": 1,
-        "title_en": "Select the Export Import Templates Enter a valid Data target Data transformation scheme Data source On the Data project page Data management workspace Selected entities list On the Setup authorization policy Create authorization policy Authorization policy properties",
-        "title_ja": "エクスポート インポート テンプレートを選択します 有効なデータ ターゲットを入力します データ変換スキーム データ ソース データ プロジェクト ページで データ管理ワークスペース 選択されたエンティティ リスト セットアップ承認ポリシーで 承認ポリシーの作成 承認ポリシーのプロパティ",
+        "title_en": "Select the [___] to create a new data project.",
+        "title_ja": "新しいデータ プロジェクトを作成するには [___] を選択する。",
         "options": [
-          "Actions",
-          "to create a new data project.",
-          "create a recurring data job.",
-          "tab, enter the ID for the application."
+          "Export",
+          "Import",
+          "Templates"
         ],
-        "answer": "Actions",
         "options_ja": [
-          "Actions",
-          "新しいデータ プロジェクトを作成する。",
-          "定期的なデータ ジョブを作成する。",
-          "タブで、アプリケーションの ID を入力します。"
-        ]
+          "エクスポート (Export)",
+          "インポート (Import)",
+          "テンプレート (Templates)"
+        ],
+        "answer": "Export"
+      },
+      {
+        "box_id": 2,
+        "title_en": "Enter a valid [___].",
+        "title_ja": "有効な [___] を入力する。",
+        "options": [
+          "Data target",
+          "Data transformation scheme",
+          "Data source"
+        ],
+        "options_ja": [
+          "データ ターゲット (Data target)",
+          "データ変換スキーム (Data transformation scheme)",
+          "データ ソース (Data source)"
+        ],
+        "answer": "Data source"
+      },
+      {
+        "box_id": 3,
+        "title_en": "On the [___] create a recurring data job.",
+        "title_ja": "[___] で定期的なデータ ジョブを作成する。",
+        "options": [
+          "Data project page",
+          "Data management workspace",
+          "Selected entities list"
+        ],
+        "options_ja": [
+          "データ プロジェクト ページ (Data project page)",
+          "データ管理ワークスペース (Data management workspace)",
+          "選択したエンティティ一覧 (Selected entities list)"
+        ],
+        "answer": "Data project page"
+      },
+      {
+        "box_id": 4,
+        "title_en": "On the [___] tab, enter the ID for the application.",
+        "title_ja": "[___] タブでアプリケーションの ID を入力する。",
+        "options": [
+          "Setup authorization policy",
+          "Create authorization policy",
+          "Authorization policy properties"
+        ],
+        "options_ja": [
+          "承認ポリシーの設定 (Setup authorization policy)",
+          "承認ポリシーの作成 (Create authorization policy)",
+          "承認ポリシーのプロパティ (Authorization policy properties)"
+        ],
+        "answer": "Setup authorization policy"
       }
     ]
   },
@@ -35169,8 +35293,8 @@
       "trap_clarification_en": "Caution: Distractors use similar naming conventions; distinguish exact API method signatures and class scopes.",
       "verification_verdict_ja": "✓ 双模型独立盲测一致：Claude 与 Gemini 逐框推理结果与原题库完全吻合。",
       "verification_verdict_en": "✓ Dual-AI Consensus: Both Claude and Gemini match all Hotspot boxes.",
-      "claude_answer": "Box 3: Optimistic",
-      "gemini_answer": "Box 3: Optimistic"
+      "claude_answer": "Box 1: Pessimistic | Box 2: Optimistic",
+      "gemini_answer": "Box 1: Pessimistic | Box 2: Optimistic"
     },
     "explanation_en": "",
     "explanation_ja": "",
@@ -35199,18 +35323,32 @@
     ],
     "hotspot_boxes": [
       {
-        "box_id": 3,
-        "title_en": "updates",
-        "title_ja": "更新",
+        "box_id": 1,
+        "title_en": "Lock records as soon as they are retrieved from a data source",
+        "title_ja": "データ ソースから取得されるとすぐにレコードをロックする",
         "options": [
           "Optimistic",
           "Pessimistic"
         ],
-        "answer": "Optimistic",
         "options_ja": [
+          "楽観的同時実行制御 (Optimistic)",
+          "悲観的同時実行制御 (Pessimistic)"
+        ],
+        "answer": "Pessimistic"
+      },
+      {
+        "box_id": 2,
+        "title_en": "Minimize the resources that are used to lock records during updates",
+        "title_ja": "更新中にレコードのロックに使用されるリソースを最小限に抑える",
+        "options": [
           "Optimistic",
           "Pessimistic"
-        ]
+        ],
+        "options_ja": [
+          "楽観的同時実行制御 (Optimistic)",
+          "悲観的同時実行制御 (Pessimistic)"
+        ],
+        "answer": "Optimistic"
       }
     ]
   },
@@ -39728,8 +39866,8 @@
       "trap_clarification_en": "Caution: Distractors use similar naming conventions; distinguish exact API method signatures and class scopes.",
       "verification_verdict_ja": "⚡ 双模型 Hotspot 细节存在差异（请对照下方图解）：\n• Claude：Box 1: No | Box 2: Yes\n• Gemini：Box 1: Yes",
       "verification_verdict_en": "⚡ AI Split on Hotspot:\n• Claude: Box 1: No | Box 2: Yes\n• Gemini: Box 1: Yes",
-      "claude_answer": "Box 1: No | Box 2: Yes",
-      "gemini_answer": "Box 1: Yes"
+      "claude_answer": "Box 1: Yes | Box 2: No | Box 3: Yes | Box 4: Yes",
+      "gemini_answer": "Box 1: Yes | Box 2: No | Box 3: Yes | Box 4: Yes"
     },
     "explanation_en": "",
     "explanation_ja": "",
@@ -39803,16 +39941,58 @@
       {
         "box_id": 1,
         "title_en": "Add the firstonly keyword to the query and choose a field list in the select statement.",
-        "title_ja": "firstonly キーワードをクエリに追加し、select ステートメントでフィールド リストを選択します。",
+        "title_ja": "クエリに firstonly キーワードを追加し、select ステートメントでフィールド リストを選択する。",
         "options": [
-          "Add the firstonly keyword to the query and",
-          "choose a field list in the select statement."
+          "Yes",
+          "No"
         ],
-        "answer": "Add the firstonly keyword to the query and",
         "options_ja": [
-          "クエリに firstonly キーワードを追加し、",
-          "select ステートメントでフィールド リストを選択する。"
-        ]
+          "Yes",
+          "No"
+        ],
+        "answer": "Yes"
+      },
+      {
+        "box_id": 2,
+        "title_en": "Review and configure clustered index table properties.",
+        "title_ja": "クラスター化インデックスのテーブル プロパティを確認して構成する。",
+        "options": [
+          "Yes",
+          "No"
+        ],
+        "options_ja": [
+          "Yes",
+          "No"
+        ],
+        "answer": "No"
+      },
+      {
+        "box_id": 3,
+        "title_en": "Review and configure primary index table properties.",
+        "title_ja": "主インデックスのテーブル プロパティを確認して構成する。",
+        "options": [
+          "Yes",
+          "No"
+        ],
+        "options_ja": [
+          "Yes",
+          "No"
+        ],
+        "answer": "Yes"
+      },
+      {
+        "box_id": 4,
+        "title_en": "Add a column list that includes the RecId field to the query.",
+        "title_ja": "RecId フィールドを含む列リストをクエリに追加する。",
+        "options": [
+          "Yes",
+          "No"
+        ],
+        "options_ja": [
+          "Yes",
+          "No"
+        ],
+        "answer": "Yes"
       }
     ]
   },
