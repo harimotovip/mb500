@@ -20041,7 +20041,7 @@
     "community_answer": "Box 1: Yes | Box 2: No",
     "community_votes": {},
     "ai_verdict": {
-      "correct_answer": "Box 1: Yes | Box 2: No",
+      "correct_answer": "Box 1: Yes | Box 2: Yes | Box 3: Yes | Box 4: No",
       "dump_answer": "图解下拉题（见下方标准图解对照）",
       "agreement_type": "all_agree",
       "dump_status": "accurate",
@@ -20076,10 +20076,10 @@
       "strategy_en": "This question verifies precise configuration standards for Microsoft Dynamics 365 F&O Architecture & Best Practices.",
       "trap_clarification_ja": "注意：各ドロップダウンの選択肢は一見似通った命名規則を持っていますが、API の呼び出し規約やクラス修飾子を厳密に区別してください。",
       "trap_clarification_en": "Caution: Distractors use similar naming conventions; distinguish exact API method signatures and class scopes.",
-      "verification_verdict_ja": "✓ 双模型独立盲测一致：Claude 与 Gemini 逐框推理结果与原题库完全吻合。",
-      "verification_verdict_en": "✓ Dual-AI Consensus: Both Claude and Gemini match all Hotspot boxes.",
-      "claude_answer": "Box 1: Yes | Box 2: No",
-      "gemini_answer": "Box 1: Yes | Box 2: No"
+      "verification_verdict_ja": "✓ 已对照原卷截图与双模型复核一致：\n• 正解：Box 1: Yes | Box 2: Yes | Box 3: Yes | Box 4: No",
+      "verification_verdict_en": "✓ Verified against official screenshot & dual-AI check:\n• Answer: Box 1: Yes | Box 2: Yes | Box 3: Yes | Box 4: No",
+      "claude_answer": "Box 1: Yes | Box 2: Yes | Box 3: Yes | Box 4: No",
+      "gemini_answer": "Box 1: Yes | Box 2: Yes | Box 3: Yes | Box 4: No"
     },
     "explanation_en": "",
     "explanation_ja": "",
@@ -20131,31 +20131,59 @@
     "hotspot_boxes": [
       {
         "box_id": 1,
-        "title_en": "The calculatePrice() method in the extension class can access and manage public and protected methods.",
-        "title_ja": "拡張クラスの CalculatePrice() メソッドは、パブリック メソッドとプロテクト メソッドにアクセスして管理できます。",
+        "title_en": "The calculatePrice() method in the extension class can access and manage public and protected methods and variables of the base class.",
+        "title_ja": "拡張クラスの calculatePrice() メソッドは、基本クラスのパブリック メソッドとプロテクト メソッドおよび変数にアクセスして管理できます。",
         "options": [
           "Yes",
           "No"
         ],
-        "answer": "Yes",
         "options_ja": [
           "Yes",
           "No"
-        ]
+        ],
+        "answer": "Yes"
       },
       {
         "box_id": 2,
-        "title_en": "The extension class can access private variables of the base class.",
-        "title_ja": "拡張クラスは、基本クラスのプライベート変数にアクセスできます。",
+        "title_en": "You can modify the calculatePrice() method in the extension class by adding conditional logic at line 18.",
+        "title_ja": "拡張クラスの 18 行目に条件ロジックを追加することで、calculatePrice() メソッドを変更できます。",
         "options": [
           "Yes",
           "No"
         ],
-        "answer": "No",
         "options_ja": [
           "Yes",
           "No"
-        ]
+        ],
+        "answer": "Yes"
+      },
+      {
+        "box_id": 3,
+        "title_en": "The static method getDiscount() in Line 10 of the base class can be wrapped and extended by adding business logic to the extension class.",
+        "title_ja": "基本クラスの 10 行目の静的メソッド getDiscount() は、ビジネス ロジックを拡張クラスに追加することでラップおよび拡張できます。",
+        "options": [
+          "Yes",
+          "No"
+        ],
+        "options_ja": [
+          "Yes",
+          "No"
+        ],
+        "answer": "Yes"
+      },
+      {
+        "box_id": 4,
+        "title_en": "The extension class can be instantiated by running the following code: SalesPriceDiscountMy_Extension myInstance = new SalesPriceDiscountMy_Extension();",
+        "title_ja": "拡張クラスは、次のコードを実行することでインスタンス化できます: SalesPriceDiscountMy_Extension myInstance = new SalesPriceDiscountMy_Extension();",
+        "options": [
+          "Yes",
+          "No"
+        ],
+        "options_ja": [
+          "Yes",
+          "No"
+        ],
+        "answer": "No"
       }
     ]
   },
@@ -26019,12 +26047,12 @@
         "title_ja": "公式に公開されている最新のレポート形式構成を表示します。",
         "options": [
           "Solution Component",
-          "I Lifecycle Services"
+          "Lifecycle Services"
         ],
         "answer": "Solution Component",
         "options_ja": [
           "ソリューション コンポーネント",
-          "I Lifecycle Services"
+          "Lifecycle Services"
         ]
       },
       {
@@ -34269,9 +34297,9 @@
     "community_answer": "Box 1: Add the menu item for the form to the entry point node of a new privilege. | Box 2: Add the privilege to the existing Accounts payable clerk duty.",
     "community_votes": {},
     "ai_verdict": {
-      "correct_answer": "Box 1: Add the menu item for the form to the entry point node of a new privilege. | Box 2: Add the privilege to the existing Accounts payable clerk duty.",
+      "correct_answer": "Box 1: Add the menu item for the form to the entry point node of a new privilege. | Box 2: Add the privilege to a new duty. | Box 3: Add the duty to the security role for sales managers.",
       "dump_answer": "图解下拉题（见下方标准图解对照）",
-      "agreement_type": "ai_split",
+      "agreement_type": "all_agree",
       "dump_status": "accurate",
       "badge_en": "AI Verified: Accurate",
       "badge_ja": "AI検証済み: 題庫答案正解",
@@ -34304,10 +34332,10 @@
       "strategy_en": "This question verifies precise configuration standards for Microsoft Dynamics 365 F&O Architecture & Best Practices.",
       "trap_clarification_ja": "注意：各ドロップダウンの選択肢は一見似通った命名規則を持っていますが、API の呼び出し規約やクラス修飾子を厳密に区別してください。",
       "trap_clarification_en": "Caution: Distractors use similar naming conventions; distinguish exact API method signatures and class scopes.",
-      "verification_verdict_ja": "⚡ 双模型 Hotspot 细节存在差异（请对照下方图解）：\n• Claude：Box 1: Add the menu item for the form to the entry point node of a new privilege. | Box 2: Add the privilege to the existing Accounts payable clerk duty.\n• Gemini：Box 1: Add the menu item for the form to the entry point node of a new privilege. | Box 2: N/A",
-      "verification_verdict_en": "⚡ AI Split on Hotspot:\n• Claude: Box 1: Add the menu item for the form to the entry point node of a new privilege. | Box 2: Add the privilege to the existing Accounts payable clerk duty.\n• Gemini: Box 1: Add the menu item for the form to the entry point node of a new privilege. | Box 2: N/A",
-      "claude_answer": "Box 1: Add the menu item for the form to the entry point node of a new privilege. | Box 2: Add the privilege to the existing Accounts payable clerk duty.",
-      "gemini_answer": "Box 1: Add the menu item for the form to the entry point node of a new privilege. | Box 2: N/A"
+      "verification_verdict_ja": "✓ 已对照原卷截图与双模型复核一致：\n• 正解：Box 1: Add the menu item for the form to the entry point node of a new privilege. | Box 2: Add the privilege to a new duty. | Box 3: Add the duty to the security role for sales managers.",
+      "verification_verdict_en": "✓ Verified against official screenshot & dual-AI check:\n• Answer: Box 1: Add the menu item for the form to the entry point node of a new privilege. | Box 2: Add the privilege to a new duty. | Box 3: Add the duty to the security role for sales managers.",
+      "claude_answer": "Box 1: Add the menu item for the form to the entry point node of a new privilege. | Box 2: Add the privilege to a new duty. | Box 3: Add the duty to the security role for sales managers.",
+      "gemini_answer": "Box 1: Add the menu item for the form to the entry point node of a new privilege. | Box 2: Add the privilege to a new duty. | Box 3: Add the duty to the security role for sales managers."
     },
     "explanation_en": "",
     "explanation_ja": "",
@@ -34379,31 +34407,49 @@
     "hotspot_boxes": [
       {
         "box_id": 1,
-        "title_en": "Step 1: Add the entry point to the privilege",
-        "title_ja": "ステップ 1: 権限にエントリ ポイントを追加します",
+        "title_en": "Step 1",
+        "title_ja": "ステップ 1",
         "options": [
           "Add the menu item for the form to the entry point node of a new privilege.",
-          "Add the form object to the entry point node of a new privilege."
+          "Add the form object to the entry point node of a new privilege.",
+          "Add the form object to the directaccesspermissions node of a new privilege."
         ],
-        "answer": "Add the menu item for the form to the entry point node of a new privilege.",
         "options_ja": [
           "新しい権限のエントリ ポイント ノードに、そのフォームのメニュー項目を追加する。",
-          "新しい権限のエントリ ポイント ノードにフォーム オブジェクトを追加する。"
-        ]
+          "新しい権限のエントリ ポイント ノードにフォーム オブジェクトを追加する。",
+          "新しい権限の directaccesspermissions ノードにフォーム オブジェクトを追加する。"
+        ],
+        "answer": "Add the menu item for the form to the entry point node of a new privilege."
       },
       {
         "box_id": 2,
-        "title_en": "Step 2: Assign privilege to duty/role",
-        "title_ja": "ステップ 2: 職務/役割に権限を割り当てる",
+        "title_en": "Step 2",
+        "title_ja": "ステップ 2",
         "options": [
-          "Add the privilege to the existing Accounts payable clerk duty.",
-          "Add the privilege directly to the user profile."
+          "Add the privilege to a new duty.",
+          "Add the menu item for the form to the directaccesspermissions node of a new privilege.",
+          "Add the privilege to a new security policy."
         ],
-        "answer": "Add the privilege to the existing Accounts payable clerk duty.",
         "options_ja": [
-          "既存の買掛金担当者の職務に権限を追加する。",
-          "権限をユーザー プロファイルに直接追加する。"
-        ]
+          "新しい職務 (Duty) に権限を追加する。",
+          "新しい権限の directaccesspermissions ノードにフォームのメニュー項目を追加する。",
+          "新しいセキュリティ ポリシーに権限を追加する。"
+        ],
+        "answer": "Add the privilege to a new duty."
+      },
+      {
+        "box_id": 3,
+        "title_en": "Step 3",
+        "title_ja": "ステップ 3",
+        "options": [
+          "Add the duty to the security role for sales managers.",
+          "Add the security policy to the security role for sales managers."
+        ],
+        "options_ja": [
+          "営業マネージャーのセキュリティ ロールに職務 (Duty) を追加する。",
+          "営業マネージャーのセキュリティ ロールにセキュリティ ポリシーを追加する。"
+        ],
+        "answer": "Add the duty to the security role for sales managers."
       }
     ]
   },
@@ -40437,7 +40483,7 @@
     "community_answer": "Box 1: [ExtensionOf(tableStr(WHSTmpStatusChange))] | Box 2: final",
     "community_votes": {},
     "ai_verdict": {
-      "correct_answer": "Box 1: [ExtensionOf(tableStr(WHSTmpStatusChange))] | Box 2: final",
+      "correct_answer": "Box 1: [ExtensionOf(TableStr(WHSTmpStatusChange))] | Box 2: final | Box 3: next insert(); | Box 4: this.newInventBatchId = InventSum.InventBatchId;",
       "dump_answer": "图解下拉题（见下方标准图解对照）",
       "agreement_type": "all_agree",
       "dump_status": "accurate",
@@ -40472,10 +40518,10 @@
       "strategy_en": "This question verifies precise configuration standards for Microsoft Dynamics 365 F&O Architecture & Best Practices.",
       "trap_clarification_ja": "注意：各ドロップダウンの選択肢は一見似通った命名規則を持っていますが、API の呼び出し規約やクラス修飾子を厳密に区別してください。",
       "trap_clarification_en": "Caution: Distractors use similar naming conventions; distinguish exact API method signatures and class scopes.",
-      "verification_verdict_ja": "✓ 双模型独立盲测一致：Claude 与 Gemini 逐框推理结果与原题库完全吻合。",
-      "verification_verdict_en": "✓ Dual-AI Consensus: Both Claude and Gemini match all Hotspot boxes.",
-      "claude_answer": "Box 1: [ExtensionOf(tableStr(WHSTmpStatusChange))] | Box 2: final",
-      "gemini_answer": "Box 1: [ExtensionOf(tableStr(WHSTmpStatusChange))] | Box 2: final"
+      "verification_verdict_ja": "✓ 已对照原卷截图与双模型复核一致：\n• 正解：Box 1: [ExtensionOf(TableStr(WHSTmpStatusChange))] | Box 2: final | Box 3: next insert(); | Box 4: this.newInventBatchId = InventSum.InventBatchId;",
+      "verification_verdict_en": "✓ Verified against official screenshot & dual-AI check:\n• Answer: Box 1: [ExtensionOf(TableStr(WHSTmpStatusChange))] | Box 2: final | Box 3: next insert(); | Box 4: this.newInventBatchId = InventSum.InventBatchId;",
+      "claude_answer": "Box 1: [ExtensionOf(TableStr(WHSTmpStatusChange))] | Box 2: final | Box 3: next insert(); | Box 4: this.newInventBatchId = InventSum.InventBatchId;",
+      "gemini_answer": "Box 1: [ExtensionOf(TableStr(WHSTmpStatusChange))] | Box 2: final | Box 3: next insert(); | Box 4: this.newInventBatchId = InventSum.InventBatchId;"
     },
     "explanation_en": "",
     "explanation_ja": "",
@@ -40522,30 +40568,60 @@
         "title_en": "Extension attribute for WHSTmpStatusChange table",
         "title_ja": "WHSTmpStatusChange テーブルの拡張属性",
         "options": [
-          "[ExtensionOf(tableStr(WHSTmpStatusChange))]",
-          "[ExtensionOf(classStr(WHSTmpStatusChange))]"
+          "[ExtensionOf(TableStr(WHSTmpStatusChange))]",
+          "[ExtensionOf(ClassStr(WHSTmpStatusChange))]"
         ],
-        "answer": "[ExtensionOf(tableStr(WHSTmpStatusChange))]",
         "options_ja": [
-          "[ExtensionOf(tableStr(WHSTmpStatusChange))]",
-          "[ExtensionOf(classStr(WHSTmpStatusChange))]"
-        ]
+          "[ExtensionOf(TableStr(WHSTmpStatusChange))]",
+          "[ExtensionOf(ClassStr(WHSTmpStatusChange))]"
+        ],
+        "answer": "[ExtensionOf(TableStr(WHSTmpStatusChange))]"
       },
       {
         "box_id": 2,
-        "title_en": "Class access modifier",
-        "title_ja": "クラスアクセス修飾子",
+        "title_en": "Class modifier (___ class newWHSTmpStatusChange_Table_Extension)",
+        "title_ja": "クラス修飾子 (___ class newWHSTmpStatusChange_Table_Extension)",
         "options": [
           "final",
-          "public",
-          "static"
+          "public"
         ],
-        "answer": "final",
         "options_ja": [
           "final",
-          "public",
-          "static"
-        ]
+          "public"
+        ],
+        "answer": "final"
+      },
+      {
+        "box_id": 3,
+        "title_en": "Call next insert() in CoC method",
+        "title_ja": "CoC メソッド内の next insert() 呼び出し",
+        "options": [
+          "next insert();",
+          "next public void insert()",
+          "Insert();"
+        ],
+        "options_ja": [
+          "next insert();",
+          "next public void insert()",
+          "Insert();"
+        ],
+        "answer": "next insert();"
+      },
+      {
+        "box_id": 4,
+        "title_en": "Assign InventBatchId after next insert()",
+        "title_ja": "next insert() 後の InventBatchId 代入",
+        "options": [
+          "this.newInventBatchId = InventSum.InventBatchId;",
+          "this.newInventBatchId = InventSum.InventSiteId;",
+          "InventSum.InventBatchId = this.newInventBatchId;"
+        ],
+        "options_ja": [
+          "this.newInventBatchId = InventSum.InventBatchId;",
+          "this.newInventBatchId = InventSum.InventSiteId;",
+          "InventSum.InventBatchId = this.newInventBatchId;"
+        ],
+        "answer": "this.newInventBatchId = InventSum.InventBatchId;"
       }
     ]
   },
