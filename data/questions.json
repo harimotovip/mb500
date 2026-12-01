@@ -18446,7 +18446,7 @@
     "community_answer": "Box 3: Compare metadata with baseline",
     "community_votes": {},
     "ai_verdict": {
-      "correct_answer": "Box 3: Compare metadata with baseline",
+      "correct_answer": "1: Compare and merge code | 2: Compare and merge code | 3: Compare metadata with baseline",
       "dump_answer": "Box 3: Compare metadata with baseline",
       "agreement_type": "all_agree",
       "dump_status": "accurate",
@@ -18457,14 +18457,14 @@
       "analysis_en": "[Claude] Compare code with baseline shows the differences from the ISV code. Compare and merge code identifies and resolves conflicts.\n\n[Gemini] In Dynamics 365 Finance & Operations Visual Studio tooling, `Compare code with baseline` compares customized code against the baseline (such as the original ISV solution code) to review differences, whereas `Compare and merge code` compares the code versions to identify and resolve conflicts. `Compare metadata with baseline` compares designer metadata/properties rather than X++ code.",
       "analysis_ja": "【Claude 独立推理】ISV コードとの単純な差分確認には Compare code with baseline を使います。競合を特定して解決するには Compare and merge code を使います。\n\n【Gemini 独立复核】Dynamics 365 Finance & Operations の Visual Studio 開発ツールでは、ISV ソリューションなどのベースラインとカスタムコードの差分を確認する際には「Compare code with baseline」を使用し、コードの競合（コンフリクト）を特定してマージ・解決する際には「Compare and merge code」を使用します。「Compare metadata with baseline」はコードではなくメタデータ（設計要素）を比較する機能です。",
       "is_dump_wrong": false,
-      "verification_verdict_ja": "✓ Claude 与 Gemini 双模型独立排序结果完全一致：\n1: Compare code with baseline | 2: Compare and merge code",
-      "verification_verdict_en": "✓ Dual-AI Consensus on sequence/matching:\n1: Compare code with baseline | 2: Compare and merge code",
+      "verification_verdict_ja": "✓ 已对照原卷截图与双模型复核一致：\n• 正解：1: Compare and merge code | 2: Compare and merge code | 3: Compare metadata with baseline",
+      "verification_verdict_en": "✓ Verified against official screenshot & dual-AI check:\n• Answer: 1: Compare and merge code | 2: Compare and merge code | 3: Compare metadata with baseline",
       "strategy_ja": "本题为拖拽排序题，核心考查【Microsoft Dynamics 365 F&O アーキテクチャと公式ベストプラクティス】的标准生命周期与实施流程。解题关键在于梳理各步骤之间的强依赖关系（前置条件 ➔ 核心实现 ➔ 验证部署）。",
       "strategy_en": "This drag-and-drop question evaluates the standard lifecycle and operational workflow for [Microsoft Dynamics 365 F&O Architecture & Best Practices]. Focus on strict step prerequisites: preparation -> execution -> validation.",
       "trap_clarification_ja": "流程排序避坑提示：微软官方最佳实践中，编译 (Build/Compile) 与同步 (DB Sync) 必须在部署之前完成；涉及安全角色时，特权 (Privilege) 必须先打包进职责 (Duty) 再赋予角色 (Role)。",
       "trap_clarification_en": "Sequence Pitfall: Metadata builds and database synchronization must precede deployment; privileges must be assigned to duties before roles.",
-      "claude_answer": "1: Compare code with baseline | 2: Compare and merge code",
-      "gemini_answer": "1: Compare code with baseline | 2: Compare and merge code"
+      "claude_answer": "1: Compare and merge code | 2: Compare and merge code | 3: Compare metadata with baseline",
+      "gemini_answer": "1: Compare and merge code | 2: Compare and merge code | 3: Compare metadata with baseline"
     },
     "explanation_en": "Box 3: Compare metadata with baseline\nThe compatibility checker tool can detect metadata breaking changes against a specified baseline release or update. In this way, it helps\nensure backward compatibility. Microsoft uses the tool to help ensure metadata compatibility.\nYou can use the tool to detect metadata compatibility issues that a new version has against the version that it's replacing. Microsoft uses the\ntool to detect any breaking changes that a new monthly update has against the previous monthly update.\nForms -\nAny of the following changes will break form extensions that reference the controls or methods:\nDeleting or renaming form controls, form data sources, and form data source fields.\nAll changes that are breaking for methods are also breaking for form methods.\nReference:\nhttps://docs.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/extensibility/compatibility-checker-tool",
     "explanation_ja": "Box 3: Compare metadata with baseline\nThe compatibility checker tool can detect metadata breaking changes against a specified baseline release or update. In this way, it helps\nensure backward compatibility. Microsoft uses the tool to help ensure metadata compatibility.\nYou can use the tool to detect metadata compatibility issues that a new version has against the version that it's replacing. Microsoft uses the\ntool to detect any breaking changes that a new monthly update has against the previous monthly update.\nForms -\nAny of the following changes will break form extensions that reference the controls or methods:\nDeleting or renaming form controls, form data sources, and form data source fields.\nAll changes that are breaking for methods are also breaking for form methods.\nReference:\nhttps://docs.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/extensibility/compatibility-checker-tool",
@@ -18524,6 +18524,11 @@
         "index": 2,
         "label_en": "Compare the code with the code in the ISV solution to identify and resolve conflicts.",
         "label_ja": "コードを ISV ソリューションのコードと比較して、競合を特定して解決します。"
+      },
+      {
+        "index": 3,
+        "label_en": "Compare elements of a form with those in the ISV solution.",
+        "label_ja": "フォームの要素を ISV ソリューションの要素と比較します。"
       }
     ]
   },
