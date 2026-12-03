@@ -142,6 +142,11 @@ class MB500App {
       this.activeList = this.questions.filter(q => window.appStorage.isStarred(q.id));
       this.currentIndex = 0;
       this.renderCurrent();
+    } else if (mode === 'round2') {
+      practiceView.style.display = 'block';
+      this.activeList = this.questions.filter(q => window.appStorage.isRound2(q.id));
+      this.currentIndex = 0;
+      this.renderCurrent();
     } else if (mode === 'exam') {
       examView.style.display = 'block';
       this.renderExamHome();
@@ -224,6 +229,7 @@ class MB500App {
       let emptyMsg = '没有找到符合条件的题目';
       if (this.currentMode === 'mistakes') emptyMsg = '🎉 太棒了！当前没有任何未掌握的错题！';
       if (this.currentMode === 'starred') emptyMsg = '⭐ 暂无收藏题目，在做题时点击星星即可收藏难点题。';
+      if (this.currentMode === 'round2') emptyMsg = '📌 暂无二刷重点标记，第二遍刷题时点击右上角 📌 即可加入二刷重点。';
 
       container.innerHTML = `
         <div class="empty-state">
@@ -239,6 +245,7 @@ class MB500App {
     window.appInteractions.resetCurrent();
     this.userHotspotAnswers = {};
     const isStarred = window.appStorage.isStarred(q.id);
+    const isRound2 = window.appStorage.isRound2(q.id);
     const prevAnswer = window.appStorage.answers[q.id];
 
     // Determine question text & options based on language
@@ -322,7 +329,7 @@ class MB500App {
       interactiveHtml = this.renderHotspotHtml(q);
     }
 
-    const quickJumpHtml = (this.currentMode === 'starred' || this.currentMode === 'mistakes')
+    const quickJumpHtml = (this.currentMode === 'starred' || this.currentMode === 'mistakes' || this.currentMode === 'round2')
       ? this.renderQuickJumpBarHtml()
       : '';
 
@@ -337,8 +344,11 @@ class MB500App {
             ${q.ai_verdict && q.ai_verdict.is_dump_wrong ? '<span class="badge badge-red pulse">⚠️ 题库官方答案疑似有误</span>' : ''}
           </div>
           <div class="q-actions">
-            <button class="icon-btn ${isStarred ? 'starred' : ''}" onclick="window.mbApp.toggleCurrentStar()" title="收藏此题">
+            <button class="icon-btn ${isStarred ? 'starred' : ''}" onclick="window.mbApp.toggleCurrentStar()" title="收藏此题（一刷难点）">
               ${isStarred ? '★' : '☆'}
+            </button>
+            <button class="icon-btn ${isRound2 ? 'round2-marked' : ''}" onclick="window.mbApp.toggleCurrentRound2()" title="加入/取消二刷重点">
+              ${isRound2 ? '📌' : '📍'}
             </button>
           </div>
         </div>
@@ -1196,7 +1206,7 @@ class MB500App {
   jumpToQuestion(targetNum) {
     let idx = this.activeList.findIndex(q => q.id === targetNum);
     if (idx === -1) idx = this.activeList.findIndex(q => q.q_num === targetNum);
-    if (idx === -1 && (this.currentMode === 'starred' || this.currentMode === 'mistakes') && targetNum >= 1 && targetNum <= this.activeList.length) {
+    if (idx === -1 && (this.currentMode === 'starred' || this.currentMode === 'mistakes' || this.currentMode === 'round2') && targetNum >= 1 && targetNum <= this.activeList.length) {
       idx = targetNum - 1;
     }
     if (idx !== -1) {
@@ -1236,8 +1246,12 @@ class MB500App {
   }
 
   renderQuickJumpBarHtml() {
-    const isStar = this.currentMode === 'starred';
-    const label = isStar ? '⭐ 收藏夹快捷跳转' : '❌ 错题本快捷跳转';
+    const labelMap = {
+      starred: '⭐ 收藏夹快捷跳转',
+      mistakes: '❌ 错题本快捷跳转',
+      round2: '📌 二刷重点快捷跳转'
+    };
+    const label = labelMap[this.currentMode] || '快捷跳转';
     const curQ = this.getCurrentQuestion();
     const chips = this.activeList.map((item, idx) => {
       const activeCls = idx === this.currentIndex ? 'active' : '';
@@ -1262,6 +1276,14 @@ class MB500App {
     const q = this.getCurrentQuestion();
     if (!q) return;
     window.appStorage.toggleStar(q.id);
+    this.renderCurrent();
+    this.updateGlobalBadges();
+  }
+
+  toggleCurrentRound2() {
+    const q = this.getCurrentQuestion();
+    if (!q) return;
+    window.appStorage.toggleRound2(q.id);
     this.renderCurrent();
     this.updateGlobalBadges();
   }
@@ -1293,10 +1315,12 @@ class MB500App {
     const stats = window.appStorage.getStatistics(this.questions);
     const mistakeBadge = document.getElementById('badge-mistakes-count');
     const starredBadge = document.getElementById('badge-starred-count');
+    const round2Badge = document.getElementById('badge-round2-count');
     const accuracyBadge = document.getElementById('header-accuracy');
 
     if (mistakeBadge) mistakeBadge.innerText = stats.mistakeCount;
     if (starredBadge) starredBadge.innerText = stats.starredCount;
+    if (round2Badge) round2Badge.innerText = stats.round2Count;
     if (accuracyBadge) accuracyBadge.innerText = `${stats.accuracy}% (${stats.correctCount}/${stats.totalAnswered})`;
   }
 

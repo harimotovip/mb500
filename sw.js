@@ -1,5 +1,5 @@
-// Service Worker for MB-500 Offline Quiz Tool - v46 (Add quick-jump bar & direct navigation in Starred/Mistakes)
-const CACHE_NAME = 'mb500-cache-v46';
+// Service Worker for MB-500 Offline Quiz Tool - v47 (Add independent Round 2 bookmark 📌 二刷重点)
+const CACHE_NAME = 'mb500-cache-v47';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',

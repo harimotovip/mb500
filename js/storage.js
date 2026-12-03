@@ -8,6 +8,7 @@ const STORAGE_KEYS = {
   ANSWERS: 'mb500_answers',
   MISTAKES: 'mb500_mistakes',
   STARRED: 'mb500_starred',
+  ROUND2: 'mb500_round2',
   EXAMS: 'mb500_exams',
   CURRENT_INDEX: 'mb500_curr_idx'
 };
@@ -22,6 +23,7 @@ class StorageManager {
     this.answers = this.load(STORAGE_KEYS.ANSWERS, {});
     this.mistakes = this.load(STORAGE_KEYS.MISTAKES, {});
     this.starred = new Set(this.load(STORAGE_KEYS.STARRED, []));
+    this.round2 = new Set(this.load(STORAGE_KEYS.ROUND2, []));
     this.exams = this.load(STORAGE_KEYS.EXAMS, []);
     this.currentIndex = this.load(STORAGE_KEYS.CURRENT_INDEX, 0);
   }
@@ -93,6 +95,20 @@ class StorageManager {
     return this.starred.has(qId);
   }
 
+  toggleRound2(qId) {
+    if (this.round2.has(qId)) {
+      this.round2.delete(qId);
+    } else {
+      this.round2.add(qId);
+    }
+    this.save(STORAGE_KEYS.ROUND2, Array.from(this.round2));
+    return this.round2.has(qId);
+  }
+
+  isRound2(qId) {
+    return this.round2.has(qId);
+  }
+
   removeMistake(qId) {
     delete this.mistakes[qId];
     this.save(STORAGE_KEYS.MISTAKES, this.mistakes);
@@ -118,6 +134,7 @@ class StorageManager {
     const correctCount = answeredIds.filter(id => this.answers[id].isCorrect).length;
     const mistakeIds = Object.keys(this.mistakes).filter(id => !this.mistakes[id].mastered);
     const starredCount = this.starred.size;
+    const round2Count = this.round2.size;
 
     const accuracy = totalAnswered > 0 ? Math.round((correctCount / totalAnswered) * 100) : 0;
 
@@ -150,6 +167,7 @@ class StorageManager {
       unansweredCount: totalQuestions - totalAnswered,
       mistakeCount: mistakeIds.length,
       starredCount,
+      round2Count,
       topicStats: Object.values(topicStats)
     };
   }
@@ -160,6 +178,7 @@ class StorageManager {
       answers: this.answers,
       mistakes: this.mistakes,
       starred: Array.from(this.starred),
+      round2: Array.from(this.round2),
       exams: this.exams,
       version: 1,
       exportedAt: new Date().toISOString()
@@ -181,6 +200,10 @@ class StorageManager {
       if (data.starred) {
         this.starred = new Set(data.starred);
         this.save(STORAGE_KEYS.STARRED, Array.from(this.starred));
+      }
+      if (data.round2) {
+        this.round2 = new Set(data.round2);
+        this.save(STORAGE_KEYS.ROUND2, Array.from(this.round2));
       }
       if (data.exams) {
         this.exams = data.exams;

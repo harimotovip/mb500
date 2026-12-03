@@ -2438,3 +2438,8 @@ body {
   border-color: var(--accent-primary, #3b82f6);
   color: #fff;
 }
+
+.icon-btn.round2-marked {
+  border-color: #ef4444;
+  background: rgba(239, 68, 68, 0.14);
+}
