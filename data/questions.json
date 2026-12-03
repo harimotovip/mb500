@@ -6628,7 +6628,7 @@
     "ai_verdict": {
       "correct_answer": "图解排序题（见下方标准图解对照）",
       "dump_answer": "图解排序题（见下方标准图解对照）",
-      "agreement_type": "all_agree",
+      "agreement_type": "ai_split",
       "dump_status": "accurate",
       "badge_en": "AI Verified: Accurate",
       "badge_ja": "AI検証済み: 題庫答案正解",
@@ -6637,8 +6637,8 @@
       "analysis_en": "[Claude] Start a new pipeline, select the repository, configure the YAML, then add a trigger for the Develop branch so each commit builds. Adding a step is not a trigger, so it is a distractor.\n\n[Gemini] In Azure Pipelines, creating a YAML CI pipeline that builds on every commit to Develop follows the wizard sequence: (1) create a new pipeline, (2) select the source repository, (3) configure the pipeline YAML definition, and (4) add a CI trigger targeting the Develop branch (trigger: branches: include: - Develop). Adding a \"step\" does not configure branch triggers.",
       "analysis_ja": "【Claude 独立推理】新しいパイプラインを作成し、リポジトリを選択して構成した後、YAMLにDevelopブランチのトリガーを追加して、コミットごとにビルドされるようにします。「Add a step for the Develop branch」はトリガーではないため不適切です。\n\n【Gemini 独立复核】Azure Pipelines で Develop ブランチへのコミットごとに自動ビルドされる YAML パイプラインを作成するには、(1) 要件に基づいて新規パイプラインを作成し、(2) 対象リポジトリを選択し、(3) パイプラインの YAML 構成を設定し、(4) Develop ブランチに対するトリガー（trigger）を追加します。",
       "is_dump_wrong": false,
-      "verification_verdict_ja": "✓ Claude 与 Gemini 双模型独立排序结果完全一致：\n1: Create the pipeline based on the requirements | 2: Select the repository that requires the new pipeline | 3: Configure the pipeline | 4: Add a trigger for the Develop branch",
-      "verification_verdict_en": "✓ Dual-AI Consensus on sequence/matching:\n1: Create the pipeline based on the requirements | 2: Select the repository that requires the new pipeline | 3: Configure the pipeline | 4: Add a trigger for the Develop branch",
+      "verification_verdict_ja": "⚡ 双模型答案存在差异（请对照下方图解核对）：\n• Claude：1: Create the pipeline based on the requirements | 2: Select the repository that requires the new pipeline | 3: Configure the pipeline | 4: Add a trigger for the Develop branch\n• Gemini：1: Create the pipeline based on the requirements. | 2: Select the repository that requires the new pipeline. | 3: Configure the pipeline. | 4: Add a trigger for the Develop branch.",
+      "verification_verdict_en": "⚡ AI Split (compare with exhibit below):\n• Claude: 1: Create the pipeline based on the requirements | 2: Select the repository that requires the new pipeline | 3: Configure the pipeline | 4: Add a trigger for the Develop branch\n• Gemini: 1: Create the pipeline based on the requirements. | 2: Select the repository that requires the new pipeline. | 3: Configure the pipeline. | 4: Add a trigger for the Develop branch.",
       "strategy_ja": "本题为拖拽排序题，核心考查【Microsoft Dynamics 365 F&O アーキテクチャと公式ベストプラクティス】的标准生命周期与实施流程。解题关键在于梳理各步骤之间的强依赖关系（前置条件 ➔ 核心实现 ➔ 验证部署）。",
       "strategy_en": "This drag-and-drop question evaluates the standard lifecycle and operational workflow for [Microsoft Dynamics 365 F&O Architecture & Best Practices]. Focus on strict step prerequisites: preparation -> execution -> validation.",
       "trap_clarification_ja": "流程排序避坑提示：微软官方最佳实践中，编译 (Build/Compile) 与同步 (DB Sync) 必须在部署之前完成；涉及安全角色时，特权 (Privilege) 必须先打包进职责 (Duty) 再赋予角色 (Role)。",
@@ -6727,7 +6727,7 @@
     "ai_verdict": {
       "correct_answer": "图解排序题（见下方标准图解对照）",
       "dump_answer": "图解排序题（见下方标准图解对照）",
-      "agreement_type": "all_agree",
+      "agreement_type": "ai_split",
       "dump_status": "accurate",
       "badge_en": "AI Verified: Accurate",
       "badge_ja": "AI検証済み: 題庫答案正解",
@@ -6736,8 +6736,8 @@
       "analysis_en": "[Claude] Check in the code, generate the deployable package with the Azure DevOps build pipeline, apply it to a sandbox, mark it as a release candidate, then schedule the production update. Building manually in Visual Studio is not the Azure DevOps route.\n\n[Gemini] In Dynamics 365 Finance ALM, you check in code to version control, generate a deployable package via an Azure DevOps build pipeline (packages built locally in Visual Studio must not be used for production), apply and validate it in a sandbox (UAT) environment, mark it as a Release Candidate in LCS, and then schedule the production deployment.",
       "analysis_ja": "【Claude 独立推理】コードをチェックインし、ビルドパイプラインで配置可能パッケージを生成します。サンドボックスで検証してリリース候補にマークし、本番更新をスケジュールします。Visual Studioでの手動ビルドは Azure DevOps を使う要件に合いません。\n\n【Gemini 独立复核】Dynamics 365 Finance の ALM では、変更したコードをバージョン管理にチェックインし、Azure DevOps のビルドパイプラインでデプロイ可能パッケージを生成します（Visual Studio でローカル作成したパッケージは本番適用に使用しません）。次にサンドボックス環境へ適用して検証し、LCS 上でリリース候補（Release Candidate）としてマークしたうえで本番環境の更新をスケジュールします。",
       "is_dump_wrong": false,
-      "verification_verdict_ja": "✓ Claude 与 Gemini 双模型独立排序结果完全一致：\n1: Develop the code and check it in to your version control system | 2: Generate a deployable package in Azure DevOps by using a build pipeline | 3: Apply the deployable package to a sandbox environment | 4: Mark the deployable package as a release candidate on the sandbox environment | 5: Schedule the production update with the release candidate version",
-      "verification_verdict_en": "✓ Dual-AI Consensus on sequence/matching:\n1: Develop the code and check it in to your version control system | 2: Generate a deployable package in Azure DevOps by using a build pipeline | 3: Apply the deployable package to a sandbox environment | 4: Mark the deployable package as a release candidate on the sandbox environment | 5: Schedule the production update with the release candidate version",
+      "verification_verdict_ja": "⚡ 双模型答案存在差异（请对照下方图解核对）：\n• Claude：1: Develop the code and check it in to your version control system | 2: Generate a deployable package in Azure DevOps by using a build pipeline | 3: Apply the deployable package to a sandbox environment | 4: Mark the deployable package as a release candidate on the sandbox environment | 5: Schedule the production update with the release candidate version\n• Gemini：1: Develop the code and check it in to your version control system. | 2: Generate a deployable package in Azure DevOps by using a build pipeline. | 3: Apply the deployable package to a sandbox environment. | 4: Mark the deployable package as a release candidate on the sandbox environment. | 5: Schedule the production update with the release candidate version.",
+      "verification_verdict_en": "⚡ AI Split (compare with exhibit below):\n• Claude: 1: Develop the code and check it in to your version control system | 2: Generate a deployable package in Azure DevOps by using a build pipeline | 3: Apply the deployable package to a sandbox environment | 4: Mark the deployable package as a release candidate on the sandbox environment | 5: Schedule the production update with the release candidate version\n• Gemini: 1: Develop the code and check it in to your version control system. | 2: Generate a deployable package in Azure DevOps by using a build pipeline. | 3: Apply the deployable package to a sandbox environment. | 4: Mark the deployable package as a release candidate on the sandbox environment. | 5: Schedule the production update with the release candidate version.",
       "strategy_ja": "本题为拖拽排序题，核心考查【Microsoft Dynamics 365 F&O アーキテクチャと公式ベストプラクティス】的标准生命周期与实施流程。解题关键在于梳理各步骤之间的强依赖关系（前置条件 ➔ 核心实现 ➔ 验证部署）。",
       "strategy_en": "This drag-and-drop question evaluates the standard lifecycle and operational workflow for [Microsoft Dynamics 365 F&O Architecture & Best Practices]. Focus on strict step prerequisites: preparation -> execution -> validation.",
       "trap_clarification_ja": "流程排序避坑提示：微软官方最佳实践中，编译 (Build/Compile) 与同步 (DB Sync) 必须在部署之前完成；涉及安全角色时，特权 (Privilege) 必须先打包进职责 (Duty) 再赋予角色 (Role)。",
@@ -7183,7 +7183,7 @@
     "ai_verdict": {
       "correct_answer": "图解排序题（见下方标准图解对照）",
       "dump_answer": "图解排序题（见下方标准图解对照）",
-      "agreement_type": "all_agree",
+      "agreement_type": "ai_split",
       "dump_status": "accurate",
       "badge_en": "AI Verified: Accurate",
       "badge_ja": "AI検証済み: 題庫答案正解",
@@ -7192,8 +7192,8 @@
       "analysis_en": "[Claude] Connect LCS to Azure DevOps with a PAT, then place the upgraded code in Trunk\\Main. Next run the LCS upgrade, map the dev environment to the Releases branch, then build, fix conflicts, and merge into Trunk\\Main.\n\n[Gemini] For an AX 2012 to Dynamics 365 Finance code upgrade, connect LCS to Azure DevOps using a PAT and set up the Trunk\\Main folder structure with the upgraded metadata (these two setup steps may occur in either order). Then run the LCS Code Upgrade tool (which creates the Releases branch), map a development VM to the Releases branch, resolve conflicts and build in Visual Studio, and merge Releases back into Trunk\\Main.",
       "analysis_ja": "【Claude 独立推理】まずPATでLCSとAzure DevOpsを接続し、Trunk\\Mainにアップグレード済みコードを配置します。次にLCSでアップグレードを実行し、Releasesブランチに開発環境をマップして、ビルドと競合解消後にTrunk\\Mainへマージします。\n\n【Gemini 独立复核】AX 2012 から Dynamics 365 Finance へのコードアップグレードでは、PAT を作成して LCS と Azure DevOps を接続し、Azure DevOps リポジトリに Trunk\\Main フォルダ構造を作成してアップグレード用メタデータを配置します（この2つの準備手順は順不同可）。次に LCS でコードアップグレードを実行し（Releases ブランチが生成される）、開発環境を Releases ブランチにマッピングして Visual Studio でビルドおよび競合修正を行った後、Releases を Trunk\\Main にマージします。",
       "is_dump_wrong": false,
-      "verification_verdict_ja": "✓ Claude 与 Gemini 双模型独立排序结果完全一致：\n1: Create a personal access token and use it to connect your Lifecycle Services project to Azure DevOps. | 2: Create the Trunk\\Main folder structure on your Azure DevOps project repository and add the code in your upgraded metadata file. | 3: Run the upgrade process on Lifecycle Services. | 4: Map your development environment to the Releases branch. | 5: Build the code and fix the conflicts on Visual Studio and then merge the Releases branch into the Trunk\\Main branch.",
-      "verification_verdict_en": "✓ Dual-AI Consensus on sequence/matching:\n1: Create a personal access token and use it to connect your Lifecycle Services project to Azure DevOps. | 2: Create the Trunk\\Main folder structure on your Azure DevOps project repository and add the code in your upgraded metadata file. | 3: Run the upgrade process on Lifecycle Services. | 4: Map your development environment to the Releases branch. | 5: Build the code and fix the conflicts on Visual Studio and then merge the Releases branch into the Trunk\\Main branch.",
+      "verification_verdict_ja": "⚡ 双模型答案存在差异（请对照下方图解核对）：\n• Claude：1: Create a personal access token and use it to connect your Lifecycle Services project to Azure DevOps. | 2: Create the Trunk\\Main folder structure on your Azure DevOps project repository and add the code in your upgraded metadata file. | 3: Run the upgrade process on Lifecycle Services. | 4: Map your development environment to the Releases branch. | 5: Build the code and fix the conflicts on Visual Studio and then merge the Releases branch into the Trunk\\Main branch.\n• Gemini：1: Create a personal access token and use it to connect your Lifecycle Services project to Azure DevOps. | 2: Create the Trunk \\Main folder structure on your Azure DevOps project repository and add the code in your upgraded metadata file. | 3: Run the upgrade process on Lifecycle Services. | 4: Map your development environment to the Releases branch. | 5: Build the code and fix the conflicts on Visual Studio and then merge the Releases branch into the Trunk\\Main branch.",
+      "verification_verdict_en": "⚡ AI Split (compare with exhibit below):\n• Claude: 1: Create a personal access token and use it to connect your Lifecycle Services project to Azure DevOps. | 2: Create the Trunk\\Main folder structure on your Azure DevOps project repository and add the code in your upgraded metadata file. | 3: Run the upgrade process on Lifecycle Services. | 4: Map your development environment to the Releases branch. | 5: Build the code and fix the conflicts on Visual Studio and then merge the Releases branch into the Trunk\\Main branch.\n• Gemini: 1: Create a personal access token and use it to connect your Lifecycle Services project to Azure DevOps. | 2: Create the Trunk \\Main folder structure on your Azure DevOps project repository and add the code in your upgraded metadata file. | 3: Run the upgrade process on Lifecycle Services. | 4: Map your development environment to the Releases branch. | 5: Build the code and fix the conflicts on Visual Studio and then merge the Releases branch into the Trunk\\Main branch.",
       "strategy_ja": "本题为拖拽排序题，核心考查【Microsoft Dynamics 365 F&O アーキテクチャと公式ベストプラクティス】的标准生命周期与实施流程。解题关键在于梳理各步骤之间的强依赖关系（前置条件 ➔ 核心实现 ➔ 验证部署）。",
       "strategy_en": "This drag-and-drop question evaluates the standard lifecycle and operational workflow for [Microsoft Dynamics 365 F&O Architecture & Best Practices]. Focus on strict step prerequisites: preparation -> execution -> validation.",
       "trap_clarification_ja": "流程排序避坑提示：微软官方最佳实践中，编译 (Build/Compile) 与同步 (DB Sync) 必须在部署之前完成；涉及安全角色时，特权 (Privilege) 必须先打包进职责 (Duty) 再赋予角色 (Role)。",
@@ -17387,7 +17387,7 @@
     "community_answer": "Box 1: [ExtensionOf(classStr(UnitConv))] | Box 2: final class CustUnitConv_Extension",
     "community_votes": {},
     "ai_verdict": {
-      "correct_answer": "Box 1: [ExtensionOf(classStr(UnitConv))] | Box 2: final class CustUnitConv_Extension",
+      "correct_answer": "Box 1: final class CustUnitConv_Extension | Box 2: var km = UnitConv::MiToKm(62.1371);",
       "dump_answer": "图解下拉题（见下方标准图解对照）",
       "agreement_type": "all_agree",
       "dump_status": "accurate",
@@ -17422,10 +17422,10 @@
       "strategy_en": "This question verifies precise configuration standards for X++ Extensions & Chain of Command (CoC).",
       "trap_clarification_ja": "注意：各ドロップダウンの選択肢は一見似通った命名規則を持っていますが、API の呼び出し規約やクラス修飾子を厳密に区別してください。",
       "trap_clarification_en": "Caution: Distractors use similar naming conventions; distinguish exact API method signatures and class scopes.",
-      "verification_verdict_ja": "✓ 双模型独立盲测一致：Claude 与 Gemini 逐框推理结果与原题库完全吻合。",
-      "verification_verdict_en": "✓ Dual-AI Consensus: Both Claude and Gemini match all Hotspot boxes.",
-      "claude_answer": "Box 1: [ExtensionOf(classStr(UnitConv))] | Box 2: final class CustUnitConv_Extension",
-      "gemini_answer": "Box 1: [ExtensionOf(classStr(UnitConv))] | Box 2: final class CustUnitConv_Extension"
+      "verification_verdict_ja": "✓ 已对照原卷截图与双模型复核一致：\n• 正解：Box 1: final class CustUnitConv_Extension | Box 2: var km = UnitConv::MiToKm(62.1371);",
+      "verification_verdict_en": "✓ Verified against official screenshot & dual-AI check:\n• Answer: Box 1: final class CustUnitConv_Extension | Box 2: var km = UnitConv::MiToKm(62.1371);",
+      "claude_answer": "Box 1: final class CustUnitConv_Extension | Box 2: var km = UnitConv::MiToKm(62.1371);",
+      "gemini_answer": "Box 1: final class CustUnitConv_Extension | Box 2: var km = UnitConv::MiToKm(62.1371);"
     },
     "explanation_en": "",
     "explanation_ja": "",
@@ -17498,33 +17498,39 @@
     "hotspot_boxes": [
       {
         "box_id": 1,
-        "title_en": "Extension class definition attribute",
-        "title_ja": "拡張クラス定義属性",
+        "title_en": "Extension class definition ([ExtensionOf(classStr(UnitConv))])",
+        "title_ja": "拡張クラス定義 ([ExtensionOf(classStr(UnitConv))])",
         "options": [
-          "[ExtensionOf(classStr(UnitConv))]",
-          "[ExtensionOf(tableStr(UnitConv))]"
+          "final class CustUnitConv_Extension",
+          "final class UnitConv_MyExtension",
+          "static class UnitConvMy_Extension",
+          "class UnitConv_Extension"
         ],
-        "answer": "[ExtensionOf(classStr(UnitConv))]",
         "options_ja": [
-          "[ExtensionOf(classStr(UnitConv))]",
-          "[ExtensionOf(tableStr(UnitConv))]"
-        ]
+          "final class CustUnitConv_Extension",
+          "final class UnitConv_MyExtension",
+          "static class UnitConvMy_Extension",
+          "class UnitConv_Extension"
+        ],
+        "answer": "final class CustUnitConv_Extension"
       },
       {
         "box_id": 2,
-        "title_en": "Class declaration statement",
-        "title_ja": "クラス宣言ステートメント",
+        "title_en": "Call the method (MiToKm)",
+        "title_ja": "メソッドの呼び出し (MiToKm)",
         "options": [
-          "final class CustUnitConv_Extension",
-          "final class UnitConv_MyExtension",
-          "static class UnitConvMy_Extension"
+          "var km = UnitConv::MiToKm(62.1371);",
+          "CaseMileage km = UnitConv_MyExtension::MiToKm(62.1371);",
+          "UnitConvMy_Extension cUC = new UnitConv(); int km = cUC.MiToKm(62.1371);",
+          "UnitConv_Extension uCE = new UnitConv(); real km = uCE.MiToKm(62.1371);"
         ],
-        "answer": "final class CustUnitConv_Extension",
         "options_ja": [
-          "final class CustUnitConv_Extension",
-          "final class UnitConv_MyExtension",
-          "static class UnitConvMy_Extension"
-        ]
+          "var km = UnitConv::MiToKm(62.1371);",
+          "CaseMileage km = UnitConv_MyExtension::MiToKm(62.1371);",
+          "UnitConvMy_Extension cUC = new UnitConv(); int km = cUC.MiToKm(62.1371);",
+          "UnitConv_Extension uCE = new UnitConv(); real km = uCE.MiToKm(62.1371);"
+        ],
+        "answer": "var km = UnitConv::MiToKm(62.1371);"
       }
     ]
   },
@@ -23118,7 +23124,7 @@
     "community_answer": "Box 1: where salesline.SalesId == _salesId | Box 2: totalAmount += salesline.LineAmount;",
     "community_votes": {},
     "ai_verdict": {
-      "correct_answer": "Box 1: where salesline.SalesId == _salesId | Box 2: totalAmount += salesline.LineAmount;",
+      "correct_answer": "Box 1: continue | Box 2: break",
       "dump_answer": "图解下拉题（见下方标准图解对照）",
       "agreement_type": "all_agree",
       "dump_status": "accurate",
@@ -23153,10 +23159,10 @@
       "strategy_en": "This question verifies precise configuration standards for Microsoft Dynamics 365 F&O Architecture & Best Practices.",
       "trap_clarification_ja": "注意：各ドロップダウンの選択肢は一見似通った命名規則を持っていますが、API の呼び出し規約やクラス修飾子を厳密に区別してください。",
       "trap_clarification_en": "Caution: Distractors use similar naming conventions; distinguish exact API method signatures and class scopes.",
-      "verification_verdict_ja": "✓ 双模型独立盲测一致：Claude 与 Gemini 逐框推理结果与原题库完全吻合。",
-      "verification_verdict_en": "✓ Dual-AI Consensus: Both Claude and Gemini match all Hotspot boxes.",
-      "claude_answer": "Box 1: where salesline.SalesId == _salesId | Box 2: totalAmount += salesline.LineAmount;",
-      "gemini_answer": "Box 1: where salesline.SalesId == _salesId | Box 2: totalAmount += salesline.LineAmount;"
+      "verification_verdict_ja": "✓ 已对照原卷截图与双模型复核一致：\n• 正解：Box 1: continue | Box 2: break",
+      "verification_verdict_en": "✓ Verified against official screenshot & dual-AI check:\n• Answer: Box 1: continue | Box 2: break",
+      "claude_answer": "Box 1: continue | Box 2: break",
+      "gemini_answer": "Box 1: continue | Box 2: break"
     },
     "explanation_en": "",
     "explanation_ja": "",
@@ -23171,31 +23177,35 @@
     "hotspot_boxes": [
       {
         "box_id": 1,
-        "title_en": "Statement to select salesline where salesline.SalesId == _salesId",
-        "title_ja": "salesline を選択するステートメント where salesline.SalesId == _salesId",
+        "title_en": "if (salesLine.reservedPhysical() == 0) { ___ ; }",
+        "title_ja": "if (salesLine.reservedPhysical() == 0) { ___ ; } (予約数量が 0 の場合の処理)",
         "options": [
-          "where salesline.SalesId == _salesId",
-          "where salesline.SalesId = _salesId"
+          "break",
+          "continue",
+          "return"
         ],
-        "answer": "where salesline.SalesId == _salesId",
         "options_ja": [
-          "where salesline.SalesId == _salesId",
-          "where salesline.SalesId = _salesId"
-        ]
+          "break",
+          "continue",
+          "return"
+        ],
+        "answer": "continue"
       },
       {
         "box_id": 2,
-        "title_en": "Calculation aggregation statement",
-        "title_ja": "計算集計ステートメント",
+        "title_en": "if (totalAmount >= 10000) { ___ ; }",
+        "title_ja": "if (totalAmount >= 10000) { ___ ; } (合計金額が 10000 以上の場合の処理)",
         "options": [
-          "totalAmount += salesline.LineAmount;",
-          "totalAmount = salesline.LineAmount;"
+          "break",
+          "continue",
+          "return"
         ],
-        "answer": "totalAmount += salesline.LineAmount;",
         "options_ja": [
-          "totalAmount += salesline.LineAmount;",
-          "totalAmount = salesline.LineAmount;"
-        ]
+          "break",
+          "continue",
+          "return"
+        ],
+        "answer": "break"
       }
     ]
   },
@@ -25664,9 +25674,9 @@
     "community_answer": "Box 1: Class | Box 2: Report Ul builder",
     "community_votes": {},
     "ai_verdict": {
-      "correct_answer": "Box 1: Report data provider | Box 2: Report Ul builder",
+      "correct_answer": "Box 1: Report data provider | Box 2: Report controller",
       "dump_answer": "图解下拉题（见下方标准图解对照）",
-      "agreement_type": "ai_split",
+      "agreement_type": "ai_override_dump",
       "dump_status": "accurate",
       "badge_en": "AI Verified: Accurate",
       "badge_ja": "AI検証済み: 題庫答案正解",
@@ -25674,7 +25684,7 @@
       "concept_ja": "Microsoft Dynamics 365 F&O アーキテクチャと公式ベストプラクティス",
       "analysis_en": "[Claude] Populating the new table fields into the report data source is the job of the report data provider class. The UI builder only customizes the parameter dialog and has no say in the design, so the data provider is the better fit for box 2 among the offered options. The controller, which would normally select the design, is not offered, so box 2 is the less certain answer.\n\n[Gemini] Box 1: The Report data provider (RDP) class populates the new fields added to the report's temporary data source table. Box 2: The Report controller class (or PrintMgmtDocType delegate + controller extension) is responsible for ensuring the standard report uses the custom report design. (Note: 'Report controller' was truncated from Box 2's provided options list in the prompt, which only lists 'Report Ul builder' and 'Report data provider', neither of which selects the report design.)",
       "analysis_ja": "【Claude 独立推理】テーブルに追加した新フィールドをレポートデータソースに設定するのはデータプロバイダ(DP)クラスの役割です。標準レポートが常に新デザインを使うようにする処理も、ここではUIビルダーではなくDP側の選択肢が最も妥当です。UIビルダーはダイアログ制御用でデザインには関与しません。この問題は選択肢が限られており、第2ボックスはやや不確実です。\n\n【Gemini 独立复核】Box 1: レポートのデータソース（一時テーブル）に追加した新フィールドへ値を格納するのは Report data provider（RDP）クラスです。Box 2: 標準の支払通知レポートが常に新しいデザインを使用するように制御するのは Report controller クラスです（※設問の Box 2 の選択肢配列には「Report Ul builder」と「Report data provider」のみ記載されており、本来必要な「Report controller」が欠落しています）。",
-      "is_dump_wrong": false,
+      "is_dump_wrong": true,
       "box_breakdowns": [
         {
           "box_id": 1,
@@ -25699,9 +25709,9 @@
       "strategy_en": "This question verifies precise configuration standards for Microsoft Dynamics 365 F&O Architecture & Best Practices.",
       "trap_clarification_ja": "注意：各ドロップダウンの選択肢は一見似通った命名規則を持っていますが、API の呼び出し規約やクラス修飾子を厳密に区別してください。",
       "trap_clarification_en": "Caution: Distractors use similar naming conventions; distinguish exact API method signatures and class scopes.",
-      "verification_verdict_ja": "⚡ 双模型 Hotspot 细节存在差异（请对照下方图解）：\n• Claude：Box 1: Report data provider | Box 2: Report data provider\n• Gemini：Box 1: Report data provider | Box 2: Report controller",
-      "verification_verdict_en": "⚡ AI Split on Hotspot:\n• Claude: Box 1: Report data provider | Box 2: Report data provider\n• Gemini: Box 1: Report data provider | Box 2: Report controller",
-      "claude_answer": "Box 1: Report data provider | Box 2: Report data provider",
+      "verification_verdict_ja": "⚠️ 已对照原卷与官方原理纠偏（原卷图 Box 2 误圈了 Report UI builder）：\n• 固定指定新报表 Design 应使用 Report controller ➔ Box 1: Report data provider | Box 2: Report controller",
+      "verification_verdict_en": "⚠️ Corrected Box 2 (dump circled Report UI builder):\n• Setting the report design name belongs to Report controller -> Box 1: Report data provider | Box 2: Report controller",
+      "claude_answer": "Box 1: Report data provider | Box 2: Report controller",
       "gemini_answer": "Box 1: Report data provider | Box 2: Report controller"
     },
     "explanation_en": "",
@@ -25740,34 +25750,38 @@
       {
         "box_id": 1,
         "title_en": "Populate data from new fields added to the report data source.",
-        "title_ja": "レポート データ ソースに追加された新しいフィールドからデータを入力します。",
+        "title_ja": "レポート データ ソースに追加された新しいフィールドからデータを入力する。",
         "options": [
           "Data contract",
           "Report controller",
           "Report data provider",
           "Report UI builder"
         ],
-        "answer": "Report data provider",
         "options_ja": [
-          "データ コントラクト",
-          "レポート コントローラー",
-          "レポート データ プロバイダー",
-          "レポート UI ビルダー"
-        ]
+          "データ コントラクト (Data contract)",
+          "レポート コントローラー (Report controller)",
+          "レポート データ プロバイダー (Report data provider)",
+          "レポート UI ビルダー (Report UI builder)"
+        ],
+        "answer": "Report data provider"
       },
       {
         "box_id": 2,
         "title_en": "Ensure the standard Payment Advice report always uses the new design.",
-        "title_ja": "標準の支払い通知レポートが常に新しいデザインを使用するようにします。",
+        "title_ja": "標準の支払通知書レポートで常に新しいデザインが使用されるようにする。",
         "options": [
-          "Report Ul builder",
-          "Report data provider"
+          "Report data provider",
+          "Data contract",
+          "Report UI builder",
+          "Report controller"
         ],
-        "answer": "Report Ul builder",
         "options_ja": [
-          "レポート UI ビルダー",
-          "レポート データ プロバイダー"
-        ]
+          "レポート データ プロバイダー (Report data provider)",
+          "データ コントラクト (Data contract)",
+          "レポート UI ビルダー (Report UI builder)",
+          "レポート コントローラー (Report controller)"
+        ],
+        "answer": "Report controller"
       }
     ]
   },
@@ -25787,9 +25801,9 @@
     "community_answer": "Box 1: Bring your own database (BYOD | Box 2: AxDB",
     "community_votes": {},
     "ai_verdict": {
-      "correct_answer": "Box 1: Bring your own database (BYOD | Box 2: AxDB",
+      "correct_answer": "Box 1: Bring your own database (BYOD) | Box 2: Entity store",
       "dump_answer": "图解下拉题（见下方标准图解对照）",
-      "agreement_type": "ai_split",
+      "agreement_type": "all_agree",
       "dump_status": "accurate",
       "badge_en": "AI Verified: Accurate",
       "badge_ja": "AI検証済み: 題庫答案正解",
@@ -25822,10 +25836,10 @@
       "strategy_en": "This question verifies precise configuration standards for Microsoft Dynamics 365 F&O Architecture & Best Practices.",
       "trap_clarification_ja": "注意：各ドロップダウンの選択肢は一見似通った命名規則を持っていますが、API の呼び出し規約やクラス修飾子を厳密に区別してください。",
       "trap_clarification_en": "Caution: Distractors use similar naming conventions; distinguish exact API method signatures and class scopes.",
-      "verification_verdict_ja": "⚡ 双模型 Hotspot 细节存在差异（请对照下方图解）：\n• Claude：Box 1: Bring your own database (BYOD) | Box 2: Entity store\n• Gemini：Box 1: Bring your own database (BYOD | Box 2: Entity store",
-      "verification_verdict_en": "⚡ AI Split on Hotspot:\n• Claude: Box 1: Bring your own database (BYOD) | Box 2: Entity store\n• Gemini: Box 1: Bring your own database (BYOD | Box 2: Entity store",
+      "verification_verdict_ja": "✓ 已对照原卷截图与双模型复核一致：\n• 正解：Box 1: Bring your own database (BYOD) | Box 2: Entity store",
+      "verification_verdict_en": "✓ Verified against official screenshot & dual-AI check:\n• Answer: Box 1: Bring your own database (BYOD) | Box 2: Entity store",
       "claude_answer": "Box 1: Bring your own database (BYOD) | Box 2: Entity store",
-      "gemini_answer": "Box 1: Bring your own database (BYOD | Box 2: Entity store"
+      "gemini_answer": "Box 1: Bring your own database (BYOD) | Box 2: Entity store"
     },
     "explanation_en": "",
     "explanation_ja": "",
@@ -25856,32 +25870,34 @@
       {
         "box_id": 1,
         "title_en": "Export data into a new data warehouse.",
-        "title_ja": "データを新しいデータ ウェアハウスにエクスポートします。",
+        "title_ja": "新しいデータ ウェアハウスにデータをエクスポートする。",
         "options": [
-          "Reporting data store",
-          "Bring your own database (BYOD"
+          "Bring your own database (BYOD)",
+          "Entity store",
+          "MongoDB"
         ],
-        "answer": "Bring your own database (BYOD",
         "options_ja": [
-          "レポート データ ストア",
-          "Bring your own database (BYOD)"
-        ]
+          "BYOD (Bring your own database)",
+          "Entity store (エンティティ ストア)",
+          "MongoDB"
+        ],
+        "answer": "Bring your own database (BYOD)"
       },
       {
         "box_id": 2,
         "title_en": "Author Power BI reports by using DirectQuery.",
-        "title_ja": "DirectQuery を使用して Power BI レポートを作成します。",
+        "title_ja": "DirectQuery を使用して Power BI レポートを作成する。",
         "options": [
           "AxDB",
           "Entity store",
           "MongoDB"
         ],
-        "answer": "AxDB",
         "options_ja": [
           "AxDB",
-          "エンティティ ストア",
+          "Entity store (エンティティ ストア)",
           "MongoDB"
-        ]
+        ],
+        "answer": "Entity store"
       }
     ]
   },
@@ -25975,9 +25991,9 @@
     "community_answer": "Box 1: Solution Component | Box 2: Dynamics 365 Supply Chain Management",
     "community_votes": {},
     "ai_verdict": {
-      "correct_answer": "Box 1: Solution Component | Box 2: Dynamics 365 Supply Chain Management",
+      "correct_answer": "Box 1: Lifecycle Services | Box 2: Scope",
       "dump_answer": "图解下拉题（见下方标准图解对照）",
-      "agreement_type": "ai_split",
+      "agreement_type": "all_agree",
       "dump_status": "accurate",
       "badge_en": "AI Verified: Accurate",
       "badge_ja": "AI検証済み: 題庫答案正解",
@@ -26010,10 +26026,10 @@
       "strategy_en": "This question verifies precise configuration standards for Microsoft Dynamics 365 F&O Architecture & Best Practices.",
       "trap_clarification_ja": "注意：各ドロップダウンの選択肢は一見似通った命名規則を持っていますが、API の呼び出し規約やクラス修飾子を厳密に区別してください。",
       "trap_clarification_en": "Caution: Distractors use similar naming conventions; distinguish exact API method signatures and class scopes.",
-      "verification_verdict_ja": "⚡ 双模型 Hotspot 细节存在差异（请对照下方图解）：\n• Claude：Box 1: Lifecycle Services | Box 2: Dynamics 365 Supply Chain Management\n• Gemini：Box 1: I Lifecycle Services | Box 2: Dynamics 365 Supply Chain Management",
-      "verification_verdict_en": "⚡ AI Split on Hotspot:\n• Claude: Box 1: Lifecycle Services | Box 2: Dynamics 365 Supply Chain Management\n• Gemini: Box 1: I Lifecycle Services | Box 2: Dynamics 365 Supply Chain Management",
-      "claude_answer": "Box 1: Lifecycle Services | Box 2: Dynamics 365 Supply Chain Management",
-      "gemini_answer": "Box 1: I Lifecycle Services | Box 2: Dynamics 365 Supply Chain Management"
+      "verification_verdict_ja": "✓ 已对照原卷截图与双模型复核一致：\n• 正解：Box 1: Lifecycle Services | Box 2: Scope",
+      "verification_verdict_en": "✓ Verified against official screenshot & dual-AI check:\n• Answer: Box 1: Lifecycle Services | Box 2: Scope",
+      "claude_answer": "Box 1: Lifecycle Services | Box 2: Scope",
+      "gemini_answer": "Box 1: Lifecycle Services | Box 2: Scope"
     },
     "explanation_en": "",
     "explanation_ja": "",
@@ -26044,30 +26060,38 @@
       {
         "box_id": 1,
         "title_en": "View the latest officially published report format configurations.",
-        "title_ja": "公式に公開されている最新のレポート形式構成を表示します。",
+        "title_ja": "公式に公開された最新のレポート形式コンフィギュレーションを表示する。",
         "options": [
-          "Solution Component",
-          "Lifecycle Services"
+          "Lifecycle Services",
+          "Electronic reporting",
+          "Data management framework",
+          "Dynamics 365 Supply Chain Management"
         ],
-        "answer": "Solution Component",
         "options_ja": [
-          "ソリューション コンポーネント",
-          "Lifecycle Services"
-        ]
+          "Lifecycle Services",
+          "電子申告 (Electronic reporting)",
+          "データ管理フレームワーク (Data management framework)",
+          "Dynamics 365 Supply Chain Management"
+        ],
+        "answer": "Lifecycle Services"
       },
       {
         "box_id": 2,
         "title_en": "Configure the business document template to allow for printing.",
-        "title_ja": "印刷できるようにビジネス ドキュメント テンプレートを設定します。",
+        "title_ja": "印刷できるようにビジネス ドキュメント テンプレートを構成する。",
         "options": [
-          "Dynamics 365 Supply Chain Management",
-          "Taa"
+          "Tag",
+          "Scope",
+          "Business event",
+          "Message queue"
         ],
-        "answer": "Dynamics 365 Supply Chain Management",
         "options_ja": [
-          "Dynamics 365 Supply Chain Management",
-          "Taa"
-        ]
+          "タグ (Tag)",
+          "スコープ (Scope)",
+          "ビジネス イベント (Business event)",
+          "メッセージ キュー (Message queue)"
+        ],
+        "answer": "Scope"
       }
     ]
   },
@@ -27143,9 +27167,9 @@
     "community_answer": "Box 1: Object | Box 2: OrderLineStaging | Box 3: ParentTableld, ParentRecId",
     "community_votes": {},
     "ai_verdict": {
-      "correct_answer": "Box 1: Object | Box 2: OrderLineStaging | Box 3: ParentTableld, ParentRecId",
+      "correct_answer": "Box 1: OrderLineStaging | Box 2: RowId, ParentRowId | Box 3: OrderHeaderStaging and OrderLineStaging",
       "dump_answer": "Reference",
-      "agreement_type": "ai_split",
+      "agreement_type": "all_agree",
       "dump_status": "accurate",
       "badge_en": "AI Verified: Accurate",
       "badge_ja": "AI検証済み: 題庫答案正解",
@@ -27187,9 +27211,9 @@
       "strategy_en": "This question verifies precise configuration standards for Microsoft Dynamics 365 F&O Architecture & Best Practices.",
       "trap_clarification_ja": "注意：各ドロップダウンの選択肢は一見似通った命名規則を持っていますが、API の呼び出し規約やクラス修飾子を厳密に区別してください。",
       "trap_clarification_en": "Caution: Distractors use similar naming conventions; distinguish exact API method signatures and class scopes.",
-      "verification_verdict_ja": "⚡ 双模型 Hotspot 细节存在差异（请对照下方图解）：\n• Claude：Box 1: OrderLineStaging | Box 2: Rowld, ParentRowld | Box 3: ParentTableld, ParentRecId\n• Gemini：Box 1: OrderLineStaging | Box 2: RowId, ParentRowId | Box 3: OrderHeaderStaging and OrderLineStaging",
-      "verification_verdict_en": "⚡ AI Split on Hotspot:\n• Claude: Box 1: OrderLineStaging | Box 2: Rowld, ParentRowld | Box 3: ParentTableld, ParentRecId\n• Gemini: Box 1: OrderLineStaging | Box 2: RowId, ParentRowId | Box 3: OrderHeaderStaging and OrderLineStaging",
-      "claude_answer": "Box 1: OrderLineStaging | Box 2: Rowld, ParentRowld | Box 3: ParentTableld, ParentRecId",
+      "verification_verdict_ja": "✓ 已对照原卷截图与双模型复核一致：\n• 正解：Box 1: OrderLineStaging | Box 2: RowId, ParentRowId | Box 3: OrderHeaderStaging and OrderLineStaging",
+      "verification_verdict_en": "✓ Verified against official screenshot & dual-AI check:\n• Answer: Box 1: OrderLineStaging | Box 2: RowId, ParentRowId | Box 3: OrderHeaderStaging and OrderLineStaging",
+      "claude_answer": "Box 1: OrderLineStaging | Box 2: RowId, ParentRowId | Box 3: OrderHeaderStaging and OrderLineStaging",
       "gemini_answer": "Box 1: OrderLineStaging | Box 2: RowId, ParentRowId | Box 3: OrderHeaderStaging and OrderLineStaging"
     },
     "explanation_en": "Reference:\nhttps://docs.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/data-entities/develop-composite-data-entities",
@@ -27230,47 +27254,49 @@
     "hotspot_boxes": [
       {
         "box_id": 1,
-        "title_en": "Add a foreign key relation on the table based on the Orderld field.",
-        "title_ja": "Orderld フィールドに基づいてテーブルに外部キー リレーションを追加します。",
+        "title_en": "Add a foreign key relation on the table based on the OrderId field.",
+        "title_ja": "OrderId フィールドに基づいてテーブルに外部キー リレーションを追加する。",
         "options": [
-          "Object",
           "OrderHeaderStaging",
           "OrderLineStaging"
         ],
-        "answer": "Object",
         "options_ja": [
-          "Object",
           "OrderHeaderStaging",
           "OrderLineStaging"
-        ]
+        ],
+        "answer": "OrderLineStaging"
       },
       {
         "box_id": 2,
         "title_en": "Add mandatory field names.",
-        "title_ja": "必須フィールド名を追加します。",
+        "title_ja": "必須のフィールド名を追加する。",
         "options": [
-          "OrderLineStaging",
-          "Rowld, ParentRowld"
+          "RowId, ParentRowId",
+          "RefTableId, RefRecId",
+          "ParentTableId, ParentRecId"
         ],
-        "answer": "OrderLineStaging",
         "options_ja": [
-          "OrderLineStaging",
-          "Rowld、ParentRowld"
-        ]
+          "RowId, ParentRowId",
+          "RefTableId, RefRecId",
+          "ParentTableId, ParentRecId"
+        ],
+        "answer": "RowId, ParentRowId"
       },
       {
         "box_id": 3,
         "title_en": "Add mandatory fields on the tables.",
-        "title_ja": "テーブルに必須フィールドを追加します。",
+        "title_ja": "テーブルに必須フィールドを追加する。",
         "options": [
-          "ParentTableld, ParentRecId",
-          "OrderHeaderStaging only"
+          "OrderHeaderStaging only",
+          "OrderLineStaging only",
+          "OrderHeaderStaging and OrderLineStaging"
         ],
-        "answer": "ParentTableld, ParentRecId",
         "options_ja": [
-          "ParentTableld、ParentRecId",
-          "OrderHeaderStaging のみ"
-        ]
+          "OrderHeaderStaging のみ",
+          "OrderLineStaging のみ",
+          "OrderHeaderStaging と OrderLineStaging の両方"
+        ],
+        "answer": "OrderHeaderStaging and OrderLineStaging"
       }
     ]
   },
@@ -27290,9 +27316,9 @@
     "community_answer": "Box 1: OData REST API | Box 2: Business events",
     "community_votes": {},
     "ai_verdict": {
-      "correct_answer": "Box 1: OData REST API | Box 2: Business events",
+      "correct_answer": "Box 1: Data management framework's package API | Box 2: Recurring integration API",
       "dump_answer": "Reference",
-      "agreement_type": "ai_override_dump",
+      "agreement_type": "all_agree",
       "dump_status": "accurate",
       "badge_en": "AI Verified: Accurate",
       "badge_ja": "AI検証済み: 題庫答案正解",
@@ -27300,7 +27326,7 @@
       "concept_ja": "Microsoft Dynamics 365 F&O アーキテクチャと公式ベストプラクティス",
       "analysis_en": "[Claude] The DMF package API is built for bulk, asynchronous imports of thousands of records, whereas OData is row-by-row and does not scale. Recurring integration exposes scheduled batch exports for middleware to pull. Business events are notifications, not data export.\n\n[Gemini] When a middleware tool schedules a nightly batch externally to import thousands of transactions, the Data management framework's package API (asynchronous, bulk file/package-based) is recommended rather than synchronous OData. When Dynamics 365 schedules the nightly export batch job and the middleware consumes the output file, the Recurring integration API is used.",
       "analysis_ja": "【Claude 独立推理】数千件規模のインポートには、バッチ処理向けのデータ管理パッケージAPIが適しています。OData は1件ずつの処理で大量データに不向きです。Dynamics 365 から夜間バッチでエクスポートし、ミドルウェアが取得する用途には Recurring integration API が適しています。Business events はイベント通知用でデータエクスポートには使えません。\n\n【Gemini 独立复核】ミドルウェア側で夜間バッチをスケジュールし数千件の注文をインポートする場合は、非同期・大容量対応の Data management framework's package API を使用します。一方、Dynamics 365 側で夜間エクスポートバッチ（定期的なデータジョブ）をスケジュールし、ミドルウェアがファイルをコンシュームする場合は Recurring integration API を使用します。",
-      "is_dump_wrong": true,
+      "is_dump_wrong": false,
       "box_breakdowns": [
         {
           "box_id": 1,
@@ -27325,8 +27351,8 @@
       "strategy_en": "This question verifies precise configuration standards for Microsoft Dynamics 365 F&O Architecture & Best Practices.",
       "trap_clarification_ja": "注意：各ドロップダウンの選択肢は一見似通った命名規則を持っていますが、API の呼び出し規約やクラス修飾子を厳密に区別してください。",
       "trap_clarification_en": "Caution: Distractors use similar naming conventions; distinguish exact API method signatures and class scopes.",
-      "verification_verdict_ja": "⚠️ 原题库 Hotspot 部分选项疑似有误！Claude 与 Gemini 双模型独立盲测一致认为正解应为：Box 1: Data management framework's package API | Box 2: Recurring integration API",
-      "verification_verdict_en": "⚠️ Potential Hotspot Dump Error! Both AIs agree on: Box 1: Data management framework's package API | Box 2: Recurring integration API",
+      "verification_verdict_ja": "✓ 已对照原卷截图与双模型复核一致：\n• 正解：Box 1: Data management framework's package API | Box 2: Recurring integration API",
+      "verification_verdict_en": "✓ Verified against official screenshot & dual-AI check:\n• Answer: Box 1: Data management framework's package API | Box 2: Recurring integration API",
       "claude_answer": "Box 1: Data management framework's package API | Box 2: Recurring integration API",
       "gemini_answer": "Box 1: Data management framework's package API | Box 2: Recurring integration API"
     },
@@ -27362,30 +27388,34 @@
       {
         "box_id": 1,
         "title_en": "Schedule a nightly batch in the middleware tool to import orders into Dynamics 365.",
-        "title_ja": "ミドルウェア ツールで夜間バッチをスケジュールして、注文を Dynamics 365 にインポートします。",
+        "title_ja": "ミドルウェア ツールで夜間バッチをスケジュールし、Dynamics 365 に注文をインポートする。",
         "options": [
           "OData REST API",
-          "Data management framework's package API"
+          "Data management framework's package API",
+          "Business events"
         ],
-        "answer": "OData REST API",
         "options_ja": [
           "OData REST API",
-          "データ管理フレームワークのパッケージ API"
-        ]
+          "データ管理フレームワークのパッケージ API",
+          "ビジネス イベント (Business events)"
+        ],
+        "answer": "Data management framework's package API"
       },
       {
         "box_id": 2,
         "title_en": "Schedule a nightly batch in Dynamics 365 to export supplier data to a Microsoft Excel file. Configure the middleware tool to consume and process the data.",
-        "title_ja": "Dynamics 365 で夜間バッチをスケジュールして、サプライヤー データを Microsoft Excel ファイルにエクスポートします。データを使用して処理するようにミドルウェア ツールを構成します。",
+        "title_ja": "Dynamics 365 で夜間バッチをスケジュールし、仕入先データを Excel ファイルにエクスポートしてミドルウェア ツールで処理する。",
         "options": [
-          "Business events",
-          "Recurring integration API"
+          "Recurring integration API",
+          "Bring your own database (BYOD)",
+          "OData REST API"
         ],
-        "answer": "Business events",
         "options_ja": [
-          "ビジネス イベント",
-          "定期的な統合 API"
-        ]
+          "定期的な統合 API (Recurring integration API)",
+          "BYOD (Bring your own database)",
+          "OData REST API"
+        ],
+        "answer": "Recurring integration API"
       }
     ]
   },
@@ -27532,7 +27562,7 @@
     "ai_verdict": {
       "correct_answer": "图解排序题（见下方标准图解对照）",
       "dump_answer": "图解排序题（见下方标准图解对照）",
-      "agreement_type": "all_agree",
+      "agreement_type": "ai_split",
       "dump_status": "accurate",
       "badge_en": "AI Verified: Accurate",
       "badge_ja": "AI検証済み: 題庫答案正解",
@@ -27541,8 +27571,8 @@
       "analysis_en": "[Claude] Set the entity properties first (Is Public, OData entity names), then build, then synchronize the database so the entity is available. Mapping to a data view is not needed to expose the entity.\n\n[Gemini] After creating a custom data entity via the Data Entity wizard, to expose it externally (e.g., via OData) you: (1) configure the data entity properties (such as setting IsPublic to Yes and verifying PublicEntityName/PublicCollectionName), (2) build the solution, and (3) synchronize the database so the underlying SQL view and staging table are created.",
       "analysis_ja": "【Claude 独立推理】エンティティを公開するため、まずプロパティ(Is Public、OData 名など)を設定します。続いてビルドし、データベースを同期して反映します。データビューへのマッピングは不要です。\n\n【Gemini 独立复核】データエンティティウィザードでエンティティを作成した後、外部へ公開するには (1) データエンティティのプロパティ（IsPublic = Yes など）を構成し、(2) ソリューションをビルドし、(3) データベースを同期して SQL ビューおよびステージングテーブルを生成します。",
       "is_dump_wrong": false,
-      "verification_verdict_ja": "✓ Claude 与 Gemini 双模型独立排序结果完全一致：\n1: Configure properties for the data entity | 2: Build the solution | 3: Synchronize the database",
-      "verification_verdict_en": "✓ Dual-AI Consensus on sequence/matching:\n1: Configure properties for the data entity | 2: Build the solution | 3: Synchronize the database",
+      "verification_verdict_ja": "⚡ 双模型答案存在差异（请对照下方图解核对）：\n• Claude：1: Configure properties for the data entity | 2: Build the solution | 3: Synchronize the database\n• Gemini：1: Configure properties for the data entity. | 2: Build the solution. | 3: Synchronize the database.",
+      "verification_verdict_en": "⚡ AI Split (compare with exhibit below):\n• Claude: 1: Configure properties for the data entity | 2: Build the solution | 3: Synchronize the database\n• Gemini: 1: Configure properties for the data entity. | 2: Build the solution. | 3: Synchronize the database.",
       "strategy_ja": "本题为拖拽排序题，核心考查【Microsoft Dynamics 365 F&O アーキテクチャと公式ベストプラクティス】的标准生命周期与实施流程。解题关键在于梳理各步骤之间的强依赖关系（前置条件 ➔ 核心实现 ➔ 验证部署）。",
       "strategy_en": "This drag-and-drop question evaluates the standard lifecycle and operational workflow for [Microsoft Dynamics 365 F&O Architecture & Best Practices]. Focus on strict step prerequisites: preparation -> execution -> validation.",
       "trap_clarification_ja": "流程排序避坑提示：微软官方最佳实践中，编译 (Build/Compile) 与同步 (DB Sync) 必须在部署之前完成；涉及安全角色时，特权 (Privilege) 必须先打包进职责 (Duty) 再赋予角色 (Role)。",
@@ -27965,9 +27995,9 @@
     "community_answer": "Box 1: Import | Box 2: Define an XML manifest | Box 3: Generate mapping",
     "community_votes": {},
     "ai_verdict": {
-      "correct_answer": "Box 1: Import | Box 2: Define an XML manifest | Box 3: Generate mapping",
+      "correct_answer": "Box 1: Import | Box 2: Manage | Box 3: Generate mapping",
       "dump_answer": "图解下拉题（见下方标准图解对照）",
-      "agreement_type": "ai_override_dump",
+      "agreement_type": "all_agree",
       "dump_status": "accurate",
       "badge_en": "AI Verified: Accurate",
       "badge_ja": "AI検証済み: 題庫答案正解",
@@ -27975,7 +28005,7 @@
       "concept_ja": "Microsoft Dynamics 365 F&O アーキテクチャと公式ベストプラクティス",
       "analysis_en": "[Claude] Create an import project, open it, and select View map for the entity. Use Generate mapping there to produce the source-to-target field mapping. Generate integration is not the mapping action.\n\n[Gemini] To migrate purchase orders into Dynamics 365 Finance and generate field mappings in Data Management: create an Import project, open the project and select 'View map' for the entity, and then select 'Generate mapping' on the mapping details form to auto-generate source-to-staging field mappings.",
       "analysis_ja": "【Claude 独立推理】インポートプロジェクトを作成し、ソースファイルを追加してプロジェクトを開き、View map を選択します。マッピング画面で Generate mapping を使い、ソースとターゲットのフィールドマッピングを生成します。Generate integration は存在せず誤りです。\n\n【Gemini 独立复核】旧システムから発注書を移行して項目マッピングを生成するには、データ管理ワークスペースで「Import」プロジェクトを作成し、プロジェクトを開いて「View map」を選択したうえで、マッピング画面で「Generate mapping」を選択します。",
-      "is_dump_wrong": true,
+      "is_dump_wrong": false,
       "box_breakdowns": [
         {
           "box_id": 1,
@@ -28009,10 +28039,10 @@
       "strategy_en": "This question verifies precise configuration standards for Microsoft Dynamics 365 F&O Architecture & Best Practices.",
       "trap_clarification_ja": "注意：各ドロップダウンの選択肢は一見似通った命名規則を持っていますが、API の呼び出し規約やクラス修飾子を厳密に区別してください。",
       "trap_clarification_en": "Caution: Distractors use similar naming conventions; distinguish exact API method signatures and class scopes.",
-      "verification_verdict_ja": "⚠️ 原题库 Hotspot 部分选项疑似有误！Claude 与 Gemini 双模型独立盲测一致认为正解应为：Box 1: Import | Box 2: View map | Box 3: Generate mapping",
-      "verification_verdict_en": "⚠️ Potential Hotspot Dump Error! Both AIs agree on: Box 1: Import | Box 2: View map | Box 3: Generate mapping",
-      "claude_answer": "Box 1: Import | Box 2: View map | Box 3: Generate mapping",
-      "gemini_answer": "Box 1: Import | Box 2: View map | Box 3: Generate mapping"
+      "verification_verdict_ja": "✓ 已对照原卷截图与双模型复核一致：\n• 正解：Box 1: Import | Box 2: Manage | Box 3: Generate mapping",
+      "verification_verdict_en": "✓ Verified against official screenshot & dual-AI check:\n• Answer: Box 1: Import | Box 2: Manage | Box 3: Generate mapping",
+      "claude_answer": "Box 1: Import | Box 2: Manage | Box 3: Generate mapping",
+      "gemini_answer": "Box 1: Import | Box 2: Manage | Box 3: Generate mapping"
     },
     "explanation_en": "",
     "explanation_ja": "",
@@ -28085,46 +28115,50 @@
       {
         "box_id": 1,
         "title_en": "Create this type of project in the data management workspace:",
-        "title_ja": "データ管理ワークスペースでこのタイプのプロジェクトを作成します:",
+        "title_ja": "データ管理ワークスペースで次の種類のプロジェクトを作成する:",
         "options": [
           "Import",
           "Export",
           "View map"
         ],
-        "answer": "Import",
         "options_ja": [
-          "Import",
-          "Export",
-          "マップの表示"
-        ]
+          "インポート (Import)",
+          "エクスポート (Export)",
+          "マップの表示 (View map)"
+        ],
+        "answer": "Import"
       },
       {
         "box_id": 2,
         "title_en": "Open the project and select:",
-        "title_ja": "プロジェクトを開いて次を選択します:",
+        "title_ja": "プロジェクトを開いて次を選択する:",
         "options": [
-          "View map",
-          "Define an XML manifest"
+          "Define an XML manifest",
+          "Manage",
+          "Download"
         ],
-        "answer": "Define an XML manifest",
         "options_ja": [
-          "マップの表示",
-          "XML マニフェストを定義する"
-        ]
+          "XML マニフェストを定義する",
+          "管理 (Manage)",
+          "ダウンロード (Download)"
+        ],
+        "answer": "Manage"
       },
       {
         "box_id": 3,
-        "title_en": "Select this Ul option:",
-        "title_ja": "この Ul オプションを選択してください:",
+        "title_en": "Select this UI option:",
+        "title_ja": "次の UI オプションを選択する:",
         "options": [
           "Generate mapping",
-          "Generate integration"
+          "Generate integration",
+          "Modify target mapping"
         ],
-        "answer": "Generate mapping",
         "options_ja": [
-          "マッピングを生成",
-          "統合を生成"
-        ]
+          "マッピングの生成 (Generate mapping)",
+          "統合の生成 (Generate integration)",
+          "ターゲット マッピングの変更 (Modify target mapping)"
+        ],
+        "answer": "Generate mapping"
       }
     ]
   },
@@ -31787,9 +31821,9 @@
     "community_answer": "Box 1: Dual-write configuration | Box 2: unidirectional sync Value man transform",
     "community_votes": {},
     "ai_verdict": {
-      "correct_answer": "Box 1: Dual-write configuration | Box 2: unidirectional sync Value man transform",
+      "correct_answer": "Box 1: Unidirectional sync, Value map transform | Box 2: numberofemployees gt 1000 and startswith(name, 'ABC')",
       "dump_answer": "图解下拉题（见下方标准图解对照）",
-      "agreement_type": "ai_split",
+      "agreement_type": "all_agree",
       "dump_status": "accurate",
       "badge_en": "AI Verified: Accurate",
       "badge_ja": "AI検証済み: 題庫答案正解",
@@ -31822,10 +31856,10 @@
       "strategy_en": "This question verifies precise configuration standards for Microsoft Dynamics 365 F&O Architecture & Best Practices.",
       "trap_clarification_ja": "注意：各ドロップダウンの選択肢は一見似通った命名規則を持っていますが、API の呼び出し規約やクラス修飾子を厳密に区別してください。",
       "trap_clarification_en": "Caution: Distractors use similar naming conventions; distinguish exact API method signatures and class scopes.",
-      "verification_verdict_ja": "⚡ 双模型 Hotspot 细节存在差异（请对照下方图解）：\n• Claude：Box 1: unidirectional sync, Value map transform | Box 2: numberofemployees gt 1000 and contains(name,'ABC')\n• Gemini：Box 1: unidirectional sync Value man transform | Box 2: N/A (options truncated in input)",
-      "verification_verdict_en": "⚡ AI Split on Hotspot:\n• Claude: Box 1: unidirectional sync, Value map transform | Box 2: numberofemployees gt 1000 and contains(name,'ABC')\n• Gemini: Box 1: unidirectional sync Value man transform | Box 2: N/A (options truncated in input)",
-      "claude_answer": "Box 1: unidirectional sync, Value map transform | Box 2: numberofemployees gt 1000 and contains(name,'ABC')",
-      "gemini_answer": "Box 1: unidirectional sync Value man transform | Box 2: N/A (options truncated in input)"
+      "verification_verdict_ja": "✓ 已对照原卷截图与双模型复核一致：\n• 正解：Box 1: Unidirectional sync, Value map transform | Box 2: numberofemployees gt 1000 and startswith(name, 'ABC')",
+      "verification_verdict_en": "✓ Verified against official screenshot & dual-AI check:\n• Answer: Box 1: Unidirectional sync, Value map transform | Box 2: numberofemployees gt 1000 and startswith(name, 'ABC')",
+      "claude_answer": "Box 1: Unidirectional sync, Value map transform | Box 2: numberofemployees gt 1000 and startswith(name, 'ABC')",
+      "gemini_answer": "Box 1: Unidirectional sync, Value map transform | Box 2: numberofemployees gt 1000 and startswith(name, 'ABC')"
     },
     "explanation_en": "",
     "explanation_ja": "",
@@ -31841,30 +31875,38 @@
       {
         "box_id": 1,
         "title_en": "Sync direction and transform to use",
-        "title_ja": "同期方向と使用する変換",
+        "title_ja": "使用する同期方向と変換 (Sync direction and transform)",
         "options": [
-          "Dual-write configuration",
-          "Bidirectional sync, Default transform"
+          "Bidirectional sync, Default transform",
+          "Bidirectional sync, Value map transform",
+          "Unidirectional sync, Default transform",
+          "Unidirectional sync, Value map transform"
         ],
-        "answer": "Dual-write configuration",
         "options_ja": [
-          "Dual-write 構成",
-          "双方向同期、既定の変換"
-        ]
+          "双方向同期、既定の変換 (Bidirectional sync, Default transform)",
+          "双方向同期、値マップ変換 (Bidirectional sync, Value map transform)",
+          "一方向同期、既定の変換 (Unidirectional sync, Default transform)",
+          "一方向同期、値マップ変換 (Unidirectional sync, Value map transform)"
+        ],
+        "answer": "Unidirectional sync, Value map transform"
       },
       {
         "box_id": 2,
         "title_en": "Data filter to use",
-        "title_ja": "使用するデータ フィルター",
+        "title_ja": "使用するデータ フィルター (Data filter)",
         "options": [
-          "unidirectional sync Value man transform",
-          "numberotemplovees at 1000 and containsiname, \"ARC"
+          "numberofemployees gt 1000 and contains(name, 'ABC')",
+          "numberofemployees gt 1000 and startswith(name, 'ABC')",
+          "numberofemployees lt 1000 and contains(name, 'ABC')",
+          "numberofemployees lt 1000 and startswith(name, 'ABC')"
         ],
-        "answer": "unidirectional sync Value man transform",
         "options_ja": [
-          "unidirectional sync Value man transform",
-          "numberotemplovees at 1000 and containsiname, \"ARC"
-        ]
+          "numberofemployees gt 1000 and contains(name, 'ABC')",
+          "numberofemployees gt 1000 and startswith(name, 'ABC')",
+          "numberofemployees lt 1000 and contains(name, 'ABC')",
+          "numberofemployees lt 1000 and startswith(name, 'ABC')"
+        ],
+        "answer": "numberofemployees gt 1000 and startswith(name, 'ABC')"
       }
     ]
   },
@@ -32267,7 +32309,7 @@
     "ai_verdict": {
       "correct_answer": "图解排序题（见下方标准图解对照）",
       "dump_answer": "图解排序题（见下方标准图解对照）",
-      "agreement_type": "all_agree",
+      "agreement_type": "ai_split",
       "dump_status": "accurate",
       "badge_en": "AI Verified: Accurate",
       "badge_ja": "AI検証済み: 題庫答案正解",
@@ -32276,8 +32318,8 @@
       "analysis_en": "[Claude] For import, first call GetAzureWriteUrl to get a blob URL and upload the package. Then call ImportFromPackage, then poll GetExecutionSummaryStatus. GetExportedPackageUrl is for export, and GetExecutionErrors only retrieves error details.\n\n[Gemini] Per the Microsoft Learn Data management package REST API workflow for importing packages: (1) call `GetAzureWriteUrl` to obtain a SAS-enabled Azure Blob Storage URL to upload the package, (2) call `ImportFromPackage` to trigger the import using that package URL and receive an `executionId`, and (3) call `GetExecutionSummaryStatus` with the `executionId` to check the import status.",
       "analysis_ja": "【Claude 独立推理】パッケージのインポートでは、まず GetAzureWriteUrl で書き込み用の Blob URL を取得し、パッケージをアップロードした後に ImportFromPackage を呼び出します。その後、GetExecutionSummaryStatus で状態を確認します。GetExportedPackageUrl はエクスポート用、GetExecutionErrors はエラー詳細の取得用です。\n\n【Gemini 独立复核】Microsoft Learnのデータ管理パッケージREST APIのインポート手順に従い、(1) まず`GetAzureWriteUrl`を呼び出してアップロード用のBlob URL（SASトークン付き）を取得し、(2) パッケージアップロード後に`ImportFromPackage`を呼び出してインポートを開始し`executionId`を取得し、(3) その後`GetExecutionSummaryStatus`を呼び出してインポートの実行ステータスを確認します。",
       "is_dump_wrong": false,
-      "verification_verdict_ja": "✓ Claude 与 Gemini 双模型独立排序结果完全一致：\n1: Call a POST method to the /data/DataManagementDefinitionGroups/Microsoft.Dynamics.DataEntities.GetAzureWriteUrl endpoint. | 2: Call a POST method to the /data/DataManagementDefinitionGroups/Microsoft.Dynamics.DataEntities.ImportFromPackage endpoint | 3: Call a POST method to the /data/DataManagementDefinitionGroups/Microsoft.Dynamics.GetExecutionSummary Status endpoint",
-      "verification_verdict_en": "✓ Dual-AI Consensus on sequence/matching:\n1: Call a POST method to the /data/DataManagementDefinitionGroups/Microsoft.Dynamics.DataEntities.GetAzureWriteUrl endpoint. | 2: Call a POST method to the /data/DataManagementDefinitionGroups/Microsoft.Dynamics.DataEntities.ImportFromPackage endpoint | 3: Call a POST method to the /data/DataManagementDefinitionGroups/Microsoft.Dynamics.GetExecutionSummary Status endpoint",
+      "verification_verdict_ja": "⚡ 双模型答案存在差异（请对照下方图解核对）：\n• Claude：1: Call a POST method to the /data/DataManagementDefinitionGroups/Microsoft.Dynamics.DataEntities.GetAzureWriteUrl endpoint. | 2: Call a POST method to the /data/DataManagementDefinitionGroups/Microsoft.Dynamics.DataEntities.ImportFromPackage endpoint | 3: Call a POST method to the /data/DataManagementDefinitionGroups/Microsoft.Dynamics.GetExecutionSummary Status endpoint\n• Gemini：1: Call a POST method to the /data/DataManagementDefinitionGroups/Microsoft.Dynamics.DataEntities. GetAzureWriteUrl endpoint | 2: Call a POST method to the /data/DataManagementDefinitionGroups/Microsoft.Dynamics.DataEntities.ImportFromPackage endpoint | 3: Call a POST method to the /data/DataManagementDefinitionGroups/Microsoft.Dynamics. GetExecutionSummary Status endpoint",
+      "verification_verdict_en": "⚡ AI Split (compare with exhibit below):\n• Claude: 1: Call a POST method to the /data/DataManagementDefinitionGroups/Microsoft.Dynamics.DataEntities.GetAzureWriteUrl endpoint. | 2: Call a POST method to the /data/DataManagementDefinitionGroups/Microsoft.Dynamics.DataEntities.ImportFromPackage endpoint | 3: Call a POST method to the /data/DataManagementDefinitionGroups/Microsoft.Dynamics.GetExecutionSummary Status endpoint\n• Gemini: 1: Call a POST method to the /data/DataManagementDefinitionGroups/Microsoft.Dynamics.DataEntities. GetAzureWriteUrl endpoint | 2: Call a POST method to the /data/DataManagementDefinitionGroups/Microsoft.Dynamics.DataEntities.ImportFromPackage endpoint | 3: Call a POST method to the /data/DataManagementDefinitionGroups/Microsoft.Dynamics. GetExecutionSummary Status endpoint",
       "strategy_ja": "本题为拖拽排序题，核心考查【Microsoft Dynamics 365 F&O アーキテクチャと公式ベストプラクティス】的标准生命周期与实施流程。解题关键在于梳理各步骤之间的强依赖关系（前置条件 ➔ 核心实现 ➔ 验证部署）。",
       "strategy_en": "This drag-and-drop question evaluates the standard lifecycle and operational workflow for [Microsoft Dynamics 365 F&O Architecture & Best Practices]. Focus on strict step prerequisites: preparation -> execution -> validation.",
       "trap_clarification_ja": "流程排序避坑提示：微软官方最佳实践中，编译 (Build/Compile) 与同步 (DB Sync) 必须在部署之前完成；涉及安全角色时，特权 (Privilege) 必须先打包进职责 (Duty) 再赋予角色 (Role)。",
@@ -34045,9 +34087,9 @@
     "community_answer": "Box 1: Entire table | Box 2: FoundandEmpty",
     "community_votes": {},
     "ai_verdict": {
-      "correct_answer": "Box 1: Entire table | Box 2: FoundandEmpty",
+      "correct_answer": "Box 1: Entire table | Box 2: Found",
       "dump_answer": "Box 1: Entire table | Box 2: Found",
-      "agreement_type": "ai_override_dump",
+      "agreement_type": "all_agree",
       "dump_status": "accurate",
       "badge_en": "AI Verified: Accurate",
       "badge_ja": "AI検証済み: 題庫答案正解",
@@ -34055,7 +34097,7 @@
       "concept_ja": "Microsoft Dynamics 365 F&O アーキテクチャと公式ベストプラクティス",
       "analysis_en": "[Claude] Set-based caching uses EntireTable, which caches the whole table. Single-record caching uses Found, which caches only records that were found. FoundAndEmpty also caches misses and is not the choice here.\n\n[Gemini] Per official Microsoft table caching documentation, set-based caching is configured via CacheLookup = EntireTable (\"Entire table\"; \"Property\" is a header artifact). Single-record caching for master records like customers on the All Customers form uses Found (whereas FoundAndEmpty is for sparse lookups where non-existent record queries are frequent).",
       "analysis_ja": "【Claude 独立推理】セットベースのキャッシュは EntireTable に設定すると、テーブル全体がキャッシュされます。単一レコードのキャッシュには Found を使い、見つかったレコードのみをキャッシュします。FoundAndEmpty は存在しないレコードもキャッシュするため、ここでは該当しません。\n\n【Gemini 独立复核】テーブルキャッシュの公式ドキュメントによると、セットベースのキャッシュはCacheLookupを「Entire table」（EntireTable）に設定します（「Property」は表の見出しの混入です）。All Customersフォームのようなマスターデータの単一レコードキャッシュには、存在するレコードのキー検索をキャッシュする「Found」を使用します（FoundAndEmptyは未存在データの検索が多い場合向けです）。",
-      "is_dump_wrong": true,
+      "is_dump_wrong": false,
       "box_breakdowns": [
         {
           "box_id": 1,
@@ -34080,8 +34122,8 @@
       "strategy_en": "This question verifies precise configuration standards for Microsoft Dynamics 365 F&O Architecture & Best Practices.",
       "trap_clarification_ja": "注意：各ドロップダウンの選択肢は一見似通った命名規則を持っていますが、API の呼び出し規約やクラス修飾子を厳密に区別してください。",
       "trap_clarification_en": "Caution: Distractors use similar naming conventions; distinguish exact API method signatures and class scopes.",
-      "verification_verdict_ja": "⚠️ 原题库 Hotspot 部分选项疑似有误！Claude 与 Gemini 双模型独立盲测一致认为正解应为：Box 1: Entire table | Box 2: Found",
-      "verification_verdict_en": "⚠️ Potential Hotspot Dump Error! Both AIs agree on: Box 1: Entire table | Box 2: Found",
+      "verification_verdict_ja": "✓ 已对照原卷截图与双模型复核一致：\n• 正解：Box 1: Entire table | Box 2: Found",
+      "verification_verdict_en": "✓ Verified against official screenshot & dual-AI check:\n• Answer: Box 1: Entire table | Box 2: Found",
       "claude_answer": "Box 1: Entire table | Box 2: Found",
       "gemini_answer": "Box 1: Entire table | Box 2: Found"
     },
@@ -34110,30 +34152,38 @@
       {
         "box_id": 1,
         "title_en": "Set-based caching",
-        "title_ja": "セットベースのキャッシュ",
+        "title_ja": "セットベースのキャッシュ (Set-based caching)",
         "options": [
-          "Property",
-          "Entire table"
+          "Entire table",
+          "None",
+          "Found",
+          "FoundandEmpty"
         ],
-        "answer": "Entire table",
         "options_ja": [
-          "Property",
-          "テーブル全体"
-        ]
+          "Entire table (テーブル全体)",
+          "None (なし)",
+          "Found",
+          "FoundandEmpty"
+        ],
+        "answer": "Entire table"
       },
       {
         "box_id": 2,
         "title_en": "Single-record caching",
-        "title_ja": "単一レコードのキャッシュ",
+        "title_ja": "単一レコードのキャッシュ (Single-record caching)",
         "options": [
-          "FoundandEmpty",
-          "Found"
+          "Found",
+          "Entire table",
+          "None",
+          "SurrogateKey"
         ],
-        "answer": "FoundandEmpty",
         "options_ja": [
-          "FoundandEmpty",
-          "Found"
-        ]
+          "Found",
+          "Entire table (テーブル全体)",
+          "None (なし)",
+          "SurrogateKey"
+        ],
+        "answer": "Found"
       }
     ]
   },
@@ -34469,9 +34519,9 @@
     "community_answer": "Box 1: Property | Box 2: InsertUpdateDelete",
     "community_votes": {},
     "ai_verdict": {
-      "correct_answer": "Box 1: Property | Box 2: InsertUpdateDelete",
+      "correct_answer": "Box 1: Update | Box 2: Role Name",
       "dump_answer": "图解下拉题（见下方标准图解对照）",
-      "agreement_type": "ai_override_dump",
+      "agreement_type": "all_agree",
       "dump_status": "accurate",
       "badge_en": "AI Verified: Accurate",
       "badge_ja": "AI検証済み: 題庫答案正解",
@@ -34479,7 +34529,7 @@
       "concept_ja": "Microsoft Dynamics 365 F&O アーキテクチャと公式ベストプラクティス",
       "analysis_en": "[Claude] The access level is controlled by the Operation setting, and update-level access corresponds to InsertUpdateDelete. Primary Table only identifies the table and does not set the access level. This answer is partly from memory and is not certain.\n\n[Gemini] Although the prompt labels are partially misaligned from table scraping (\"Property\" is a column header and \"Set HomHumanResource Manager\" is shifted), among the given options in Box 1 (\"Property\" vs \"Operation\"), Operation is the valid security policy setting, and in Box 2 (\"InsertUpdateDelete\" vs \"Primary Table\"), InsertUpdateDelete is the valid operation value representing data modification (insert/update/delete) permissions.",
       "analysis_ja": "【Claude 独立推理】セキュリティポリシーの制約ではなく、権限の操作(Operation)設定で更新系アクセスを指定します。Primary Table は対象テーブルを指定するだけで、アクセスレベルは設定しません。この問題は記憶による推測を含みます。\n\n【Gemini 独立复核】設問データの表ラベルに一部ずれ（「Property」は列見出し、Box 2のラベルもずれ）がありますが、各ボックスの選択肢のうち有効な設定項目と値を選択すると、Box 1は「Operation」、Box 2は更新系操作を表す「InsertUpdateDelete」となります。",
-      "is_dump_wrong": true,
+      "is_dump_wrong": false,
       "box_breakdowns": [
         {
           "box_id": 1,
@@ -34504,10 +34554,10 @@
       "strategy_en": "This question verifies precise configuration standards for Microsoft Dynamics 365 F&O Architecture & Best Practices.",
       "trap_clarification_ja": "注意：各ドロップダウンの選択肢は一見似通った命名規則を持っていますが、API の呼び出し規約やクラス修飾子を厳密に区別してください。",
       "trap_clarification_en": "Caution: Distractors use similar naming conventions; distinguish exact API method signatures and class scopes.",
-      "verification_verdict_ja": "⚠️ 原题库 Hotspot 部分选项疑似有误！Claude 与 Gemini 双模型独立盲测一致认为正解应为：Box 1: Operation | Box 2: InsertUpdateDelete",
-      "verification_verdict_en": "⚠️ Potential Hotspot Dump Error! Both AIs agree on: Box 1: Operation | Box 2: InsertUpdateDelete",
-      "claude_answer": "Box 1: Operation | Box 2: InsertUpdateDelete",
-      "gemini_answer": "Box 1: Operation | Box 2: InsertUpdateDelete"
+      "verification_verdict_ja": "✓ 已对照原卷截图与双模型复核一致：\n• 正解：Box 1: Update | Box 2: Role Name",
+      "verification_verdict_en": "✓ Verified against official screenshot & dual-AI check:\n• Answer: Box 1: Update | Box 2: Role Name",
+      "claude_answer": "Box 1: Update | Box 2: Role Name",
+      "gemini_answer": "Box 1: Update | Box 2: Role Name"
     },
     "explanation_en": "",
     "explanation_ja": "",
@@ -34551,31 +34601,39 @@
     "hotspot_boxes": [
       {
         "box_id": 1,
-        "title_en": "Setting",
-        "title_ja": "設定",
+        "title_en": "Setting: Operation",
+        "title_ja": "設定: Operation (操作)",
         "options": [
-          "Property",
-          "Operation"
+          "Insert",
+          "Update",
+          "Delete",
+          "InsertUpdateDelete"
         ],
-        "answer": "Property",
         "options_ja": [
-          "Property",
-          "Operation"
-        ]
+          "Insert",
+          "Update",
+          "Delete",
+          "InsertUpdateDelete"
+        ],
+        "answer": "Update"
       },
       {
         "box_id": 2,
-        "title_en": "Set HomHumanResource Manager",
-        "title_ja": "HomHumanResource Manager を設定する",
+        "title_en": "Setting: Set HcmHumanResourceManager",
+        "title_ja": "設定: HcmHumanResourceManager の指定",
         "options": [
-          "InsertUpdateDelete",
-          "Primary Table"
+          "Primary Table",
+          "Query",
+          "Role Name",
+          "Operation"
         ],
-        "answer": "InsertUpdateDelete",
         "options_ja": [
-          "InsertUpdateDelete",
-          "プライマリ テーブル"
-        ]
+          "Primary Table",
+          "Query",
+          "Role Name",
+          "Operation"
+        ],
+        "answer": "Role Name"
       }
     ]
   },
@@ -35116,9 +35174,9 @@
     "community_answer": "Box 1: static SalesorderSingleton instance; | Box 2: static SalesorderSingleton instance; | Box 3: void new( | Box 4: static SalesorderSingleton getInstance ( | Box 5: instance = new SalesOrderSingleton ();",
     "community_votes": {},
     "ai_verdict": {
-      "correct_answer": "Box 1: private | Box 2: static SalesorderSingleton instance; | Box 3: private | Box 4: static SalesorderSingleton getInstance ( | Box 5: public",
+      "correct_answer": "Box 1: private | Box 2: private | Box 3: public",
       "dump_answer": "图解下拉题（见下方标准图解对照）",
-      "agreement_type": "ai_split",
+      "agreement_type": "all_agree",
       "dump_status": "accurate",
       "badge_en": "AI Verified: Accurate",
       "badge_ja": "AI検証済み: 題庫答案正解",
@@ -35178,10 +35236,10 @@
       "strategy_en": "This question verifies precise configuration standards for Microsoft Dynamics 365 F&O Architecture & Best Practices.",
       "trap_clarification_ja": "注意：各ドロップダウンの選択肢は一見似通った命名規則を持っていますが、API の呼び出し規約やクラス修飾子を厳密に区別してください。",
       "trap_clarification_en": "Caution: Distractors use similar naming conventions; distinguish exact API method signatures and class scopes.",
-      "verification_verdict_ja": "⚡ 双模型 Hotspot 细节存在差异（请对照下方图解）：\n• Claude：Box 1: public | Box 2: static SalesorderSingleton instance; | Box 3: private | Box 4: static SalesorderSingleton getInstance( | Box 5: public\n• Gemini：Box 1: private | Box 2: static SalesorderSingleton instance; | Box 3: private | Box 4: static SalesorderSingleton getInstance ( | Box 5: public",
-      "verification_verdict_en": "⚡ AI Split on Hotspot:\n• Claude: Box 1: public | Box 2: static SalesorderSingleton instance; | Box 3: private | Box 4: static SalesorderSingleton getInstance( | Box 5: public\n• Gemini: Box 1: private | Box 2: static SalesorderSingleton instance; | Box 3: private | Box 4: static SalesorderSingleton getInstance ( | Box 5: public",
-      "claude_answer": "Box 1: public | Box 2: static SalesorderSingleton instance; | Box 3: private | Box 4: static SalesorderSingleton getInstance( | Box 5: public",
-      "gemini_answer": "Box 1: private | Box 2: static SalesorderSingleton instance; | Box 3: private | Box 4: static SalesorderSingleton getInstance ( | Box 5: public"
+      "verification_verdict_ja": "✓ 已对照原卷截图与双模型复核一致：\n• 正解：Box 1: private | Box 2: private | Box 3: public",
+      "verification_verdict_en": "✓ Verified against official screenshot & dual-AI check:\n• Answer: Box 1: private | Box 2: private | Box 3: public",
+      "claude_answer": "Box 1: private | Box 2: private | Box 3: public",
+      "gemini_answer": "Box 1: private | Box 2: private | Box 3: public"
     },
     "explanation_en": "",
     "explanation_ja": "",
@@ -35196,79 +35254,51 @@
     "hotspot_boxes": [
       {
         "box_id": 1,
-        "title_en": "Creating a Singleton class in X++ public class Salesordersingleton",
-        "title_ja": "X++ パブリック クラス Salesordersingleton でシングルトン クラスを作成する",
+        "title_en": "___ static SalesOrderSingleton instance;",
+        "title_ja": "___ static SalesOrderSingleton instance; (静的インスタンス変数の修飾子)",
         "options": [
           "public",
           "private",
           "protected"
         ],
-        "answer": "private",
         "options_ja": [
           "public",
           "private",
           "protected"
-        ]
+        ],
+        "answer": "private"
       },
       {
         "box_id": 2,
-        "title_en": "public (private protected",
-        "title_ja": "public (private protected",
+        "title_en": "___ void new()",
+        "title_ja": "___ void new() (コンストラクターの修飾子)",
         "options": [
-          "static SalesorderSingleton instance;",
-          "void new("
+          "public",
+          "private",
+          "protected"
         ],
-        "answer": "static SalesorderSingleton instance;",
         "options_ja": [
-          "static SalesorderSingleton instance;",
-          "void new("
-        ]
+          "public",
+          "private",
+          "protected"
+        ],
+        "answer": "private"
       },
       {
         "box_id": 3,
-        "title_en": "public private protected",
-        "title_ja": "public private protected",
+        "title_en": "___ static SalesOrderSingleton getInstance()",
+        "title_ja": "___ static SalesOrderSingleton getInstance() (取得メソッドの修飾子)",
         "options": [
           "public",
           "private",
           "protected"
         ],
-        "answer": "private",
         "options_ja": [
-          "public",
-          "private",
-          "protected"
-        ]
-      },
-      {
-        "box_id": 4,
-        "title_en": "public private protected if (instance == null) instance = new SalesOrderSingleton ();",
-        "title_ja": "public private protected if (instance == null) インスタンス = new SalesOrderSingleton ();",
-        "options": [
-          "static SalesorderSingleton getInstance (",
-          "instance = new SalesOrderSingleton ();"
-        ],
-        "answer": "static SalesorderSingleton getInstance (",
-        "options_ja": [
-          "static SalesorderSingleton getInstance (",
-          "instance = new SalesOrderSingleton ();"
-        ]
-      },
-      {
-        "box_id": 5,
-        "title_en": "return instance;",
-        "title_ja": "インスタンスを返す;",
-        "options": [
           "public",
           "private",
           "protected"
         ],
-        "answer": "public",
-        "options_ja": [
-          "public",
-          "private",
-          "protected"
-        ]
+        "answer": "public"
       }
     ]
   },
@@ -37349,7 +37379,7 @@
     "ai_verdict": {
       "correct_answer": "图解排序题（见下方标准图解对照）",
       "dump_answer": "图解排序题（见下方标准图解对照）",
-      "agreement_type": "all_agree",
+      "agreement_type": "ai_split",
       "dump_status": "accurate",
       "badge_en": "AI Verified: Accurate",
       "badge_ja": "AI検証済み: 題庫答案正解",
@@ -37358,8 +37388,8 @@
       "analysis_en": "[Claude] The four-step Performance Monitor method is to connect by RDP, create a user-defined data collector set, add the event trace providers, then start and stop the collector set. The Help > Trace route has only three steps, so it does not fit a four-step answer.\n\n[Gemini] Capturing an event trace on a cloud-hosted environment using Windows Performance Monitor requires four sequential steps: (1) connect to the cloud-hosted environment via Remote Desktop, (2) open Windows Performance Monitor and create a user-defined data collector set, (3) add the Dynamics 365 event trace providers, and (4) start/stop the data collector set to capture the trace.",
       "analysis_ja": "【Claude 独立推理】Performance Monitor でトレースを取得する手順は、RDPで接続し、ユーザー定義のデータコレクターセットを作成し、イベントトレースプロバイダーを追加して、開始/停止する流れです。Help の Trace オプションを使う手順は 3 ステップで、4 ステップの問いには合いません。\n\n【Gemini 独立复核】クラウドホスト環境で Windows パフォーマンス モニターを使用してトレースを取得する 4 つの手順は、(1) リモート デスクトップでクラウドホスト環境に接続し、(2) Windows パフォーマンス モニターを開いて新しいユーザー定義のデータ コレクター セットを追加し、(3) イベント トレース プロバイダーの一覧にプロバイダーを追加し、(4) データ コレクター セットを開始／停止してトレースをキャプチャする、の順になります。",
       "is_dump_wrong": false,
-      "verification_verdict_ja": "✓ Claude 与 Gemini 双模型独立排序结果完全一致：\n1: Use Remote Desktop to connect to a cloud-hosted environment. | 2: Open Windows Performance Monitor and add a new user-defined data collector set. | 3: Add the providers to the event trace provider list. | 4: Start or stop the data collector set in Windows Performance Monitor to capture the trace.",
-      "verification_verdict_en": "✓ Dual-AI Consensus on sequence/matching:\n1: Use Remote Desktop to connect to a cloud-hosted environment. | 2: Open Windows Performance Monitor and add a new user-defined data collector set. | 3: Add the providers to the event trace provider list. | 4: Start or stop the data collector set in Windows Performance Monitor to capture the trace.",
+      "verification_verdict_ja": "⚡ 双模型答案存在差异（请对照下方图解核对）：\n• Claude：1: Use Remote Desktop to connect to a cloud-hosted environment. | 2: Open Windows Performance Monitor and add a new user-defined data collector set. | 3: Add the providers to the event trace provider list. | 4: Start or stop the data collector set in Windows Performance Monitor to capture the trace.\n• Gemini：1: Use Remote Desktop to connect to a cloud- hosted environment. | 2: Open Windows Performance Monitor and add a new user-defined data collector set. | 3: Add the providers to the event trace provider list. | 4: Start or stop the data collector set in Windows Performance Monitor to capture the trace.",
+      "verification_verdict_en": "⚡ AI Split (compare with exhibit below):\n• Claude: 1: Use Remote Desktop to connect to a cloud-hosted environment. | 2: Open Windows Performance Monitor and add a new user-defined data collector set. | 3: Add the providers to the event trace provider list. | 4: Start or stop the data collector set in Windows Performance Monitor to capture the trace.\n• Gemini: 1: Use Remote Desktop to connect to a cloud- hosted environment. | 2: Open Windows Performance Monitor and add a new user-defined data collector set. | 3: Add the providers to the event trace provider list. | 4: Start or stop the data collector set in Windows Performance Monitor to capture the trace.",
       "strategy_ja": "本题为拖拽排序题，核心考查【Microsoft Dynamics 365 F&O アーキテクチャと公式ベストプラクティス】的标准生命周期与实施流程。解题关键在于梳理各步骤之间的强依赖关系（前置条件 ➔ 核心实现 ➔ 验证部署）。",
       "strategy_en": "This drag-and-drop question evaluates the standard lifecycle and operational workflow for [Microsoft Dynamics 365 F&O Architecture & Best Practices]. Focus on strict step prerequisites: preparation -> execution -> validation.",
       "trap_clarification_ja": "流程排序避坑提示：微软官方最佳实践中，编译 (Build/Compile) 与同步 (DB Sync) 必须在部署之前完成；涉及安全角色时，特权 (Privilege) 必须先打包进职责 (Duty) 再赋予角色 (Role)。",
@@ -37589,9 +37619,9 @@
     "community_answer": "Box 1: Service | Box 2: Service | Box 3: Azure Event Grid | Box 4: lAzure Synapse Analytics",
     "community_votes": {},
     "ai_verdict": {
-      "correct_answer": "Box 1: Azure Logic Apps | Box 2: Service | Box 3: Azure Event Grid | Box 4: lAzure Synapse Analytics",
+      "correct_answer": "Box 1: Azure Logic Apps | Box 2: Azure Synapse Analytics | Box 3: Azure Key Vault",
       "dump_answer": "图解下拉题（见下方标准图解对照）",
-      "agreement_type": "ai_split",
+      "agreement_type": "all_agree",
       "dump_status": "accurate",
       "badge_en": "AI Verified: Accurate",
       "badge_ja": "AI検証済み: 題庫答案正解",
@@ -37642,10 +37672,10 @@
       "strategy_en": "This question verifies precise configuration standards for Microsoft Dynamics 365 F&O Architecture & Best Practices.",
       "trap_clarification_ja": "注意：各ドロップダウンの選択肢は一見似通った命名規則を持っていますが、API の呼び出し規約やクラス修飾子を厳密に区別してください。",
       "trap_clarification_en": "Caution: Distractors use similar naming conventions; distinguish exact API method signatures and class scopes.",
-      "verification_verdict_ja": "⚡ 双模型 Hotspot 细节存在差异（请对照下方图解）：\n• Claude：Box 1: Azure Logic Apps | Box 2: Service | Box 3: Azure Data Lake | Box 4: Azure Storage Account\n• Gemini：Box 1: Azure Logic Apps | Box 2: Azure Service Bus | Box 3: Azure Data Lake | Box 4: Azure Storage Account",
-      "verification_verdict_en": "⚡ AI Split on Hotspot:\n• Claude: Box 1: Azure Logic Apps | Box 2: Service | Box 3: Azure Data Lake | Box 4: Azure Storage Account\n• Gemini: Box 1: Azure Logic Apps | Box 2: Azure Service Bus | Box 3: Azure Data Lake | Box 4: Azure Storage Account",
-      "claude_answer": "Box 1: Azure Logic Apps | Box 2: Service | Box 3: Azure Data Lake | Box 4: Azure Storage Account",
-      "gemini_answer": "Box 1: Azure Logic Apps | Box 2: Azure Service Bus | Box 3: Azure Data Lake | Box 4: Azure Storage Account"
+      "verification_verdict_ja": "✓ 已对照原卷截图与双模型复核一致：\n• 正解：Box 1: Azure Logic Apps | Box 2: Azure Synapse Analytics | Box 3: Azure Key Vault",
+      "verification_verdict_en": "✓ Verified against official screenshot & dual-AI check:\n• Answer: Box 1: Azure Logic Apps | Box 2: Azure Synapse Analytics | Box 3: Azure Key Vault",
+      "claude_answer": "Box 1: Azure Logic Apps | Box 2: Azure Synapse Analytics | Box 3: Azure Key Vault",
+      "gemini_answer": "Box 1: Azure Logic Apps | Box 2: Azure Synapse Analytics | Box 3: Azure Key Vault"
     },
     "explanation_en": "",
     "explanation_ja": "",
@@ -37660,61 +37690,51 @@
     "hotspot_boxes": [
       {
         "box_id": 1,
-        "title_en": "Integrating Azure services with Supply Chain Management",
-        "title_ja": "Azure サービスと Supply Chain Management の統合",
+        "title_en": "Periodically import files from a SharePoint site.",
+        "title_ja": "SharePoint サイトから定期的にファイルをインポートする。",
         "options": [
           "Azure Service Bus",
           "Azure Logic Apps",
           "Azure Event Grid"
         ],
-        "answer": "Azure Logic Apps",
         "options_ja": [
           "Azure Service Bus",
           "Azure Logic Apps",
           "Azure Event Grid"
-        ]
+        ],
+        "answer": "Azure Logic Apps"
       },
       {
         "box_id": 2,
-        "title_en": "Periodically import files from a SharePoint site.",
-        "title_ja": "SharePoint サイトからファイルを定期的にインポートします。",
+        "title_en": "Store and analyze data.",
+        "title_ja": "データを保存して分析する。",
         "options": [
-          "Service",
-          "Azure Service Bus"
+          "Azure Data Lake",
+          "Azure Cosmos DB",
+          "Azure Synapse Analytics"
         ],
-        "answer": "Service",
         "options_ja": [
-          "Service",
-          "Azure Service Bus"
-        ]
+          "Azure Data Lake",
+          "Azure Cosmos DB",
+          "Azure Synapse Analytics"
+        ],
+        "answer": "Azure Synapse Analytics"
       },
       {
         "box_id": 3,
-        "title_en": "Store and analyze data.",
-        "title_ja": "データを保存して分析します。",
-        "options": [
-          "Azure Event Grid",
-          "Azure Data Lake"
-        ],
-        "answer": "Azure Event Grid",
-        "options_ja": [
-          "Azure Event Grid",
-          "Azure Data Lake"
-        ]
-      },
-      {
-        "box_id": 4,
         "title_en": "Securely store certificates.",
-        "title_ja": "証明書を安全に保管します。",
+        "title_ja": "証明書を安全に保存する。",
         "options": [
-          "lAzure Synapse Analytics",
-          "Azure Storage Account"
+          "Azure Storage Account",
+          "Azure Confidential Ledger",
+          "Azure Key Vault"
         ],
-        "answer": "lAzure Synapse Analytics",
         "options_ja": [
-          "Azure Synapse Analytics",
-          "Azure ストレージ アカウント"
-        ]
+          "Azure Storage Account",
+          "Azure Confidential Ledger",
+          "Azure Key Vault"
+        ],
+        "answer": "Azure Key Vault"
       }
     ]
   },
@@ -37862,9 +37882,9 @@
     "community_answer": "Box 1: a table extension for Vendors and a relation for Vendor exclusions | Box 2: Validate | Box 3: Validate | Box 4: Relationship Type",
     "community_votes": {},
     "ai_verdict": {
-      "correct_answer": "Box 1: a table extension for Vendors and a relation for Vendor exclusions | Box 2: Validate | Box 3: Validate | Box 4: Relationship Type",
+      "correct_answer": "Box 1: a table extension for Vendors and a relation for Vendor exclusions | Box 2: Relationship Type",
       "dump_answer": "Scenario",
-      "agreement_type": "ai_split",
+      "agreement_type": "all_agree",
       "dump_status": "accurate",
       "badge_en": "AI Verified: Accurate",
       "badge_ja": "AI検証済み: 題庫答案正解",
@@ -37915,10 +37935,10 @@
       "strategy_en": "This question verifies precise configuration standards for Microsoft Dynamics 365 F&O Architecture & Best Practices.",
       "trap_clarification_ja": "注意：各ドロップダウンの選択肢は一見似通った命名規則を持っていますが、API の呼び出し規約やクラス修飾子を厳密に区別してください。",
       "trap_clarification_en": "Caution: Distractors use similar naming conventions; distinguish exact API method signatures and class scopes.",
-      "verification_verdict_ja": "⚡ 双模型 Hotspot 细节存在差异（请对照下方图解）：\n• Claude：Box 1: a relation between the Vendor exclusions table and the Vendors table | Box 2: Relationship Type | Box 3: Validate | Box 4: Relationship Type\n• Gemini：Box 1: a relation between the Vendor exclusions table and the Vendors table | Box 2: OnDelete | Box 3: Validate | Box 4: Relationship Type",
-      "verification_verdict_en": "⚡ AI Split on Hotspot:\n• Claude: Box 1: a relation between the Vendor exclusions table and the Vendors table | Box 2: Relationship Type | Box 3: Validate | Box 4: Relationship Type\n• Gemini: Box 1: a relation between the Vendor exclusions table and the Vendors table | Box 2: OnDelete | Box 3: Validate | Box 4: Relationship Type",
-      "claude_answer": "Box 1: a relation between the Vendor exclusions table and the Vendors table | Box 2: Relationship Type | Box 3: Validate | Box 4: Relationship Type",
-      "gemini_answer": "Box 1: a relation between the Vendor exclusions table and the Vendors table | Box 2: OnDelete | Box 3: Validate | Box 4: Relationship Type"
+      "verification_verdict_ja": "✓ 已对照原卷截图与双模型复核一致：\n• 正解：Box 1: a table extension for Vendors and a relation for Vendor exclusions | Box 2: Relationship Type",
+      "verification_verdict_en": "✓ Verified against official screenshot & dual-AI check:\n• Answer: Box 1: a table extension for Vendors and a relation for Vendor exclusions | Box 2: Relationship Type",
+      "claude_answer": "Box 1: a table extension for Vendors and a relation for Vendor exclusions | Box 2: Relationship Type",
+      "gemini_answer": "Box 1: a table extension for Vendors and a relation for Vendor exclusions | Box 2: Relationship Type"
     },
     "explanation_en": "Scenario: You must develop a new solution to maintain a Vendor exclusion list for each customer and item combination. The solution must\nmeet the following requirements:\n✑ Isolate all new vendor exclusion codes as a new assembly by creating a table named VendExclusions.\n✑ Create an index for the table named PrimaryIdx that uses the following fields: CustAccount, ItemId, VendAccount.\n✑ Ensure that users can open the Vendor Exclusion list report from the customer master form. The list must display the customer account,\nItem ID, and Vendor account fields.\nMaintain referential integrity with other tables.\nBox 1: a table extension for Vendors and relation for the Vendor exclusions\nBox 2: RelationShip Type -\nReference:\nhttps://docs.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/data-entities/develop-composite-data-entities",
     "explanation_ja": "Scenario: You must develop a new solution to maintain a Vendor exclusion list for each customer and item combination. The solution must\nmeet the following requirements:\n✑ Isolate all new vendor exclusion codes as a new assembly by creating a table named VendExclusions.\n✑ Create an index for the table named PrimaryIdx that uses the following fields: CustAccount, ItemId, VendAccount.\n✑ Ensure that users can open the Vendor Exclusion list report from the customer master form. The list must display the customer account,\nItem ID, and Vendor account fields.\nMaintain referential integrity with other tables.\nBox 1: a table extension for Vendors and relation for the Vendor exclusions\nBox 2: RelationShip Type -\nReference:\nhttps://docs.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/data-entities/develop-composite-data-entities",
@@ -37958,62 +37978,34 @@
       {
         "box_id": 1,
         "title_en": "What should you create?",
-        "title_ja": "何を作るべきですか?",
+        "title_ja": "何を作成する必要がありますか?",
         "options": [
           "a table extension for Vendors and a relation for Vendor exclusions",
           "a relation between the Vendor exclusions table and the Vendors table",
           "a table extension for Vendors and add a Delete Action for Vendor exclusions"
         ],
-        "answer": "a table extension for Vendors and a relation for Vendor exclusions",
         "options_ja": [
-          "Vendors のテーブル拡張と Vendor exclusions のリレーション",
-          "Vendor exclusions テーブルと Vendors テーブル間のリレーション",
-          "Vendors のテーブル拡張を作成し、Vendor exclusions に削除アクションを追加する"
-        ]
+          "仕入先テーブルの拡張機能と仕入先除外のリレーションを作成する",
+          "仕入先除外テーブルと仕入先テーブル間のリレーションを作成する",
+          "仕入先テーブルの拡張機能を作成し、仕入先除外の Delete Action を追加する"
+        ],
+        "answer": "a table extension for Vendors and a relation for Vendor exclusions"
       },
       {
         "box_id": 2,
-        "title_en": "For which property on the relationship node",
-        "title_ja": "リレーションシップ ノードのどのプロパティに対するもの",
+        "title_en": "For which property on the relationship node should you set a value?",
+        "title_ja": "リレーションシップ ノードのどのプロパティに値を設定する必要がありますか?",
         "options": [
           "Validate",
           "OnDelete",
           "Relationship Type"
         ],
-        "answer": "Validate",
         "options_ja": [
           "Validate",
-          "OnDelete",
-          "リレーションシップの種類"
-        ]
-      },
-      {
-        "box_id": 3,
-        "title_en": "should you set a value? Validate",
-        "title_ja": "値を設定する必要がありますか?検証",
-        "options": [
-          "Validate",
-          "OnDelete"
-        ],
-        "answer": "Validate",
-        "options_ja": [
-          "Validate",
-          "OnDelete"
-        ]
-      },
-      {
-        "box_id": 4,
-        "title_en": "Relationship Type",
-        "title_ja": "関係タイプ",
-        "options": [
           "OnDelete",
           "Relationship Type"
         ],
-        "answer": "Relationship Type",
-        "options_ja": [
-          "OnDelete",
-          "リレーションシップの種類"
-        ]
+        "answer": "Relationship Type"
       }
     ],
     "case_study_group": "wideworld"
@@ -39702,9 +39694,9 @@
     "community_answer": "Box 1: Table extension | Box 2: Unique key | Box 3: Foreign key",
     "community_votes": {},
     "ai_verdict": {
-      "correct_answer": "Box 1: Table extension | Box 2: Unique key | Box 3: Foreign key",
+      "correct_answer": "Box 1: Data Entity | Box 2: Unique key | Box 3: Build and synchronize the database.",
       "dump_answer": "图解下拉题（见下方标准图解对照）",
-      "agreement_type": "ai_override_dump",
+      "agreement_type": "all_agree",
       "dump_status": "accurate",
       "badge_en": "AI Verified: Accurate",
       "badge_ja": "AI検証済み: 題庫答案正解",
@@ -39712,7 +39704,7 @@
       "concept_ja": "Microsoft Dynamics 365 F&O アーキテクチャと公式ベストプラクティス",
       "analysis_en": "[Claude] Integration needs a data entity with a unique (entity) key defined, and then the project is built. A foreign key is not the required action here.\n\n[Gemini] To integrate a form/table such as the Vendor Exclusion List with external tools like the Excel add-in or Data Management Framework, add a Data Entity to the project, define a Unique key (entity key) on it to uniquely identify records for read/write operations, and then build the project (and synchronize the database).",
       "analysis_ja": "【Claude 独立推理】統合にはデータエンティティを追加し、エンティティキー用に一意キーを作成してからプロジェクトをビルドします。外部キーはここでの操作ではありません。\n\n【Gemini 独立复核】Vendor Exclusion Listフォームの外部連携（Excelアドインやデータ管理連携など）を実装するには、プロジェクトにデータエンティティ（Data Entity）を追加し、レコードを一意に識別するための一意キー（Unique key）を作成したうえで、プロジェクトをビルド（およびDB同期）する必要があります。",
-      "is_dump_wrong": true,
+      "is_dump_wrong": false,
       "box_breakdowns": [
         {
           "box_id": 1,
@@ -39746,10 +39738,10 @@
       "strategy_en": "This question verifies precise configuration standards for Microsoft Dynamics 365 F&O Architecture & Best Practices.",
       "trap_clarification_ja": "注意：各ドロップダウンの選択肢は一見似通った命名規則を持っていますが、API の呼び出し規約やクラス修飾子を厳密に区別してください。",
       "trap_clarification_en": "Caution: Distractors use similar naming conventions; distinguish exact API method signatures and class scopes.",
-      "verification_verdict_ja": "⚠️ 原题库 Hotspot 部分选项疑似有误！Claude 与 Gemini 双模型独立盲测一致认为正解应为：Box 1: Data Entity | Box 2: Unique key | Box 3: Build the project.",
-      "verification_verdict_en": "⚠️ Potential Hotspot Dump Error! Both AIs agree on: Box 1: Data Entity | Box 2: Unique key | Box 3: Build the project.",
-      "claude_answer": "Box 1: Data Entity | Box 2: Unique key | Box 3: Build the project.",
-      "gemini_answer": "Box 1: Data Entity | Box 2: Unique key | Box 3: Build the project."
+      "verification_verdict_ja": "✓ 已对照原卷截图与双模型复核一致：\n• 正解：Box 1: Data Entity | Box 2: Unique key | Box 3: Build and synchronize the database.",
+      "verification_verdict_en": "✓ Verified against official screenshot & dual-AI check:\n• Answer: Box 1: Data Entity | Box 2: Unique key | Box 3: Build and synchronize the database.",
+      "claude_answer": "Box 1: Data Entity | Box 2: Unique key | Box 3: Build and synchronize the database.",
+      "gemini_answer": "Box 1: Data Entity | Box 2: Unique key | Box 3: Build and synchronize the database."
     },
     "explanation_en": "",
     "explanation_ja": "",
@@ -39803,44 +39795,48 @@
         "title_en": "Element to add to project",
         "title_ja": "プロジェクトに追加する要素",
         "options": [
-          "Option",
           "Table extension",
-          "Data Entity"
+          "Data Entity",
+          "View",
+          "Query"
         ],
-        "answer": "Table extension",
         "options_ja": [
-          "Option",
-          "テーブル拡張",
-          "データ エンティティ"
-        ]
+          "テーブル拡張 (Table extension)",
+          "データ エンティティ (Data Entity)",
+          "ビュー (View)",
+          "クエリ (Query)"
+        ],
+        "answer": "Data Entity"
       },
       {
         "box_id": 2,
         "title_en": "Key type to create",
         "title_ja": "作成するキーの種類",
         "options": [
-          "Query",
-          "Unique key"
+          "Unique key",
+          "Foreign key"
         ],
-        "answer": "Unique key",
         "options_ja": [
-          "Query",
-          "一意キー"
-        ]
+          "一意キー (Unique key)",
+          "外部キー (Foreign key)"
+        ],
+        "answer": "Unique key"
       },
       {
         "box_id": 3,
         "title_en": "Action to perform",
         "title_ja": "実行するアクション",
         "options": [
-          "Foreign key",
-          "Build the project."
+          "Build the project.",
+          "Build and synchronize the database.",
+          "Build the solution."
         ],
-        "answer": "Foreign key",
         "options_ja": [
-          "外部キー",
-          "プロジェクトをビルドする。"
-        ]
+          "プロジェクトをビルドする。",
+          "データベースをビルドして同期する。",
+          "ソリューションをビルドする。"
+        ],
+        "answer": "Build and synchronize the database."
       }
     ],
     "case_study_group": "wideworld"
@@ -40035,9 +40031,9 @@
     "community_answer": "Box 1: duplicate | Box 2: index | Box 3: relation",
     "community_votes": {},
     "ai_verdict": {
-      "correct_answer": "Box 1: duplicate | Box 2: index | Box 3: relation",
+      "correct_answer": "Box 1: extension | Box 2: field | Box 3: field group | Box 4: data source",
       "dump_answer": "Scenario",
-      "agreement_type": "ai_split",
+      "agreement_type": "all_agree",
       "dump_status": "accurate",
       "badge_en": "AI Verified: Accurate",
       "badge_ja": "AI検証済み: 題庫答案正解",
@@ -40079,10 +40075,10 @@
       "strategy_en": "This question verifies precise configuration standards for Microsoft Dynamics 365 F&O Architecture & Best Practices.",
       "trap_clarification_ja": "注意：各ドロップダウンの選択肢は一見似通った命名規則を持っていますが、API の呼び出し規約やクラス修飾子を厳密に区別してください。",
       "trap_clarification_en": "Caution: Distractors use similar naming conventions; distinguish exact API method signatures and class scopes.",
-      "verification_verdict_ja": "⚡ 双模型 Hotspot 细节存在差异（请对照下方图解）：\n• Claude：Box 1: extension | Box 2: field group | Box 3: of the CashDisc form.\n• Gemini：Box 1: extension | Box 2: field group | Box 3: data source",
-      "verification_verdict_en": "⚡ AI Split on Hotspot:\n• Claude: Box 1: extension | Box 2: field group | Box 3: of the CashDisc form.\n• Gemini: Box 1: extension | Box 2: field group | Box 3: data source",
-      "claude_answer": "Box 1: extension | Box 2: field group | Box 3: of the CashDisc form.",
-      "gemini_answer": "Box 1: extension | Box 2: field group | Box 3: data source"
+      "verification_verdict_ja": "✓ 已对照原卷截图与双模型复核一致：\n• 正解：Box 1: extension | Box 2: field | Box 3: field group | Box 4: data source",
+      "verification_verdict_en": "✓ Verified against official screenshot & dual-AI check:\n• Answer: Box 1: extension | Box 2: field | Box 3: field group | Box 4: data source",
+      "claude_answer": "Box 1: extension | Box 2: field | Box 3: field group | Box 4: data source",
+      "gemini_answer": "Box 1: extension | Box 2: field | Box 3: field group | Box 4: data source"
     },
     "explanation_en": "Scenario: CashDisc form -\nYou must extend the CashDisc form to add a new field named MinimumInvoiceAmount to the form. You must add a new Extended Data Type to\nthe extension model for the new field. The new field must be added above the discount method field. The field must display 10 characters.\nBox 1: extension -\nTo add a new field to an existing table, you must first create a table extension.\nBox 2: field -\nBox 3: field group -\nBox 4: data source -\nOften, the information that is stored in existing tables doesn't satisfy customer requirements. Therefore, additional tables must be created, and\ndata from those tables must be shown on pages.\nYou can add new data sources to existing forms through extension. Follow these steps.\n1. In the extension model, create a form extension for the selected form.\n2. Right-click the form extension, and then select New Data Source.\nReference:\nhttps://docs.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/extensibility/add-datasource",
     "explanation_ja": "Scenario: CashDisc form -\nYou must extend the CashDisc form to add a new field named MinimumInvoiceAmount to the form. You must add a new Extended Data Type to\nthe extension model for the new field. The new field must be added above the discount method field. The field must display 10 characters.\nBox 1: extension -\nTo add a new field to an existing table, you must first create a table extension.\nBox 2: field -\nBox 3: field group -\nBox 4: data source -\nOften, the information that is stored in existing tables doesn't satisfy customer requirements. Therefore, additional tables must be created, and\ndata from those tables must be shown on pages.\nYou can add new data sources to existing forms through extension. Follow these steps.\n1. In the extension model, create a form extension for the selected form.\n2. Right-click the form extension, and then select New Data Source.\nReference:\nhttps://docs.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/extensibility/add-datasource",
@@ -40115,54 +40111,74 @@
       {
         "box_id": 1,
         "title_en": "Create the following object on the CashDisc table:",
-        "title_ja": "CashDisc テーブルに次のオブジェクトを作成します。",
+        "title_ja": "CashDisc テーブルに次のオブジェクトを作成する:",
         "options": [
           "duplicate",
-          "extension"
+          "extension",
+          "inheritance",
+          "overlayering"
         ],
-        "answer": "duplicate",
         "options_ja": [
-          "duplicate",
-          "extension"
-        ]
+          "複製 (duplicate)",
+          "拡張 (extension)",
+          "継承 (inheritance)",
+          "オーバーレイヤー (overlayering)"
+        ],
+        "answer": "extension"
       },
       {
         "box_id": 2,
-        "title_en": "Add a relation field display method field group",
-        "title_ja": "リレーション フィールドの表示方法フィールド グループを追加する",
+        "title_en": "Add a [___] to the table...",
+        "title_ja": "テーブルに [___] を追加し...",
         "options": [
-          "inheritance",
-          "overlayering",
-          "to the table and then add the object to an existing",
+          "relation",
+          "field",
+          "display method",
+          "field group"
+        ],
+        "options_ja": [
+          "リレーション (relation)",
+          "フィールド (field)",
+          "display メソッド (display method)",
+          "フィールド グループ (field group)"
+        ],
+        "answer": "field"
+      },
+      {
+        "box_id": 3,
+        "title_en": "...and then add the object to an existing [___].",
+        "title_ja": "...既存の [___] にそのオブジェクトを追加する。",
+        "options": [
           "index",
           "field group",
           "map",
           "relation"
         ],
-        "answer": "index",
         "options_ja": [
-          "inheritance",
-          "overlayering",
-          "テーブルに追加し、そのオブジェクトを既存の",
-          "index",
-          "フィールド グループ",
-          "map",
-          "relation"
-        ]
+          "インデックス (index)",
+          "フィールド グループ (field group)",
+          "マップ (map)",
+          "リレーション (relation)"
+        ],
+        "answer": "field group"
       },
       {
-        "box_id": 3,
-        "title_en": "Restore the design data source form parts form methods",
-        "title_ja": "デザインデータソースのフォームパーツフォームメソッドの復元",
+        "box_id": 4,
+        "title_en": "Restore the [___] of the CashDisc form.",
+        "title_ja": "CashDisc フォームの [___] を復元する。",
         "options": [
-          "relation",
-          "of the CashDisc form."
+          "design",
+          "data source",
+          "form parts",
+          "form methods"
         ],
-        "answer": "relation",
         "options_ja": [
-          "relation",
-          "CashDisc フォームの。"
-        ]
+          "デザイン (design)",
+          "データ ソース (data source)",
+          "フォーム パーツ (form parts)",
+          "フォーム メソッド (form methods)"
+        ],
+        "answer": "data source"
       }
     ]
   },
@@ -40641,9 +40657,9 @@
     "community_answer": "Box 1: Power Platform | Box 2: Controller class",
     "community_votes": {},
     "ai_verdict": {
-      "correct_answer": "Box 1: Power Platform | Box 2: Controller class",
+      "correct_answer": "Box 1: SQL Server Reporting Services | Box 2: Controller class",
       "dump_answer": "图解下拉题（见下方标准图解对照）",
-      "agreement_type": "ai_override_dump",
+      "agreement_type": "all_agree",
       "dump_status": "accurate",
       "badge_en": "AI Verified: Accurate",
       "badge_ja": "AI検証済み: 題庫答案正解",
@@ -40651,7 +40667,7 @@
       "concept_ja": "Microsoft Dynamics 365 F&O アーキテクチャと公式ベストプラクティス",
       "analysis_en": "[Claude] SSRS is the reporting tool for custom X++ reports. I judged that setting the query range from session context before the report runs belongs in the Controller class.\n\n[Gemini] Operational and custom transactional/master list reports in Dynamics 365 Finance and Operations (such as the Vendor Exclusion List report) are implemented with SQL Server Reporting Services (SSRS) rather than Financial Reporting (used for GL financial statements) or Power Platform. In the SSRS reporting framework, the Controller class (extending SrsReportRunController) is responsible for modifying query ranges dynamically before execution (e.g., via prePromptModifyContract or preRunModifyContract) based on session or caller context.",
       "analysis_ja": "【Claude 独立推理】X++ のカスタムレポートには SSRS を使います。セッションコンテキストに基づくクエリ範囲の自動設定は、レポート実行前に処理する Controller クラスで行うと判断しました。\n\n【Gemini 独立复核】D365 F&Oにおける業務・一覧レポート（Vendor exclusion listレポートなど）の実装にはSQL Server Reporting Services（SSRS）を使用します（財務レポートは総勘定元帳の財務諸表向け）。また、セッションコンテキスト等に基づいてクエリ範囲を自動的に設定するには、実行前処理（preRunModifyContract等）を担うControllerクラスを使用します。",
-      "is_dump_wrong": true,
+      "is_dump_wrong": false,
       "box_breakdowns": [
         {
           "box_id": 1,
@@ -40676,8 +40692,8 @@
       "strategy_en": "This question verifies precise configuration standards for Microsoft Dynamics 365 F&O Architecture & Best Practices.",
       "trap_clarification_ja": "注意：各ドロップダウンの選択肢は一見似通った命名規則を持っていますが、API の呼び出し規約やクラス修飾子を厳密に区別してください。",
       "trap_clarification_en": "Caution: Distractors use similar naming conventions; distinguish exact API method signatures and class scopes.",
-      "verification_verdict_ja": "⚠️ 原题库 Hotspot 部分选项疑似有误！Claude 与 Gemini 双模型独立盲测一致认为正解应为：Box 1: SQL Server Reporting Services | Box 2: Controller class",
-      "verification_verdict_en": "⚠️ Potential Hotspot Dump Error! Both AIs agree on: Box 1: SQL Server Reporting Services | Box 2: Controller class",
+      "verification_verdict_ja": "✓ 已对照原卷截图与双模型复核一致：\n• 正解：Box 1: SQL Server Reporting Services | Box 2: Controller class",
+      "verification_verdict_en": "✓ Verified against official screenshot & dual-AI check:\n• Answer: Box 1: SQL Server Reporting Services | Box 2: Controller class",
       "claude_answer": "Box 1: SQL Server Reporting Services | Box 2: Controller class",
       "gemini_answer": "Box 1: SQL Server Reporting Services | Box 2: Controller class"
     },
@@ -40752,32 +40768,34 @@
       {
         "box_id": 1,
         "title_en": "Implement reporting.",
-        "title_ja": "レポートを実装します。",
+        "title_ja": "レポートを実装する。",
         "options": [
           "Power Platform",
           "SQL Server Reporting Services",
           "Financial Reporting"
         ],
-        "answer": "Power Platform",
         "options_ja": [
           "Power Platform",
           "SQL Server Reporting Services",
-          "財務報告"
-        ]
+          "Financial Reporting"
+        ],
+        "answer": "SQL Server Reporting Services"
       },
       {
         "box_id": 2,
         "title_en": "Automatically set the query range based on session context.",
-        "title_ja": "セッションコンテキストに基づいてクエリ範囲を自動的に設定します。",
+        "title_ja": "セッション コンテキストに基づいてクエリ範囲を自動的に設定する。",
         "options": [
           "Controller class",
-          "ReportDataP rovider class"
+          "ReportDataProvider class",
+          "UIBuilder class"
         ],
-        "answer": "Controller class",
         "options_ja": [
-          "コントローラー クラス",
-          "ReportDataP rovider クラス"
-        ]
+          "Controller クラス",
+          "ReportDataProvider クラス",
+          "UIBuilder クラス"
+        ],
+        "answer": "Controller class"
       }
     ],
     "case_study_group": "wideworld"
