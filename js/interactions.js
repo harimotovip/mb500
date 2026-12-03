@@ -189,9 +189,15 @@ class InteractionEngine {
         const total = q.hotspot_boxes.length;
         const userAnswers = [];
         q.hotspot_boxes.forEach(box => {
-          const userVal = this.hotspotSelections[box.box_id];
+          const domEl = document.getElementById(`hotspot-select-${box.box_id}`);
+          const userVal = (domEl && domEl.value) ? domEl.value : this.hotspotSelections[box.box_id];
+          const ansIdx = (box.options || []).findIndex(o => o.trim().toLowerCase() === box.answer.trim().toLowerCase());
+          const ansJa = (ansIdx >= 0 && box.options_ja && box.options_ja[ansIdx]) ? box.options_ja[ansIdx].trim() : '';
           userAnswers.push(`Box ${box.box_id}: ${userVal || '未选'}`);
-          if (userVal && userVal.trim().toLowerCase() === box.answer.trim().toLowerCase()) {
+          if (userVal && (
+            userVal.trim().toLowerCase() === box.answer.trim().toLowerCase() ||
+            (ansJa && userVal.trim().toLowerCase() === ansJa.toLowerCase())
+          )) {
             correctCount++;
           }
         });

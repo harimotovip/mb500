@@ -1069,8 +1069,13 @@ class MB500App {
       q.hotspot_boxes.forEach(box => {
         const selectEl = document.getElementById(`hotspot-select-${box.box_id}`);
         const feedbackEl = document.getElementById(`feedback-box-${box.box_id}`);
-        const userVal = (this.userHotspotAnswers[box.box_id] || '').trim();
-        const isCorrect = (userVal.toLowerCase() === box.answer.trim().toLowerCase());
+        const userVal = ((selectEl && selectEl.value) ? selectEl.value : (this.userHotspotAnswers[box.box_id] || '')).trim();
+        const ansIdx = (box.options || []).findIndex(o => o.trim().toLowerCase() === box.answer.trim().toLowerCase());
+        const ansJa = (ansIdx >= 0 && box.options_ja && box.options_ja[ansIdx]) ? box.options_ja[ansIdx].trim() : '';
+        const isCorrect = !!userVal && (
+          userVal.toLowerCase() === box.answer.trim().toLowerCase() ||
+          (ansJa && userVal.toLowerCase() === ansJa.toLowerCase())
+        );
 
         if (selectEl) {
           selectEl.classList.remove('select-correct', 'select-wrong');
@@ -1080,9 +1085,12 @@ class MB500App {
           if (isCorrect) {
             feedbackEl.innerHTML = `<span class="feedback-badge correct">✓ 选项正确</span>`;
           } else {
+            const dispAns = (this.language !== 'en' && ansJa && ansJa !== box.answer)
+              ? `${ansJa} (${box.answer})`
+              : box.answer;
             feedbackEl.innerHTML = `
               <span class="feedback-badge wrong">✗ 未答对</span>
-              <span class="feedback-correct-val">正解: <strong>${this.escapeHtml(box.answer)}</strong></span>
+              <span class="feedback-correct-val">正解: <strong>${this.escapeHtml(dispAns)}</strong></span>
             `;
           }
         }

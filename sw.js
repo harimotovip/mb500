@@ -1,5 +1,5 @@
-// Service Worker for MB-500 Offline Quiz Tool - v38 (Fix Q277 answer DE -> AE)
-const CACHE_NAME = 'mb500-cache-v38';
+// Service Worker for MB-500 Offline Quiz Tool - v39 (Bulletproof Hotspot DOM/JA grading & localized feedback)
+const CACHE_NAME = 'mb500-cache-v39';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
