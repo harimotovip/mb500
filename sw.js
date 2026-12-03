@@ -1,5 +1,5 @@
-// Service Worker for MB-500 Offline Quiz Tool - v42 (Fix Q288 options, OCR typo & official answers)
-const CACHE_NAME = 'mb500-cache-v42';
+// Service Worker for MB-500 Offline Quiz Tool - v43 (Clean up Q291 dump_answer and 4-box OCR leftovers)
+const CACHE_NAME = 'mb500-cache-v43';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',

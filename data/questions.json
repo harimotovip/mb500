@@ -30108,8 +30108,8 @@
     "question_en": "HOTSPOT\n-\nYou are developing a Power BI report.\nThe report must show the number of past due invoices in near real time.\nYou need to embed the report in the Analytics tab of a Vendor Payments workspace.\nWhat should you use? To answer, select the appropriate options in the answer area.\nNOTE: Each correct selection is worth one point.",
     "question_ja": "ホットスポット\n-\nあなたは Power BI レポートを開発しています。\nレポートには、期限を過ぎた請求書の数がほぼリアルタイムで表示される必要があります。\nベンダー支払いワークスペースの [分析] タブにレポートを埋め込む必要があります。\n何を使えばいいのでしょうか？回答するには、回答領域で適切なオプションを選択してください。\n注: 正しく選択するたびに 1 ポイントの価値があります。",
     "options": [],
-    "dump_answer": "Box 1: pbix file | Box 2: pbix file | Box 3: SQL Server DirectQuery | Box 4: SQL Server DirectQuery",
-    "community_answer": "Box 1: pbix file | Box 2: pbix file | Box 3: SQL Server DirectQuery | Box 4: SQL Server DirectQuery",
+    "dump_answer": "Box 1: .pbix file | Box 2: SQL Server DirectQuery",
+    "community_answer": "Box 1: .pbix file | Box 2: SQL Server DirectQuery",
     "community_votes": {},
     "ai_verdict": {
       "correct_answer": "Box 1: .pbix file | Box 2: SQL Server DirectQuery",
@@ -30120,45 +30120,27 @@
       "badge_ja": "AI検証済み: 題庫答案正解",
       "concept_en": "Form Patterns & Workspace Architecture",
       "concept_ja": "フォームパターン設計とワークスペース構造",
-      "analysis_en": "[Claude] Near real-time data requires DirectQuery rather than Import, and the report is authored and published as a .pbix file. A .pbit is only a template without data.\n\n[Gemini] To embed a custom Power BI report in a Dynamics 365 workspace Analytics tab, you create a Power BI Desktop report file (.pbix, not a .pbit template). To show past-due invoices in near real time without waiting for scheduled dataset refreshes, use the SQL Server DirectQuery connectivity model. (Note: OCR split each of the two questions into two boxes in the JSON, so boxes 1-2 correspond to .pbix and boxes 3-4 to SQL Server DirectQuery.)",
-      "analysis_ja": "【Claude 独立推理】ほぼリアルタイムの表示にはImportではなくDirectQueryが必要で、Power BI Desktopで作成した.pbixファイルをワークスペースに埋め込みます。.pbitはテンプレートであり、データを含みません。\n\n【Gemini 独立复核】Dynamics 365ワークスペースのAnalyticsタブに埋め込むPower BIレポートはテンプレート（.pbit）ではなく.pbixファイルとして作成します。また、延滞請求書をニアリアルタイムで表示するにはスケジュール更新に依存するImportやODataではなくSQL Server DirectQuery接続モデルを使用します。（入力JSONではOCRにより各設問が2つのボックスに分割されているため、Box 1–2をpbix、Box 3–4をDirectQueryとしています。）",
+      "analysis_en": "[Claude] Near real-time data requires DirectQuery rather than Import, and the report is authored and published as a .pbix file. A .pbit is only a template without data.\n\n[Gemini] To embed a custom Power BI report in a Dynamics 365 workspace Analytics tab, you create a Power BI Desktop report file (.pbix, not a .pbit template). To show past-due invoices in near real time without waiting for scheduled dataset refreshes, use the SQL Server DirectQuery connectivity model.",
+      "analysis_ja": "【Claude 独立推理】ほぼリアルタイムの表示にはImportではなくDirectQueryが必要で、Power BI Desktopで作成した.pbixファイルをワークスペースに埋め込みます。.pbitはテンプレートであり、データを含みません。\n\n【Gemini 独立复核】Dynamics 365ワークスペースのAnalyticsタブに埋め込むPower BIレポートはテンプレート（.pbit）ではなく.pbixファイルとして作成します。また、延滞請求書をニアリアルタイムで表示するにはスケジュール更新に依存するImportやODataではなくSQL Server DirectQuery接続モデルを使用します。",
       "is_dump_wrong": false,
       "box_breakdowns": [
         {
           "box_id": 1,
-          "answer": "pbix file",
-          "requirement_ja": "Which type of file should you create for the",
-          "requirement_en": "Which type of file should you create for the",
-          "why_ja": "マイクロソフト公式ドキュメントおよびベストプラクティスに基づき、Which type of file should you create for the に対する最適な推奨設定値は「pbix file」です。",
-          "why_en": "Based on official Microsoft Learn guidelines, the verified correct configuration for Which type of file should you create for the is 'pbix file'.",
-          "why_not_ja": "その他の候補は機能要件（スコープ、実行コンテキスト、または整合性制約）を満たさないため除外されます。"
+          "answer": ".pbix file",
+          "requirement_ja": "Power BI レポート用にどの種類のファイルを作成する必要がありますか?",
+          "requirement_en": "Which type of file should you create for the Power BI report?",
+          "why_ja": "Power BI Desktop でデータ接続を含むレポートを作成してワークスペースに埋め込むには .pbix ファイルを作成します。",
+          "why_en": "Create a .pbix Power BI Desktop report file (containing data model/connection) to publish and embed into the workspace.",
+          "why_not_ja": ".pbit はデータを含まないテンプレートファイルのため不正解です。"
         },
         {
           "box_id": 2,
-          "answer": "pbix file",
-          "requirement_ja": "Power BI report?",
-          "requirement_en": "Power BI report?",
-          "why_ja": "マイクロソフト公式ドキュメントおよびベストプラクティスに基づき、Power BI report? に対する最適な推奨設定値は「pbix file」です。",
-          "why_en": "Based on official Microsoft Learn guidelines, the verified correct configuration for Power BI report? is 'pbix file'.",
-          "why_not_ja": "その他の候補は機能要件（スコープ、実行コンテキスト、または整合性制約）を満たさないため除外されます。"
-        },
-        {
-          "box_id": 3,
           "answer": "SQL Server DirectQuery",
-          "requirement_ja": "Which type of data connectivity model should",
-          "requirement_en": "Which type of data connectivity model should",
-          "why_ja": "マイクロソフト公式ドキュメントおよびベストプラクティスに基づき、Which type of data connectivity model should に対する最適な推奨設定値は「SQL Server DirectQuery」です。",
-          "why_en": "Based on official Microsoft Learn guidelines, the verified correct configuration for Which type of data connectivity model should is 'SQL Server DirectQuery'.",
-          "why_not_ja": "その他の候補は機能要件（スコープ、実行コンテキスト、または整合性制約）を満たさないため除外されます。"
-        },
-        {
-          "box_id": 4,
-          "answer": "SQL Server DirectQuery",
-          "requirement_ja": "you use?",
-          "requirement_en": "you use?",
-          "why_ja": "マイクロソフト公式ドキュメントおよびベストプラクティスに基づき、you use? に対する最適な推奨設定値は「SQL Server DirectQuery」です。",
-          "why_en": "Based on official Microsoft Learn guidelines, the verified correct configuration for you use? is 'SQL Server DirectQuery'.",
-          "why_not_ja": "その他の候補は機能要件（スコープ、実行コンテキスト、または整合性制約）を満たさないため除外されます。"
+          "requirement_ja": "どの種類のデータ接続モデルを使用する必要がありますか?",
+          "requirement_en": "Which type of data connectivity model should you use?",
+          "why_ja": "延滞請求書をニアリアルタイムで表示するには、定期更新ではなく直接クエリを実行する SQL Server DirectQuery を使用します。",
+          "why_en": "Use SQL Server DirectQuery so the report queries data in near real time instead of relying on scheduled Import refreshes.",
+          "why_not_ja": "SQL Server import や OData feed はニアリアルタイム表示の要件を満たさないため不正解です。"
         }
       ],
       "strategy_ja": "本問は Dynamics 365 Finance & Operations における フォームパターン設計とワークスペース構造 の正確な設定要件を検証する問題です。",
