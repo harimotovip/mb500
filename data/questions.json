@@ -29761,9 +29761,9 @@
     "community_answer": "Box 1: Custom web servicel | Box 2: OData service endpoints | Box 3: Batch data API",
     "community_votes": {},
     "ai_verdict": {
-      "correct_answer": "Box 1: Custom web servicel | Box 2: OData service endpoints | Box 3: Batch data API",
+      "correct_answer": "Box 1: OData service endpoints | Box 2: Batch data API | Box 3: Custom web service",
       "dump_answer": "图解下拉题（见下方标准图解对照）",
-      "agreement_type": "ai_split",
+      "agreement_type": "all_agree",
       "dump_status": "accurate",
       "badge_en": "AI Verified: Accurate",
       "badge_ja": "AI検証済み: 題庫答案正解",
@@ -29805,10 +29805,10 @@
       "strategy_en": "This question verifies precise configuration standards for Microsoft Dynamics 365 F&O Architecture & Best Practices.",
       "trap_clarification_ja": "注意：各ドロップダウンの選択肢は一見似通った命名規則を持っていますが、API の呼び出し規約やクラス修飾子を厳密に区別してください。",
       "trap_clarification_en": "Caution: Distractors use similar naming conventions; distinguish exact API method signatures and class scopes.",
-      "verification_verdict_ja": "⚡ 双模型 Hotspot 细节存在差异（请对照下方图解）：\n• Claude：Box 1: Custom web service | Box 2: Batch data API | Box 3: OData service endpoints\n• Gemini：Box 1: Custom web servicel | Box 2: Batch data API | Box 3: OData service endpoints",
-      "verification_verdict_en": "⚡ AI Split on Hotspot:\n• Claude: Box 1: Custom web service | Box 2: Batch data API | Box 3: OData service endpoints\n• Gemini: Box 1: Custom web servicel | Box 2: Batch data API | Box 3: OData service endpoints",
-      "claude_answer": "Box 1: Custom web service | Box 2: Batch data API | Box 3: OData service endpoints",
-      "gemini_answer": "Box 1: Custom web servicel | Box 2: Batch data API | Box 3: OData service endpoints"
+      "verification_verdict_ja": "公式スクリーンショット (t6_q25_1.png / t6_q25_2.png) に合わせて選択肢（列見出し Data integration API の混入と誤字 Custom web servicel を修正）および正解を修正しました：Box 1 = OData service endpoints、Box 2 = Batch data API、Box 3 = Custom web service。",
+      "verification_verdict_en": "Fixed options (removed header Data integration API and OCR typo Custom web servicel) and aligned all 3 dropdown answers with official exhibit t6_q25_2.png: Box 1 = OData service endpoints, Box 2 = Batch data API, Box 3 = Custom web service.",
+      "claude_answer": "Box 1: OData service endpoints | Box 2: Batch data API | Box 3: Custom web service",
+      "gemini_answer": "Box 1: OData service endpoints | Box 2: Batch data API | Box 3: Custom web service"
     },
     "explanation_en": "",
     "explanation_ja": "",
@@ -29834,15 +29834,15 @@
         "title_en": "A customer calls customer support and asks to change their address information in real time.",
         "title_ja": "顧客がカスタマー サポートに電話し、リアルタイムで住所情報を変更するように依頼しました。",
         "options": [
-          "Data integration API",
           "Batch data API",
-          "Custom web servicel"
+          "Custom web service",
+          "OData service endpoints"
         ],
-        "answer": "Custom web servicel",
+        "answer": "OData service endpoints",
         "options_ja": [
-          "データ統合 API",
           "バッチ データ API",
-          "カスタム Web サービス"
+          "カスタム Web サービス",
+          "OData サービス エンドポイント"
         ]
       },
       {
@@ -29850,15 +29850,15 @@
         "title_en": "A company receives a large volume of purchase orders from a front-end system that runs on-premises. The orders must periodically be sent to Dynamics 365 Finance for processing and management.",
         "title_ja": "ある企業は、オンプレミスで実行されているフロントエンド システムから大量の発注書を受け取ります。注文は、処理と管理のために Dynamics 365 Finance に定期的に送信する必要があります。",
         "options": [
-          "OData service endpoints",
           "Batch data API",
-          "Custom web service"
+          "Custom web service",
+          "OData service endpoints"
         ],
-        "answer": "OData service endpoints",
+        "answer": "Batch data API",
         "options_ja": [
-          "OData サービス エンドポイント",
           "バッチ データ API",
-          "カスタム Web サービス"
+          "カスタム Web サービス",
+          "OData サービス エンドポイント"
         ]
       },
       {
@@ -29866,15 +29866,15 @@
         "title_en": "A company defines and configures products by using a third-party application that is hosted on-premises. This company wants to move the information from the on-premises application to Dynamics 365 Finance in real time.",
         "title_ja": "企業は、オンプレミスでホストされているサードパーティ アプリケーションを使用して製品を定義および構成します。この会社は、オンプレミス アプリケーションから Dynamics 365 Finance に情報をリアルタイムで移動したいと考えています。",
         "options": [
-          "OData service endpoints",
           "Batch data API",
-          "Custom web service"
+          "Custom web service",
+          "OData service endpoints"
         ],
-        "answer": "Batch data API",
+        "answer": "Custom web service",
         "options_ja": [
-          "OData サービス エンドポイント",
           "バッチ データ API",
-          "カスタム Web サービス"
+          "カスタム Web サービス",
+          "OData サービス エンドポイント"
         ]
       }
     ]

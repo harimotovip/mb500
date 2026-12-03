@@ -1,5 +1,5 @@
-// Service Worker for MB-500 Offline Quiz Tool - v41 (Fix Q284 step 2 Virtual entity matching official screenshot)
-const CACHE_NAME = 'mb500-cache-v41';
+// Service Worker for MB-500 Offline Quiz Tool - v42 (Fix Q288 options, OCR typo & official answers)
+const CACHE_NAME = 'mb500-cache-v42';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
