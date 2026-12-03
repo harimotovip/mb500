@@ -1,5 +1,5 @@
-// Service Worker for MB-500 Offline Quiz Tool - v40 (Fix Q281 Recurring Integration order)
-const CACHE_NAME = 'mb500-cache-v40';
+// Service Worker for MB-500 Offline Quiz Tool - v41 (Fix Q284 step 2 Virtual entity matching official screenshot)
+const CACHE_NAME = 'mb500-cache-v41';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
