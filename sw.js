@@ -1,5 +1,5 @@
-// Service Worker for MB-500 Offline Quiz Tool - v44 (Fix Q300 empty/garbled drag_slots & AI verdict)
-const CACHE_NAME = 'mb500-cache-v44';
+// Service Worker for MB-500 Offline Quiz Tool - v45 (Enrich all 25 missing Case Study backgrounds Q376-Q400 & add Case Study 4 Best For You Organics)
+const CACHE_NAME = 'mb500-cache-v45';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',

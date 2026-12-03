@@ -160,10 +160,11 @@ class MB500App {
     const csGroup = document.createElement('optgroup');
     csGroup.label = '🏢 Case Study 案例专题 (同背景连刷)';
     csGroup.innerHTML = `
-      <option value="cs_all">🏢 全部 Case Study 合集 (35题)</option>
-      <option value="cs_munson">🏢 Case Study 1: Munson's Pickles (11题)</option>
+      <option value="cs_all">🏢 全部 Case Study 合集 (46题)</option>
+      <option value="cs_munson">🏢 Case Study 1: Munson's Pickles (13题)</option>
       <option value="cs_adatum">🏢 Case Study 2: ADatum Corporation (10题)</option>
-      <option value="cs_wideworld">🏢 Case Study 3: Wide World Importers (14题)</option>
+      <option value="cs_wideworld">🏢 Case Study 3: Wide World Importers (16题)</option>
+      <option value="cs_bestforyou">🏢 Case Study 4: Best For You Organics (7题)</option>
     `;
     sel.appendChild(csGroup);
     const topicGroup = document.createElement('optgroup');
@@ -179,7 +180,7 @@ class MB500App {
 
     if (this.filterTopic !== 'all') {
       if (this.filterTopic === 'cs_all') {
-        const order = { munson: 1, adatum: 2, wideworld: 3 };
+        const order = { munson: 1, adatum: 2, wideworld: 3, bestforyou: 4 };
         list = list
           .filter(q => q.case_study_group)
           .sort((a, b) => (order[a.case_study_group] - order[b.case_study_group]) || (a.id - b.id));
@@ -1295,7 +1296,7 @@ class MB500App {
             <div class="mode-icon">🥒</div>
             <h3>Case Study 1: Munson's Pickles</h3>
             <p>AX 2009 升级至 D365 Finance、SFTP 货运集成与窗体/实体扩展</p>
-            <span class="btn btn-outline-primary">开始案例 1 (11题)</span>
+            <span class="btn btn-outline-primary">开始案例 1 (13题)</span>
           </div>
 
           <div class="mode-card" onclick="window.mbApp.startExamWithConfig('cs_adatum')">
@@ -1309,14 +1310,21 @@ class MB500App {
             <div class="mode-icon">🌐</div>
             <h3>Case Study 3: Wide World</h3>
             <p>Vendor Exclusion List 供应商排除列表、直发采购单与工资集成</p>
-            <span class="btn btn-outline-primary">开始案例 3 (14题)</span>
+            <span class="btn btn-outline-primary">开始案例 3 (16题)</span>
+          </div>
+
+          <div class="mode-card" onclick="window.mbApp.startExamWithConfig('cs_bestforyou')">
+            <div class="mode-icon">🧴</div>
+            <h3>Case Study 4: Best For You</h3>
+            <p>First Up 现金折扣扩展 (CashDisc / FinanceExt)、报表与月结批处理</p>
+            <span class="btn btn-outline-primary">开始案例 4 (7题)</span>
           </div>
 
           <div class="mode-card" onclick="window.mbApp.startExamWithConfig('cs_all')">
             <div class="mode-icon">📚</div>
             <h3>全部 Case Study 连刷</h3>
-            <p>按 Case 1 ➔ Case 2 ➔ Case 3 顺序一次刷完全部 35 道案例题</p>
-            <span class="btn btn-primary">全部连刷 (35题)</span>
+            <p>按 Case 1 ➔ Case 2 ➔ Case 3 ➔ Case 4 顺序一次刷完全部 46 道案例题</p>
+            <span class="btn btn-primary">全部连刷 (46题)</span>
           </div>
         </div>
 

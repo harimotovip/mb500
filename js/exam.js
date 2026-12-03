@@ -47,7 +47,7 @@ class ExamEngine {
     } else if (this.examConfig.mode === 'all_random') {
       this.questions = this.shuffle(pool); // all 400 questions shuffled!
     } else if (this.examConfig.mode === 'cs_all') {
-      const order = { munson: 1, adatum: 2, wideworld: 3 };
+      const order = { munson: 1, adatum: 2, wideworld: 3, bestforyou: 4 };
       this.questions = pool
         .filter(q => q.case_study_group)
         .sort((a, b) => (order[a.case_study_group] - order[b.case_study_group]) || (a.id - b.id));
