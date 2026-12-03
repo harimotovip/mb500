@@ -322,7 +322,12 @@ class MB500App {
       interactiveHtml = this.renderHotspotHtml(q);
     }
 
+    const quickJumpHtml = (this.currentMode === 'starred' || this.currentMode === 'mistakes')
+      ? this.renderQuickJumpBarHtml()
+      : '';
+
     container.innerHTML = `
+      ${quickJumpHtml}
       <div class="question-card" id="qcard-${q.id}">
         <div class="question-header">
           <div class="q-meta">
@@ -1189,12 +1194,68 @@ class MB500App {
   }
 
   jumpToQuestion(targetNum) {
-    const idx = this.activeList.findIndex(q => q.id === targetNum || q.q_num === targetNum);
+    let idx = this.activeList.findIndex(q => q.id === targetNum);
+    if (idx === -1) idx = this.activeList.findIndex(q => q.q_num === targetNum);
+    if (idx === -1 && (this.currentMode === 'starred' || this.currentMode === 'mistakes') && targetNum >= 1 && targetNum <= this.activeList.length) {
+      idx = targetNum - 1;
+    }
     if (idx !== -1) {
       this.currentIndex = idx;
       this.answeredState = false;
       this.renderCurrent();
     }
+  }
+
+  jumpToIndex(idx) {
+    if (idx >= 0 && idx < this.activeList.length) {
+      this.currentIndex = idx;
+      this.answeredState = false;
+      this.renderCurrent();
+    }
+  }
+
+  jumpFromCollectionInput() {
+    const inp = document.getElementById('collection-jump-input');
+    if (!inp) return;
+    const val = parseInt(inp.value);
+    if (!isNaN(val)) this.jumpToQuestion(val);
+  }
+
+  openInPractice(qid) {
+    this.filterTopic = 'all';
+    this.filterType = 'all';
+    this.searchQuery = '';
+    const topicSel = document.getElementById('topic-select');
+    const typeSel = document.getElementById('type-select');
+    const searchInp = document.getElementById('search-input');
+    if (topicSel) topicSel.value = 'all';
+    if (typeSel) typeSel.value = 'all';
+    if (searchInp) searchInp.value = '';
+    this.setMode('practice');
+    this.jumpToQuestion(qid);
+  }
+
+  renderQuickJumpBarHtml() {
+    const isStar = this.currentMode === 'starred';
+    const label = isStar ? '⭐ 收藏夹快捷跳转' : '❌ 错题本快捷跳转';
+    const curQ = this.getCurrentQuestion();
+    const chips = this.activeList.map((item, idx) => {
+      const activeCls = idx === this.currentIndex ? 'active' : '';
+      return `<button type="button" class="quick-jump-chip ${activeCls}" onclick="window.mbApp.jumpToIndex(${idx})" title="第 ${idx + 1} 题 · Topic ${item.topic} #${item.q_num}">Q${item.id}</button>`;
+    }).join('');
+    return `
+      <div class="quick-jump-bar">
+        <div class="quick-jump-header">
+          <span class="quick-jump-title">${label}（共 ${this.activeList.length} 题）</span>
+          <div class="quick-jump-controls">
+            <input type="number" id="collection-jump-input" class="jump-input" min="1" max="400" placeholder="题号/序号" onkeydown="if(event.key==='Enter')window.mbApp.jumpFromCollectionInput()" />
+            <button type="button" class="btn btn-secondary btn-sm" onclick="window.mbApp.jumpFromCollectionInput()">跳转</button>
+            ${curQ ? `<button type="button" class="btn btn-outline-primary btn-sm" onclick="window.mbApp.openInPractice(${curQ.id})" title="在完整题库练习模式中定位此题">🔗 在练习中定位</button>` : ''}
+          </div>
+        </div>
+        <div class="quick-jump-chips">${chips}</div>
+      </div>
+    `;
   }
 
   toggleCurrentStar() {

@@ -1,5 +1,5 @@
-// Service Worker for MB-500 Offline Quiz Tool - v45 (Enrich all 25 missing Case Study backgrounds Q376-Q400 & add Case Study 4 Best For You Organics)
-const CACHE_NAME = 'mb500-cache-v45';
+// Service Worker for MB-500 Offline Quiz Tool - v46 (Add quick-jump bar & direct navigation in Starred/Mistakes)
+const CACHE_NAME = 'mb500-cache-v46';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
