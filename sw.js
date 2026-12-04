@@ -1,5 +1,5 @@
-// Service Worker for MB-500 Offline Quiz Tool - v47 (Add independent Round 2 bookmark 📌 二刷重点)
-const CACHE_NAME = 'mb500-cache-v47';
+// Service Worker for MB-500 Offline Quiz Tool - v48 (Fix ID 52 Box 1 answer -> Get latest version)
+const CACHE_NAME = 'mb500-cache-v48';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
