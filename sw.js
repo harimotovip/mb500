@@ -1,5 +1,5 @@
-// Service Worker for MB-500 Offline Quiz Tool - v48 (Fix ID 52 Box 1 answer -> Get latest version)
-const CACHE_NAME = 'mb500-cache-v48';
+// Service Worker for MB-500 Offline Quiz Tool - v49 (Fix ID 53 step 2 -> Display)
+const CACHE_NAME = 'mb500-cache-v49';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
