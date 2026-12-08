@@ -111,7 +111,8 @@
       }
     ],
     "question_images": [],
-    "answer_images": []
+    "answer_images": [],
+    "yn_group": "01_vertical_tabs"
   },
   {
     "id": 2,
@@ -226,7 +227,8 @@
       }
     ],
     "question_images": [],
-    "answer_images": []
+    "answer_images": [],
+    "yn_group": "01_vertical_tabs"
   },
   {
     "id": 3,
@@ -1659,7 +1661,8 @@
       }
     ],
     "question_images": [],
-    "answer_images": []
+    "answer_images": [],
+    "yn_group": "01_vertical_tabs"
   },
   {
     "id": 14,
@@ -1914,7 +1917,8 @@
       }
     ],
     "question_images": [],
-    "answer_images": []
+    "answer_images": [],
+    "yn_group": "01_vertical_tabs"
   },
   {
     "id": 16,
@@ -7706,7 +7710,8 @@
       }
     ],
     "question_images": [],
-    "answer_images": []
+    "answer_images": [],
+    "yn_group": "02_form_control"
   },
   {
     "id": 71,
@@ -7819,7 +7824,8 @@
       }
     ],
     "question_images": [],
-    "answer_images": []
+    "answer_images": [],
+    "yn_group": "02_form_control"
   },
   {
     "id": 72,
@@ -7897,7 +7903,8 @@
       }
     ],
     "question_images": [],
-    "answer_images": []
+    "answer_images": [],
+    "yn_group": "02_form_control"
   },
   {
     "id": 73,
@@ -8230,7 +8237,8 @@
       }
     ],
     "question_images": [],
-    "answer_images": []
+    "answer_images": [],
+    "yn_group": "03_salestable_ext"
   },
   {
     "id": 76,
@@ -8851,7 +8859,8 @@
           "false"
         ]
       }
-    ]
+    ],
+    "yn_group": "15_hs_other"
   },
   {
     "id": 80,
@@ -8964,7 +8973,8 @@
       }
     ],
     "question_images": [],
-    "answer_images": []
+    "answer_images": [],
+    "yn_group": "03_salestable_ext"
   },
   {
     "id": 81,
@@ -9058,7 +9068,8 @@
       }
     ],
     "question_images": [],
-    "answer_images": []
+    "answer_images": [],
+    "yn_group": "03_salestable_ext"
   },
   {
     "id": 82,
@@ -9150,7 +9161,8 @@
       }
     ],
     "question_images": [],
-    "answer_images": []
+    "answer_images": [],
+    "yn_group": "07_meets_goals_t3"
   },
   {
     "id": 83,
@@ -9242,7 +9254,8 @@
     "question_images": [
       "images/t3_q17_1.png"
     ],
-    "answer_images": []
+    "answer_images": [],
+    "yn_group": "04_saleslinetype"
   },
   {
     "id": 84,
@@ -9357,7 +9370,8 @@
     "question_images": [
       "images/t3_q18_1.png"
     ],
-    "answer_images": []
+    "answer_images": [],
+    "yn_group": "04_saleslinetype"
   },
   {
     "id": 85,
@@ -9473,7 +9487,8 @@
     "question_images": [
       "images/t3_q19_1.png"
     ],
-    "answer_images": []
+    "answer_images": [],
+    "yn_group": "04_saleslinetype"
   },
   {
     "id": 86,
@@ -9814,7 +9829,8 @@
       }
     ],
     "question_images": [],
-    "answer_images": []
+    "answer_images": [],
+    "yn_group": "03_salestable_ext"
   },
   {
     "id": 89,
@@ -9983,7 +9999,8 @@
       "images/t3_q24_1.png",
       "images/t3_q24_2.png"
     ],
-    "answer_images": []
+    "answer_images": [],
+    "yn_group": "05_truckstatus_enum"
   },
   {
     "id": 91,
@@ -10071,7 +10088,8 @@
       "images/t3_q25_1.png",
       "images/t3_q25_2.png"
     ],
-    "answer_images": []
+    "answer_images": [],
+    "yn_group": "05_truckstatus_enum"
   },
   {
     "id": 92,
@@ -10166,7 +10184,8 @@
       "images/t3_q26_1.png",
       "images/t3_q26_2.png"
     ],
-    "answer_images": []
+    "answer_images": [],
+    "yn_group": "05_truckstatus_enum"
   },
   {
     "id": 93,
@@ -10239,7 +10258,8 @@
       }
     ],
     "question_images": [],
-    "answer_images": []
+    "answer_images": [],
+    "yn_group": "03_salestable_ext"
   },
   {
     "id": 94,
@@ -10769,7 +10789,8 @@
     "question_images": [
       "images/t3_q31_1.png"
     ],
-    "answer_images": []
+    "answer_images": [],
+    "yn_group": "04_saleslinetype"
   },
   {
     "id": 98,
@@ -11089,7 +11110,8 @@
       }
     ],
     "question_images": [],
-    "answer_images": []
+    "answer_images": [],
+    "yn_group": "06_custom_func"
   },
   {
     "id": 101,
@@ -11160,7 +11182,8 @@
       }
     ],
     "question_images": [],
-    "answer_images": []
+    "answer_images": [],
+    "yn_group": "06_custom_func"
   },
   {
     "id": 102,
@@ -11243,7 +11266,8 @@
     "answer_images": [
       "images/t3_q36_1.jpeg",
       "images/t3_q36_2.png"
-    ]
+    ],
+    "yn_group": "06_custom_func"
   },
   {
     "id": 103,
@@ -11734,7 +11758,8 @@
     "question_images": [
       "images/t3_q41_1.jpeg"
     ],
-    "answer_images": []
+    "answer_images": [],
+    "yn_group": "07_meets_goals_t3"
   },
   {
     "id": 108,
@@ -11809,7 +11834,8 @@
     "question_images": [
       "images/t3_q42_1.jpeg"
     ],
-    "answer_images": []
+    "answer_images": [],
+    "yn_group": "07_meets_goals_t3"
   },
   {
     "id": 109,
@@ -11877,7 +11903,8 @@
     "question_images": [
       "images/t3_q43_1.jpeg"
     ],
-    "answer_images": []
+    "answer_images": [],
+    "yn_group": "07_meets_goals_t3"
   },
   {
     "id": 110,
@@ -13312,7 +13339,8 @@
       }
     ],
     "question_images": [],
-    "answer_images": []
+    "answer_images": [],
+    "yn_group": "06_custom_func"
   },
   {
     "id": 123,
@@ -13977,7 +14005,8 @@
     "question_images": [
       "images/t3_q64_1.png"
     ],
-    "answer_images": []
+    "answer_images": [],
+    "yn_group": "07_meets_goals_t3"
   },
   {
     "id": 131,
@@ -14267,7 +14296,8 @@
     "question_images": [
       "images/t3_q67_1.png"
     ],
-    "answer_images": []
+    "answer_images": [],
+    "yn_group": "07_meets_goals_t3"
   },
   {
     "id": 134,
@@ -15890,7 +15920,8 @@
         ],
         "answer": "No"
       }
-    ]
+    ],
+    "yn_group": "13_hs_sr_dp"
   },
   {
     "id": 153,
@@ -16927,7 +16958,8 @@
         ],
         "answer": "No"
       }
-    ]
+    ],
+    "yn_group": "14_hs_coc_ext"
   },
   {
     "id": 163,
@@ -17270,7 +17302,8 @@
         ],
         "answer": "No"
       }
-    ]
+    ],
+    "yn_group": "15_hs_other"
   },
   {
     "id": 165,
@@ -18284,7 +18317,8 @@
           "No"
         ]
       }
-    ]
+    ],
+    "yn_group": "13_hs_sr_dp"
   },
   {
     "id": 173,
@@ -18948,7 +18982,8 @@
         ],
         "answer": "No"
       }
-    ]
+    ],
+    "yn_group": "14_hs_coc_ext"
   },
   {
     "id": 178,
@@ -20193,7 +20228,8 @@
         ],
         "answer": "No"
       }
-    ]
+    ],
+    "yn_group": "14_hs_coc_ext"
   },
   {
     "id": 191,
@@ -20362,7 +20398,8 @@
       "images/t4_q35_1.jpeg",
       "images/t4_q35_2.jpeg"
     ],
-    "answer_images": []
+    "answer_images": [],
+    "yn_group": "08_meets_goals_t4"
   },
   {
     "id": 193,
@@ -20458,7 +20495,8 @@
       "images/t4_q36_1.jpeg",
       "images/t4_q36_2.jpeg"
     ],
-    "answer_images": []
+    "answer_images": [],
+    "yn_group": "08_meets_goals_t4"
   },
   {
     "id": 194,
@@ -20537,7 +20575,8 @@
       "images/t4_q37_1.jpeg",
       "images/t4_q37_2.jpeg"
     ],
-    "answer_images": []
+    "answer_images": [],
+    "yn_group": "08_meets_goals_t4"
   },
   {
     "id": 195,
@@ -21398,7 +21437,8 @@
       }
     ],
     "question_images": [],
-    "answer_images": []
+    "answer_images": [],
+    "yn_group": "09_impl_d365"
   },
   {
     "id": 205,
@@ -21462,7 +21502,8 @@
       }
     ],
     "question_images": [],
-    "answer_images": []
+    "answer_images": [],
+    "yn_group": "09_impl_d365"
   },
   {
     "id": 206,
@@ -21533,7 +21574,8 @@
       }
     ],
     "question_images": [],
-    "answer_images": []
+    "answer_images": [],
+    "yn_group": "09_impl_d365"
   },
   {
     "id": 207,
@@ -21879,7 +21921,8 @@
       }
     ],
     "question_images": [],
-    "answer_images": []
+    "answer_images": [],
+    "yn_group": "09_impl_d365"
   },
   {
     "id": 211,
@@ -22734,7 +22777,8 @@
     "question_images": [
       "images/t4_q64_1.png"
     ],
-    "answer_images": []
+    "answer_images": [],
+    "yn_group": "10_ar_customer"
   },
   {
     "id": 222,
@@ -22790,7 +22834,8 @@
     "question_images": [
       "images/t4_q65_1.png"
     ],
-    "answer_images": []
+    "answer_images": [],
+    "yn_group": "10_ar_customer"
   },
   {
     "id": 223,
@@ -22846,7 +22891,8 @@
     "question_images": [
       "images/t4_q66_1.png"
     ],
-    "answer_images": []
+    "answer_images": [],
+    "yn_group": "10_ar_customer"
   },
   {
     "id": 224,
@@ -22902,7 +22948,8 @@
     "question_images": [
       "images/t4_q67_1.png"
     ],
-    "answer_images": []
+    "answer_images": [],
+    "yn_group": "10_ar_customer"
   },
   {
     "id": 225,
@@ -33242,7 +33289,8 @@
     "reference_urls": [],
     "comments": [],
     "question_images": [],
-    "answer_images": []
+    "answer_images": [],
+    "yn_group": "11_third_party_int"
   },
   {
     "id": 326,
@@ -33296,7 +33344,8 @@
     "reference_urls": [],
     "comments": [],
     "question_images": [],
-    "answer_images": []
+    "answer_images": [],
+    "yn_group": "11_third_party_int"
   },
   {
     "id": 327,
@@ -33350,7 +33399,8 @@
     "reference_urls": [],
     "comments": [],
     "question_images": [],
-    "answer_images": []
+    "answer_images": [],
+    "yn_group": "11_third_party_int"
   },
   {
     "id": 328,
@@ -33696,7 +33746,8 @@
     "reference_urls": [],
     "comments": [],
     "question_images": [],
-    "answer_images": []
+    "answer_images": [],
+    "yn_group": "11_third_party_int"
   },
   {
     "id": 333,
@@ -36550,7 +36601,8 @@
       "images/t7_q26_1.png",
       "images/t7_q26_2.png"
     ],
-    "answer_images": []
+    "answer_images": [],
+    "yn_group": "12_auto_manual"
   },
   {
     "id": 359,
@@ -36625,7 +36677,8 @@
       "images/t7_q27_1.png",
       "images/t7_q27_2.png"
     ],
-    "answer_images": []
+    "answer_images": [],
+    "yn_group": "12_auto_manual"
   },
   {
     "id": 360,
@@ -36707,7 +36760,8 @@
       "images/t7_q28_1.png",
       "images/t7_q28_2.png"
     ],
-    "answer_images": []
+    "answer_images": [],
+    "yn_group": "12_auto_manual"
   },
   {
     "id": 361,
@@ -37117,7 +37171,8 @@
       "images/t7_q34_1.png",
       "images/t7_q34_2.png"
     ],
-    "answer_images": []
+    "answer_images": [],
+    "yn_group": "12_auto_manual"
   },
   {
     "id": 367,
@@ -40092,7 +40147,8 @@
       "zh": "🎯 要问什么：针对 User2 在生成直送采购订单时的性能问题，判断各项修改陈述是否正确（是/否）。\n📌 案例关键条件：\n• User2 在应用最新更新后，生成直送采购订单时出现性能问题。\n• 直送采购订单要验证建议的仕入先是否在该客户+品目的除外列表中，查询基于 VendExclusions 表。\n• 该表 PrimaryIdx 由 CustAccount、ItemId、VendAccount 构成；要求遵循 X++ 数据模型/缓存最佳实践。",
       "ja": "🎯 設問の要点：User2 が直送購買注文を生成する際のパフォーマンス問題に対処するための変更内容について、各記述が正しいか(はい/いいえ)を判断する。\n📌 ケース内の関連条件：\n• User2 は最新更新の適用後、直送購買注文の生成でパフォーマンス問題が発生している。\n• 直送購買注文では、提案仕入先が顧客と品目の除外リストに含まれるかを VendExclusions テーブルで検証する。\n• テーブルの PrimaryIdx は CustAccount、ItemId、VendAccount で構成。X++ のデータモデル/キャッシュのベストプラクティスに従う必要がある。",
       "en": "🎯 Core Question: Decide whether each statement about the proposed changes is correct (Yes/No) to resolve User2's performance problem when generating direct delivery purchase orders.\n📌 Key Case Constraints:\n• After the latest updates, User2 experiences performance issues generating direct delivery purchase orders.\n• Direct delivery POs validate whether the suggested vendor is in the exclusion list for the customer/item, querying VendExclusions.\n• The table's PrimaryIdx is on CustAccount, ItemId and VendAccount; X++ data model and caching best practices must be followed."
-    }
+    },
+    "yn_group": "15_hs_other"
   },
   {
     "id": 394,

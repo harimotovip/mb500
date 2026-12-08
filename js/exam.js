@@ -46,6 +46,10 @@ class ExamEngine {
       this.questions = pool; // all 400 questions in order
     } else if (this.examConfig.mode === 'all_random') {
       this.questions = this.shuffle(pool); // all 400 questions shuffled!
+    } else if (this.examConfig.mode === 'yn_all') {
+      this.questions = pool
+        .filter(q => q.yn_group)
+        .sort((a, b) => a.yn_group.localeCompare(b.yn_group) || (a.id - b.id));
     } else if (this.examConfig.mode === 'cs_all') {
       const order = { munson: 1, adatum: 2, wideworld: 3, bestforyou: 4 };
       this.questions = pool

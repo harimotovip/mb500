@@ -1,5 +1,5 @@
-// Service Worker for MB-500 Offline Quiz Tool - v51 (Fix ID 96 -> multi_choice CD)
-const CACHE_NAME = 'mb500-cache-v51';
+// Service Worker for MB-500 Offline Quiz Tool - v52 (Add Yes/No & True/False Twin-Cluster Mode)
+const CACHE_NAME = 'mb500-cache-v52';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',

@@ -170,6 +170,7 @@ class MB500App {
       <option value="cs_adatum">🏢 Case Study 2: ADatum Corporation (10题)</option>
       <option value="cs_wideworld">🏢 Case Study 3: Wide World Importers (16题)</option>
       <option value="cs_bestforyou">🏢 Case Study 4: Best For You Organics (7题)</option>
+      <option value="yn_all">✅ 判断正误对比专题 (Yes/No · 56题)</option>
     `;
     sel.appendChild(csGroup);
     const topicGroup = document.createElement('optgroup');
@@ -184,7 +185,11 @@ class MB500App {
     let list = [...this.questions];
 
     if (this.filterTopic !== 'all') {
-      if (this.filterTopic === 'cs_all') {
+      if (this.filterTopic === 'yn_all') {
+        list = list
+          .filter(q => q.yn_group)
+          .sort((a, b) => a.yn_group.localeCompare(b.yn_group) || (a.id - b.id));
+      } else if (this.filterTopic === 'cs_all') {
         const order = { munson: 1, adatum: 2, wideworld: 3, bestforyou: 4 };
         list = list
           .filter(q => q.case_study_group)
@@ -1410,6 +1415,13 @@ class MB500App {
             <h3>全部 Case Study 连刷</h3>
             <p>按 Case 1 ➔ Case 2 ➔ Case 3 ➔ Case 4 顺序一次刷完全部 46 道案例题</p>
             <span class="btn btn-primary">全部连刷 (46题)</span>
+          </div>
+
+          <div class="mode-card" onclick="window.mbApp.startExamWithConfig('yn_all')">
+            <div class="mode-icon">✅</div>
+            <h3>判断正误对比专项</h3>
+            <p>把全部 56 道 Yes/No・True/False 题按“同背景双胞胎”排在一起，对比秒杀</p>
+            <span class="btn btn-outline-primary">开始对比刷题 (56题)</span>
           </div>
         </div>
 
