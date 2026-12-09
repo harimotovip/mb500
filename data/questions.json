@@ -112,7 +112,8 @@
     ],
     "question_images": [],
     "answer_images": [],
-    "yn_group": "01_vertical_tabs"
+    "yn_group": "01_vertical_tabs",
+    "high_freq_mix": true
   },
   {
     "id": 2,
@@ -228,7 +229,8 @@
     ],
     "question_images": [],
     "answer_images": [],
-    "yn_group": "01_vertical_tabs"
+    "yn_group": "01_vertical_tabs",
+    "high_freq_mix": true
   },
   {
     "id": 3,
@@ -419,7 +421,8 @@
           "SQL Profiler"
         ]
       }
-    ]
+    ],
+    "high_freq_mix": true
   },
   {
     "id": 4,
@@ -535,7 +538,8 @@
       }
     ],
     "question_images": [],
-    "answer_images": []
+    "answer_images": [],
+    "high_freq_mix": true
   },
   {
     "id": 5,
@@ -703,7 +707,8 @@
           "*Wholesales*"
         ]
       }
-    ]
+    ],
+    "high_freq_mix": true
   },
   {
     "id": 6,
@@ -787,7 +792,8 @@
       }
     ],
     "question_images": [],
-    "answer_images": []
+    "answer_images": [],
+    "high_freq_mix": true
   },
   {
     "id": 7,
@@ -940,7 +946,8 @@
         "label_en": "",
         "label_ja": ""
       }
-    ]
+    ],
+    "high_freq_mix": true
   },
   {
     "id": 8,
@@ -1028,7 +1035,8 @@
       }
     ],
     "question_images": [],
-    "answer_images": []
+    "answer_images": [],
+    "high_freq_mix": true
   },
   {
     "id": 9,
@@ -1662,7 +1670,8 @@
     ],
     "question_images": [],
     "answer_images": [],
-    "yn_group": "01_vertical_tabs"
+    "yn_group": "01_vertical_tabs",
+    "high_freq_mix": true
   },
   {
     "id": 14,
@@ -3234,7 +3243,8 @@
       }
     ],
     "question_images": [],
-    "answer_images": []
+    "answer_images": [],
+    "high_freq_mix": true
   },
   {
     "id": 28,
@@ -4945,7 +4955,8 @@
       }
     ],
     "question_images": [],
-    "answer_images": []
+    "answer_images": [],
+    "high_freq_mix": true
   },
   {
     "id": 45,
@@ -5193,7 +5204,8 @@
       }
     ],
     "question_images": [],
-    "answer_images": []
+    "answer_images": [],
+    "high_freq_mix": true
   },
   {
     "id": 47,
@@ -7382,7 +7394,8 @@
         "label_en": "Quickly reference data that is found by using a specified set of columns.",
         "label_ja": "指定した一連の列を使用して検索されたデータを迅速に参照します。"
       }
-    ]
+    ],
+    "high_freq_mix": true
   },
   {
     "id": 68,
@@ -7506,7 +7519,8 @@
       }
     ],
     "question_images": [],
-    "answer_images": []
+    "answer_images": [],
+    "high_freq_mix": true
   },
   {
     "id": 69,
@@ -7597,7 +7611,8 @@
       }
     ],
     "question_images": [],
-    "answer_images": []
+    "answer_images": [],
+    "high_freq_mix": true
   },
   {
     "id": 70,
@@ -9716,7 +9731,8 @@
     "question_images": [
       "images/t3_q21_1.png"
     ],
-    "answer_images": []
+    "answer_images": [],
+    "high_freq_mix": true
   },
   {
     "id": 88,
@@ -10000,7 +10016,8 @@
       "images/t3_q24_2.png"
     ],
     "answer_images": [],
-    "yn_group": "05_truckstatus_enum"
+    "yn_group": "05_truckstatus_enum",
+    "high_freq_mix": true
   },
   {
     "id": 91,
@@ -10089,7 +10106,8 @@
       "images/t3_q25_2.png"
     ],
     "answer_images": [],
-    "yn_group": "05_truckstatus_enum"
+    "yn_group": "05_truckstatus_enum",
+    "high_freq_mix": true
   },
   {
     "id": 92,
@@ -10185,7 +10203,8 @@
       "images/t3_q26_2.png"
     ],
     "answer_images": [],
-    "yn_group": "05_truckstatus_enum"
+    "yn_group": "05_truckstatus_enum",
+    "high_freq_mix": true
   },
   {
     "id": 93,
@@ -10369,7 +10388,8 @@
         "label_en": "",
         "label_ja": ""
       }
-    ]
+    ],
+    "high_freq_mix": true
   },
   {
     "id": 95,
@@ -10673,7 +10693,8 @@
       }
     ],
     "question_images": [],
-    "answer_images": []
+    "answer_images": [],
+    "high_freq_mix": true
   },
   {
     "id": 97,
@@ -12078,7 +12099,8 @@
           "Computed"
         ]
       }
-    ]
+    ],
+    "high_freq_mix": true
   },
   {
     "id": 111,
@@ -12157,7 +12179,8 @@
       }
     ],
     "question_images": [],
-    "answer_images": []
+    "answer_images": [],
+    "high_freq_mix": true
   },
   {
     "id": 112,
@@ -12285,7 +12308,8 @@
       }
     ],
     "question_images": [],
-    "answer_images": []
+    "answer_images": [],
+    "high_freq_mix": true
   },
   {
     "id": 113,
@@ -12413,7 +12437,8 @@
       }
     ],
     "question_images": [],
-    "answer_images": []
+    "answer_images": [],
+    "high_freq_mix": true
   },
   {
     "id": 114,
@@ -15808,7 +15833,8 @@
     "reference_urls": [],
     "comments": [],
     "question_images": [],
-    "answer_images": []
+    "answer_images": [],
+    "high_freq_mix": true
   },
   {
     "id": 152,
@@ -15921,7 +15947,8 @@
         "answer": "No"
       }
     ],
-    "yn_group": "13_hs_sr_dp"
+    "yn_group": "13_hs_sr_dp",
+    "high_freq_mix": true
   },
   {
     "id": 153,
@@ -16474,7 +16501,8 @@
           "15"
         ]
       }
-    ]
+    ],
+    "high_freq_mix": true
   },
   {
     "id": 159,
@@ -16597,7 +16625,8 @@
       }
     ],
     "question_images": [],
-    "answer_images": []
+    "answer_images": [],
+    "high_freq_mix": true
   },
   {
     "id": 160,
@@ -16692,7 +16721,8 @@
       }
     ],
     "question_images": [],
-    "answer_images": []
+    "answer_images": [],
+    "high_freq_mix": true
   },
   {
     "id": 161,
@@ -16959,7 +16989,8 @@
         "answer": "No"
       }
     ],
-    "yn_group": "14_hs_coc_ext"
+    "yn_group": "14_hs_coc_ext",
+    "high_freq_mix": true
   },
   {
     "id": 163,
@@ -17179,7 +17210,8 @@
           "1、3、4、1、2、4、5"
         ]
       }
-    ]
+    ],
+    "high_freq_mix": true
   },
   {
     "id": 164,
@@ -17404,7 +17436,8 @@
       }
     ],
     "question_images": [],
-    "answer_images": []
+    "answer_images": [],
+    "high_freq_mix": true
   },
   {
     "id": 166,
@@ -17567,7 +17600,8 @@
         ],
         "answer": "var km = UnitConv::MiToKm(62.1371);"
       }
-    ]
+    ],
+    "high_freq_mix": true
   },
   {
     "id": 167,
@@ -24568,7 +24602,8 @@
       }
     ],
     "question_images": [],
-    "answer_images": []
+    "answer_images": [],
+    "high_freq_mix": true
   },
   {
     "id": 241,
@@ -24703,7 +24738,8 @@
         "label_en": "Region",
         "label_ja": "Region"
       }
-    ]
+    ],
+    "high_freq_mix": true
   },
   {
     "id": 242,
@@ -24846,7 +24882,8 @@
         "label_en": "",
         "label_ja": ""
       }
-    ]
+    ],
+    "high_freq_mix": true
   },
   {
     "id": 243,
@@ -24965,7 +25002,8 @@
       }
     ],
     "question_images": [],
-    "answer_images": []
+    "answer_images": [],
+    "high_freq_mix": true
   },
   {
     "id": 244,
@@ -25322,7 +25360,8 @@
           "SRSReportDataProviderBase"
         ]
       }
-    ]
+    ],
+    "high_freq_mix": true
   },
   {
     "id": 246,
@@ -25455,7 +25494,8 @@
     "question_images": [],
     "answer_images": [
       "images/t5_q15_1.png"
-    ]
+    ],
+    "high_freq_mix": true
   },
   {
     "id": 247,
@@ -27730,7 +27770,8 @@
         "label_en": "",
         "label_ja": ""
       }
-    ]
+    ],
+    "high_freq_mix": true
   },
   {
     "id": 270,
@@ -27885,7 +27926,8 @@
         "label_en": "",
         "label_ja": ""
       }
-    ]
+    ],
+    "high_freq_mix": true
   },
   {
     "id": 271,
@@ -28026,7 +28068,8 @@
         "label_en": "Employees use a third-party software as a service app to manage delivery schedules. The software must be able to calculate and obtain inventory availability for deliveries in real time. Approximately 5,000 requests occur each hour.",
         "label_ja": "従業員はサードパーティ製 SaaS アプリで配送スケジュールを管理します。配送の在庫状況をリアルタイムで計算・取得できる必要があり、1 時間あたり約 5,000 件の要求が発生します。"
       }
-    ]
+    ],
+    "high_freq_mix": true
   },
   {
     "id": 272,
@@ -29088,7 +29131,8 @@
         "label_en": "Safe or load Task Recorder recordings from a BPM library.",
         "label_ja": "タスク レコーダーの記録を安全にするか、BPM ライブラリから読み込みます。"
       }
-    ]
+    ],
+    "high_freq_mix": true
   },
   {
     "id": 281,
@@ -33856,7 +33900,8 @@
       }
     ],
     "question_images": [],
-    "answer_images": []
+    "answer_images": [],
+    "high_freq_mix": true
   },
   {
     "id": 334,
@@ -34104,7 +34149,8 @@
         "label_en": "",
         "label_ja": ""
       }
-    ]
+    ],
+    "high_freq_mix": true
   },
   {
     "id": 336,
@@ -34220,7 +34266,8 @@
         ],
         "answer": "Found"
       }
-    ]
+    ],
+    "high_freq_mix": true
   },
   {
     "id": 337,
@@ -34892,7 +34939,8 @@
       }
     ],
     "question_images": [],
-    "answer_images": []
+    "answer_images": [],
+    "high_freq_mix": true
   },
   {
     "id": 342,
@@ -34988,7 +35036,8 @@
         "label_en": "Hierarchy Level 3 (Above Permission)",
         "label_ja": "階層レベル 3 (権限以上)"
       }
-    ]
+    ],
+    "high_freq_mix": true
   },
   {
     "id": 343,

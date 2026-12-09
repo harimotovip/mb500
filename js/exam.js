@@ -46,6 +46,8 @@ class ExamEngine {
       this.questions = pool; // all 400 questions in order
     } else if (this.examConfig.mode === 'all_random') {
       this.questions = this.shuffle(pool); // all 400 questions shuffled!
+    } else if (this.examConfig.mode === 'mix_core') {
+      this.questions = pool.filter(q => q.high_freq_mix).sort((a, b) => a.id - b.id);
     } else if (this.examConfig.mode === 'yn_yes') {
       this.questions = pool
         .filter(q => q.yn_group && q.type === 'single_choice' && q.ai_verdict && q.ai_verdict.correct_answer === 'A')

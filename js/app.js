@@ -163,8 +163,9 @@ class MB500App {
     if (!sel) return;
     sel.innerHTML = '<option value="all">📚 所有章节 (Topic 1 ~ 20)</option>';
     const csGroup = document.createElement('optgroup');
-    csGroup.label = '🏢 Case Study 案例专题 (同背景连刷)';
+    csGroup.label = '🎯 专项突破合集 (高频 / 案例 / 判断)';
     csGroup.innerHTML = `
+      <option value="mix_core">🔥 高频精选常规专题 (49题)</option>
       <option value="cs_all">🏢 全部 Case Study 合集 (46题)</option>
       <option value="cs_munson">🏢 Case Study 1: Munson's Pickles (13题)</option>
       <option value="cs_adatum">🏢 Case Study 2: ADatum Corporation (10题)</option>
@@ -186,7 +187,9 @@ class MB500App {
     let list = [...this.questions];
 
     if (this.filterTopic !== 'all') {
-      if (this.filterTopic === 'yn_yes') {
+      if (this.filterTopic === 'mix_core') {
+        list = list.filter(q => q.high_freq_mix).sort((a, b) => a.id - b.id);
+      } else if (this.filterTopic === 'yn_yes') {
         list = list
           .filter(q => q.yn_group && q.type === 'single_choice' && q.ai_verdict && q.ai_verdict.correct_answer === 'A')
           .sort((a, b) => a.yn_group.localeCompare(b.yn_group) || (a.id - b.id));
@@ -1434,6 +1437,13 @@ class MB500App {
             <h3>判断正误只背 Yes 合集</h3>
             <p>精选全部 13 道最终答案为 Yes 的题，记住这 13 个对的，其余双胞胎全选 No</p>
             <span class="btn btn-primary">只背 Yes (13题)</span>
+          </div>
+
+          <div class="mode-card" onclick="window.mbApp.startExamWithConfig('mix_core')">
+            <div class="mode-icon">🔥</div>
+            <h3>高频精选常规专题</h3>
+            <p>集中收纳两份精简题库里的全部 49 道核心常规母题，适合考前快速复盘</p>
+            <span class="btn btn-primary">开始专项 (49题)</span>
           </div>
         </div>
 
