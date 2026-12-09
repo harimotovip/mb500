@@ -1,5 +1,5 @@
-// Service Worker for MB-500 Offline Quiz Tool - v64 (Fix ID 388 -> C & A)
-const CACHE_NAME = 'mb500-cache-v64';
+// Service Worker for MB-500 Offline Quiz Tool - v65 (Fix ID 388 hotspot_boxes options & answers)
+const CACHE_NAME = 'mb500-cache-v65';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',

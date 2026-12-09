@@ -39345,13 +39345,13 @@
         "options": [
           "Duplicate the role and modify the existing privilege entry point access.",
           "Create a new duty and privilege and add both to the role.",
-          "Customize the standard role directly."
+          "Run the security tool and validate access for the role."
         ],
-        "answer": "Duplicate the role and modify the existing privilege entry point access.",
+        "answer": "Run the security tool and validate access for the role.",
         "options_ja": [
           "ロールを複製し、既存の権限のエントリ ポイント アクセスを変更する。",
           "新しい職務と権限を作成し、両方をロールに追加する。",
-          "標準ロールを直接カスタマイズする。"
+          "セキュリティ ツールを実行し、ロールのアクセスを検証する。"
         ]
       },
       {
@@ -39359,15 +39359,13 @@
         "title_en": "Action for Accounts Payable Clerk role",
         "title_ja": "買掛金担当者ロールのアクション",
         "options": [
-          "Create a new duty and privilege and add both to the role.",
-          "Duplicate the role and modify the privilege.",
-          "Remove duty from user."
+          "Create a new role for the AP clerk and restrict delete access for the CashDisc form.",
+          "Create a new duty and add the existing privilege and add duty to the role."
         ],
-        "answer": "Create a new duty and privilege and add both to the role.",
+        "answer": "Create a new role for the AP clerk and restrict delete access for the CashDisc form.",
         "options_ja": [
-          "新しい職務と権限を作成し、両方をロールに追加する。",
-          "ロールを複製し、権限を変更する。",
-          "ユーザーから職務を削除します。"
+          "AP 担当者用の新しいロールを作成し、CashDisc フォームの削除アクセスを制限する。",
+          "新しい職務を作成し、既存の権限を追加して、その職務をロールに追加する。"
         ]
       }
     ],
