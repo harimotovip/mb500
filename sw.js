@@ -1,5 +1,5 @@
-// Service Worker for MB-500 Offline Quiz Tool - v57 (Fix ID 389 answer -> BD)
-const CACHE_NAME = 'mb500-cache-v57';
+// Service Worker for MB-500 Offline Quiz Tool - v58 (Fix ID 391 exact 4-step order)
+const CACHE_NAME = 'mb500-cache-v58';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
