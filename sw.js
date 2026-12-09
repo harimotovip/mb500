@@ -1,5 +1,5 @@
-// Service Worker for MB-500 Offline Quiz Tool - v59 (Fix Q210 -> Yes & add yn_yes 12-question Yes-only mode)
-const CACHE_NAME = 'mb500-cache-v59';
+// Service Worker for MB-500 Offline Quiz Tool - v60 (Fix ID 221 -> Yes & update yn_yes to 13 questions)
+const CACHE_NAME = 'mb500-cache-v60';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',

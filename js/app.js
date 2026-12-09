@@ -171,7 +171,7 @@ class MB500App {
       <option value="cs_wideworld">🏢 Case Study 3: Wide World Importers (16题)</option>
       <option value="cs_bestforyou">🏢 Case Study 4: Best For You Organics (7题)</option>
       <option value="yn_all">✅ 判断正误对比专题 (Yes/No · 56题)</option>
-      <option value="yn_yes">🎯 判断正误只背 Yes 合集 (12题)</option>
+      <option value="yn_yes">🎯 判断正误只背 Yes 合集 (13题)</option>
     `;
     sel.appendChild(csGroup);
     const topicGroup = document.createElement('optgroup');
@@ -1432,8 +1432,8 @@ class MB500App {
           <div class="mode-card" onclick="window.mbApp.startExamWithConfig('yn_yes')">
             <div class="mode-icon">🎯</div>
             <h3>判断正误只背 Yes 合集</h3>
-            <p>精选全部 12 道最终答案为 Yes 的题，记住这 12 个对的，其余双胞胎全选 No</p>
-            <span class="btn btn-primary">只背 Yes (12题)</span>
+            <p>精选全部 13 道最终答案为 Yes 的题，记住这 13 个对的，其余双胞胎全选 No</p>
+            <span class="btn btn-primary">只背 Yes (13题)</span>
           </div>
         </div>
 
