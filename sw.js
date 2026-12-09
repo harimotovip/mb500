@@ -1,5 +1,5 @@
-// Service Worker for MB-500 Offline Quiz Tool - v61 (Align ID 137 with ID 149 -> A)
-const CACHE_NAME = 'mb500-cache-v61';
+// Service Worker for MB-500 Offline Quiz Tool - v62 (Fix ID 314 -> No, Yes, Yes)
+const CACHE_NAME = 'mb500-cache-v62';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
