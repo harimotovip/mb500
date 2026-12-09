@@ -171,6 +171,7 @@ class MB500App {
       <option value="cs_wideworld">🏢 Case Study 3: Wide World Importers (16题)</option>
       <option value="cs_bestforyou">🏢 Case Study 4: Best For You Organics (7题)</option>
       <option value="yn_all">✅ 判断正误对比专题 (Yes/No · 56题)</option>
+      <option value="yn_yes">🎯 判断正误只背 Yes 合集 (12题)</option>
     `;
     sel.appendChild(csGroup);
     const topicGroup = document.createElement('optgroup');
@@ -185,7 +186,11 @@ class MB500App {
     let list = [...this.questions];
 
     if (this.filterTopic !== 'all') {
-      if (this.filterTopic === 'yn_all') {
+      if (this.filterTopic === 'yn_yes') {
+        list = list
+          .filter(q => q.yn_group && q.type === 'single_choice' && q.ai_verdict && q.ai_verdict.correct_answer === 'A')
+          .sort((a, b) => a.yn_group.localeCompare(b.yn_group) || (a.id - b.id));
+      } else if (this.filterTopic === 'yn_all') {
         list = list
           .filter(q => q.yn_group)
           .sort((a, b) => a.yn_group.localeCompare(b.yn_group) || (a.id - b.id));
@@ -1422,6 +1427,13 @@ class MB500App {
             <h3>判断正误对比专项</h3>
             <p>把全部 56 道 Yes/No・True/False 题按“同背景双胞胎”排在一起，对比秒杀</p>
             <span class="btn btn-outline-primary">开始对比刷题 (56题)</span>
+          </div>
+
+          <div class="mode-card" onclick="window.mbApp.startExamWithConfig('yn_yes')">
+            <div class="mode-icon">🎯</div>
+            <h3>判断正误只背 Yes 合集</h3>
+            <p>精选全部 12 道最终答案为 Yes 的题，记住这 12 个对的，其余双胞胎全选 No</p>
+            <span class="btn btn-primary">只背 Yes (12题)</span>
           </div>
         </div>
 
