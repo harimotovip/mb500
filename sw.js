@@ -1,5 +1,5 @@
-// Service Worker for MB-500 Offline Quiz Tool - v66 (Add mix_core 49 high-freq regular study set)
-const CACHE_NAME = 'mb500-cache-v66';
+// Service Worker for MB-500 Offline Quiz Tool - v67 (Add recite/auto-reveal mode for rapid review)
+const CACHE_NAME = 'mb500-cache-v67';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',

@@ -21,8 +21,8 @@ class MB500App {
     this.filterTopic = 'all';
     this.filterType = 'all';
     this.searchQuery = '';
-    this.showAnswerImmediately = false;
-    this.answeredState = false; // whether current question in practice mode has been submitted
+    this.showAnswerImmediately = localStorage.getItem('mb500_recite_mode') === 'true';
+    this.answeredState = !!this.showAnswerImmediately; // whether current question in practice mode has been revealed/submitted
     this.userHotspotAnswers = {};
   }
 
@@ -108,7 +108,7 @@ class MB500App {
 
   setMode(mode) {
     this.currentMode = mode;
-    this.answeredState = false;
+    this.answeredState = !!this.showAnswerImmediately;
 
     // Update nav tabs (both desktop & mobile)
     document.querySelectorAll('.nav-item, .mobile-nav-item').forEach(el => {
@@ -226,6 +226,7 @@ class MB500App {
 
     this.activeList = list;
     this.currentIndex = 0;
+    this.answeredState = !!this.showAnswerImmediately;
     this.renderCurrent();
   }
 
@@ -380,7 +381,7 @@ class MB500App {
 
         <div class="question-footer">
           <div class="footer-left">
-            <button class="btn btn-secondary" onclick="window.mbApp.toggleRevealAnswer()">
+            <button class="btn btn-secondary" id="btn-reveal-answer" onclick="window.mbApp.toggleRevealAnswer()">
               ${this.answeredState ? '隐藏答案解析' : '👁️ 查看正解与深度解析'}
             </button>
             <button class="btn btn-primary" id="btn-submit-answer" onclick="window.mbApp.submitPracticeAnswer()">
@@ -388,6 +389,9 @@ class MB500App {
             </button>
           </div>
           <div class="footer-right">
+            <button type="button" class="btn btn-sm ${this.showAnswerImmediately ? 'btn-primary' : 'btn-outline-primary'}" onclick="window.mbApp.toggleReciteMode()" title="开启后切题自动显示正解与解析，适合考前速刷">
+              ${this.showAnswerImmediately ? '📖 背题: 已开启' : '📖 背题模式'}
+            </button>
             ${this.currentMode === 'mistakes' ? `
               <button class="btn btn-outline-success" onclick="window.mbApp.markCurrentMastered()">
                 ✓ 标为已掌握
@@ -408,6 +412,10 @@ class MB500App {
       window.appInteractions.setupDragAndDrop(containerEl, q);
     }
 
+    if (this.answeredState) {
+      this.applyAnswerHighlights(q);
+    }
+    this.updateReciteModeUi();
     this.updateProgressControls();
   }
 
@@ -1161,38 +1169,61 @@ class MB500App {
     this.updateGlobalBadges();
   }
 
+  applyAnswerHighlights(q) {
+    if (!q) return;
+    // Highlight correct options for choice questions
+    document.querySelectorAll('.option-card').forEach(card => {
+      const k = card.dataset.key;
+      const targetAns = (q.ai_verdict && q.ai_verdict.correct_answer) ? q.ai_verdict.correct_answer.toUpperCase() : '';
+      if (targetAns.includes(k)) card.classList.add('correct-answer');
+    });
+
+    // Auto-fill and highlight native hotspot dropdowns
+    if (q.type === 'hotspot' && q.hotspot_boxes) {
+      q.hotspot_boxes.forEach(box => {
+        const selectEl = document.getElementById(`hotspot-select-${box.box_id}`);
+        const feedbackEl = document.getElementById(`feedback-box-${box.box_id}`);
+        if (selectEl) {
+          selectEl.value = box.answer;
+          selectEl.classList.remove('select-wrong');
+          selectEl.classList.add('select-correct');
+        }
+        if (feedbackEl) {
+          feedbackEl.innerHTML = `<span class="feedback-badge correct">✓ 官方正解: <strong>${this.escapeHtml(box.answer)}</strong></span>`;
+        }
+      });
+    }
+  }
+
+  toggleReciteMode() {
+    this.showAnswerImmediately = !this.showAnswerImmediately;
+    localStorage.setItem('mb500_recite_mode', this.showAnswerImmediately ? 'true' : 'false');
+    this.answeredState = !!this.showAnswerImmediately;
+    this.renderCurrent();
+  }
+
+  updateReciteModeUi() {
+    const topBtn = document.getElementById('btn-recite-mode');
+    if (topBtn) {
+      topBtn.className = `btn btn-sm ${this.showAnswerImmediately ? 'btn-primary' : 'btn-outline-primary'}`;
+      topBtn.textContent = this.showAnswerImmediately ? '📖 背题模式: 开' : '📖 背题模式: 关';
+    }
+  }
+
   toggleRevealAnswer() {
     const q = this.getCurrentQuestion();
     if (!q) return;
 
     this.answeredState = !this.answeredState;
     const solEl = document.getElementById('solution-container');
+    const revBtn = document.getElementById('btn-reveal-answer');
+    if (revBtn) {
+      revBtn.textContent = this.answeredState ? '隐藏答案解析' : '👁️ 查看正解与深度解析';
+    }
     if (solEl) {
       solEl.style.display = this.answeredState ? 'block' : 'none';
       if (this.answeredState) {
-        // Highlight correct options for choice questions
-        document.querySelectorAll('.option-card').forEach(card => {
-          const k = card.dataset.key;
-          const targetAns = (q.ai_verdict && q.ai_verdict.correct_answer) ? q.ai_verdict.correct_answer.toUpperCase() : '';
-          if (targetAns.includes(k)) card.classList.add('correct-answer');
-        });
-
-        // Auto-fill and highlight native hotspot dropdowns
-        if (q.type === 'hotspot' && q.hotspot_boxes) {
-          q.hotspot_boxes.forEach(box => {
-            const selectEl = document.getElementById(`hotspot-select-${box.box_id}`);
-            const feedbackEl = document.getElementById(`feedback-box-${box.box_id}`);
-            if (selectEl) {
-              selectEl.value = box.answer;
-              selectEl.classList.remove('select-wrong');
-              selectEl.classList.add('select-correct');
-            }
-            if (feedbackEl) {
-              feedbackEl.innerHTML = `<span class="feedback-badge correct">✓ 官方正解: <strong>${this.escapeHtml(box.answer)}</strong></span>`;
-            }
-          });
-        }
-
+        this.applyAnswerHighlights(q);
         solEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       }
     }
@@ -1201,7 +1232,7 @@ class MB500App {
   nextQuestion() {
     if (this.currentIndex < this.activeList.length - 1) {
       this.currentIndex += 1;
-      this.answeredState = false;
+      this.answeredState = !!this.showAnswerImmediately;
       this.renderCurrent();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -1210,7 +1241,7 @@ class MB500App {
   prevQuestion() {
     if (this.currentIndex > 0) {
       this.currentIndex -= 1;
-      this.answeredState = false;
+      this.answeredState = !!this.showAnswerImmediately;
       this.renderCurrent();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -1224,7 +1255,7 @@ class MB500App {
     }
     if (idx !== -1) {
       this.currentIndex = idx;
-      this.answeredState = false;
+      this.answeredState = !!this.showAnswerImmediately;
       this.renderCurrent();
     }
   }
@@ -1232,7 +1263,7 @@ class MB500App {
   jumpToIndex(idx) {
     if (idx >= 0 && idx < this.activeList.length) {
       this.currentIndex = idx;
-      this.answeredState = false;
+      this.answeredState = !!this.showAnswerImmediately;
       this.renderCurrent();
     }
   }
