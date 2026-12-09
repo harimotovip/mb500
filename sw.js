@@ -1,5 +1,5 @@
-// Service Worker for MB-500 Offline Quiz Tool - v55 (Normalize ID 313 OCR spaces & set all_agree)
-const CACHE_NAME = 'mb500-cache-v55';
+// Service Worker for MB-500 Offline Quiz Tool - v56 (Fix ID 340 shifted box titles & answers)
+const CACHE_NAME = 'mb500-cache-v56';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
