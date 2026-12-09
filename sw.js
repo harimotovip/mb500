@@ -1,5 +1,5 @@
-// Service Worker for MB-500 Offline Quiz Tool - v62 (Fix ID 314 -> No, Yes, Yes)
-const CACHE_NAME = 'mb500-cache-v62';
+// Service Worker for MB-500 Offline Quiz Tool - v63 (Fix ID 381 -> Async, Async, Sync, Async)
+const CACHE_NAME = 'mb500-cache-v63';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
