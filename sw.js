@@ -1,5 +1,5 @@
-// Service Worker for MB-500 Offline Quiz Tool - v71 (Fix ID 39 -> Cloud, On-premises, On-premises)
-const CACHE_NAME = 'mb500-cache-v71';
+// Service Worker for MB-500 Offline Quiz Tool - v72 (Fix Hotspot boxes & correct_answer for ID 49, 245, 349)
+const CACHE_NAME = 'mb500-cache-v72';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',

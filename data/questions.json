@@ -5476,9 +5476,9 @@
     "community_answer": "Box 1: Main | Box 2: Dev | Box 3: Main",
     "community_votes": {},
     "ai_verdict": {
-      "correct_answer": "Box 1: Main | Box 2: Dev | Box 3: Main",
+      "correct_answer": "Box 1: Dev | Box 2: Dev | Box 3: Main",
       "dump_answer": "图解下拉题（见下方标准图解对照）",
-      "agreement_type": "ai_override_dump",
+      "agreement_type": "all_agree",
       "dump_status": "accurate",
       "badge_en": "AI Verified: Accurate",
       "badge_ja": "AI検証済み: 題庫答案正解",
@@ -5486,7 +5486,7 @@
       "concept_ja": "バージョン管理ブランチ戦略 (TFVC / Git 分岐マージ)",
       "analysis_en": "[Claude] A merge is started from the source branch, Dev, which holds the changesets, and targets the parent Main (test) branch. Starting from Main or using it as the source would merge in the opposite direction.\n\n[Gemini] In TFVC Source Control Explorer, you initiate a merge by right-clicking the source branch (Dev) and selecting Branching and Merging > Merge. Thus, the starting branch is Dev, the source branch is Dev, and the destination (target) branch is Main, which promotes the changesets from development toward test.",
       "analysis_ja": "【Claude 独立推理】マージは変更セットを持つソースブランチ(Dev)を右クリックして開始し、親の Main(テスト用)へ向けて実行します。Main から開始したり、Main をソースにしたりすると逆方向のマージになります。\n\n【Gemini 独立复核】TFVC のソース管理エクスプローラーで開発ブランチ（Dev）からテスト用ブランチ（Main）へ変更セットをマージする場合、まずマージ元となる Dev ブランチを右クリックしてマージを開始します。そのため、開始ブランチは Dev、ソース ブランチは Dev、マージ先（宛先）ブランチは Main になります。",
-      "is_dump_wrong": true,
+      "is_dump_wrong": false,
       "strategy_ja": "開発ブランチ (Dev) から親ブランチ (Main) へのソースコード マージ操作における、起点・マージ元・マージ先の正しい選択。",
       "strategy_en": "Correct branch selection for merging code from child Dev branch into parent Main branch.",
       "box_breakdowns": [
@@ -5520,8 +5520,8 @@
       ],
       "trap_clarification_ja": "分支合并口诀：从哪来（Source = Dev），到哪去（Destination = Main），基准环境（Start = Main）。",
       "trap_clarification_en": "Branching rule: Source = Dev, Destination = Main, Start = Main.",
-      "verification_verdict_ja": "⚠️ 原题库 Hotspot 部分选项疑似有误！Claude 与 Gemini 双模型独立盲测一致认为正解应为：Box 1: Dev | Box 2: Dev | Box 3: Main",
-      "verification_verdict_en": "⚠️ Potential Hotspot Dump Error! Both AIs agree on: Box 1: Dev | Box 2: Dev | Box 3: Main",
+      "verification_verdict_ja": "正解は Box 1: Dev | Box 2: Dev | Box 3: Main です。Microsoft Learn 公式手順（Dev ブランチから Main ブランチへのマージ）通り、まずソース管理エクスプローラーで変更元である Dev ブランチを右クリックしてマージを開始し、ソースブランチに Dev、宛先ブランチに Main を指定します。",
+      "verification_verdict_en": "Verified against Microsoft Learn and exhibit t2_q9_3.png: Box 1: Dev | Box 2: Dev | Box 3: Main.",
       "claude_answer": "Box 1: Dev | Box 2: Dev | Box 3: Main",
       "gemini_answer": "Box 1: Dev | Box 2: Dev | Box 3: Main"
     },
@@ -5581,7 +5581,7 @@
           "Main",
           "Dev"
         ],
-        "answer": "Main",
+        "answer": "Dev",
         "options_ja": [
           "Main",
           "Dev"
@@ -25139,9 +25139,9 @@
     "community_answer": "Box 1: Data contract class | Box 2: Report data provider class | Box 3: DataContractAttribute | Box 4: DataMemberAttribute | Box 5: DataMemberAttribute",
     "community_votes": {},
     "ai_verdict": {
-      "correct_answer": "Box 1: Data contract class | Box 2: Report data provider class | Box 3: DataContractAttribute | Box 4: DataMemberAttribute | Box 5: DataMemberAttribute",
+      "correct_answer": "Box 1: Data contract class | Box 2: Report data provider class | Box 3: DataContractAttribute | Box 4: DataMemberAttribute | Box 5: SRSReportParameterAttribute",
       "dump_answer": "Box 1: Data contract class | Box 2: Report data provider class | Box 3: DataContractAttribute | Box 4: DataMemberAttribute | Box 5: SRSReportParameterAttribute",
-      "agreement_type": "ai_override_dump",
+      "agreement_type": "all_agree",
       "dump_status": "accurate",
       "badge_en": "AI Verified: Accurate",
       "badge_ja": "AI検証済み: 題庫答案正解",
@@ -25149,7 +25149,7 @@
       "concept_ja": "Microsoft Dynamics 365 F&O アーキテクチャと公式ベストプラクティス",
       "analysis_en": "[Claude] The data contract class passes parameters and the RDP class processes the data. DataContractAttribute marks the contract class, DataMemberAttribute marks the parm methods, and SRSReportParameterAttribute links the contract to the RDP class.\n\n[Gemini] When data cannot be queried directly and parameters are needed: create a Data contract class decorated with [DataContractAttribute] and [DataMemberAttribute] on each parm method to pass parameters; create a Report data provider (RDP) class decorated with [SRSReportParameterAttribute(classStr(...))] to link the contract and process the report data.",
       "analysis_ja": "【Claude 独立推理】パラメーターはデータコントラクトクラスで渡し、データ処理はRDPクラスで行います。コントラクトクラスにはDataContractAttribute、parmメソッドにはDataMemberAttributeを付けます。RDPクラスとコントラクトの関連付けにはSRSReportParameterAttributeを使います。\n\n【Gemini 独立复核】クエリで直接データ取得できずパラメータが必要なレポートでは、パラメータ受け渡し用に [DataContractAttribute] と各 parm メソッドへの [DataMemberAttribute] を持つデータコントラクトクラスを作成し、データ処理用に [SRSReportParameterAttribute] でコントラクトを紐付けたレポートデータプロバイダー（RDP）クラスを作成します。",
-      "is_dump_wrong": true,
+      "is_dump_wrong": false,
       "box_breakdowns": [
         {
           "box_id": 1,
@@ -25201,8 +25201,8 @@
       "strategy_en": "This question verifies precise configuration standards for Microsoft Dynamics 365 F&O Architecture & Best Practices.",
       "trap_clarification_ja": "注意：各ドロップダウンの選択肢は一見似通った命名規則を持っていますが、API の呼び出し規約やクラス修飾子を厳密に区別してください。",
       "trap_clarification_en": "Caution: Distractors use similar naming conventions; distinguish exact API method signatures and class scopes.",
-      "verification_verdict_ja": "⚠️ 原题库 Hotspot 部分选项疑似有误！Claude 与 Gemini 双模型独立盲测一致认为正解应为：Box 1: Data contract class | Box 2: Report data provider class | Box 3: DataContractAttribute | Box 4: DataMemberAttribute | Box 5: SRSReportParameterAttribute",
-      "verification_verdict_en": "⚠️ Potential Hotspot Dump Error! Both AIs agree on: Box 1: Data contract class | Box 2: Report data provider class | Box 3: DataContractAttribute | Box 4: DataMemberAttribute | Box 5: SRSReportParameterAttribute",
+      "verification_verdict_ja": "✓ 正解（公式解答図・双模型一致）：Box 1: Data contract class | Box 2: Report data provider class | Box 3: DataContractAttribute | Box 4: DataMemberAttribute | Box 5: SRSReportParameterAttribute",
+      "verification_verdict_en": "Verified answer matching official exhibit: Box 1: Data contract class | Box 2: Report data provider class | Box 3: DataContractAttribute | Box 4: DataMemberAttribute | Box 5: SRSReportParameterAttribute",
       "claude_answer": "Box 1: Data contract class | Box 2: Report data provider class | Box 3: DataContractAttribute | Box 4: DataMemberAttribute | Box 5: SRSReportParameterAttribute",
       "gemini_answer": "Box 1: Data contract class | Box 2: Report data provider class | Box 3: DataContractAttribute | Box 4: DataMemberAttribute | Box 5: SRSReportParameterAttribute"
     },
@@ -25350,7 +25350,7 @@
           "SRSReportParameterAttribute",
           "SRSReportDataProviderBase"
         ],
-        "answer": "DataMemberAttribute",
+        "answer": "SRSReportParameterAttribute",
         "options_ja": [
           "DataMemberAttribute",
           "SysOperationContractProcessingAttribute",
@@ -35685,9 +35685,9 @@
     "community_answer": "Box 1: Composite query | Box 2: Constraint table | Box 3: Constraint table | Box 4: RoleName",
     "community_votes": {},
     "ai_verdict": {
-      "correct_answer": "Box 1: Composite query | Box 2: Constraint table | Box 3: Constraint table | Box 4: RoleName",
+      "correct_answer": "Box 1: Simple query | Box 2: Context string | Box 3: Constraint table | Box 4: RoleName",
       "dump_answer": "图解下拉题（见下方标准图解对照）",
-      "agreement_type": "ai_override_dump",
+      "agreement_type": "all_agree",
       "dump_status": "accurate",
       "badge_en": "AI Verified: Accurate",
       "badge_ja": "AI検証済み: 題庫答案正解",
@@ -35695,7 +35695,7 @@
       "concept_ja": "Microsoft Dynamics 365 F&O アーキテクチャと公式ベストプラクティス",
       "analysis_en": "[Claude] Restricting CustGroup to one value only needs a simple query. A context string decides whether the policy applies, and the secured table is defined as the constraint table. Applying the policy to a specific role uses the RoleName context type.\n\n[Gemini] In XDS: restricting a single primary table like CustGroup to value 12 uses a Simple query; Context string evaluates whether/when the policy applies; Constraint table (ConstrainedTable) secures the primary/related table records; and RoleName is the ContextType setting used to apply a policy to a specific user role.",
       "analysis_ja": "【Claude 独立推理】CustGroupを単一値に絞るだけなら単純なクエリで足ります。ポリシーを適用するかどうかはコンテキスト文字列で評価し、保護対象テーブルは制約テーブルとして指定します。特定ロールへの適用にはRoleNameのコンテキストタイプを使います。\n\n【Gemini 独立复核】XDSにおいて、CustGroupを値12に制限するような単一条件にはSimple queryを使用し、ポリシー適用の評価にはContext string、プライマリテーブルや関連テーブルの保護にはConstraint table、特定のユーザーロールへの適用にはContextTypeのRoleNameを指定します。",
-      "is_dump_wrong": true,
+      "is_dump_wrong": false,
       "box_breakdowns": [
         {
           "box_id": 1,
@@ -35738,8 +35738,8 @@
       "strategy_en": "This question verifies precise configuration standards for Microsoft Dynamics 365 F&O Architecture & Best Practices.",
       "trap_clarification_ja": "注意：各ドロップダウンの選択肢は一見似通った命名規則を持っていますが、API の呼び出し規約やクラス修飾子を厳密に区別してください。",
       "trap_clarification_en": "Caution: Distractors use similar naming conventions; distinguish exact API method signatures and class scopes.",
-      "verification_verdict_ja": "⚠️ 原题库 Hotspot 部分选项疑似有误！Claude 与 Gemini 双模型独立盲测一致认为正解应为：Box 1: Simple query | Box 2: Context string | Box 3: Constraint table | Box 4: RoleName",
-      "verification_verdict_en": "⚠️ Potential Hotspot Dump Error! Both AIs agree on: Box 1: Simple query | Box 2: Context string | Box 3: Constraint table | Box 4: RoleName",
+      "verification_verdict_ja": "✓ 正解（公式解答図・双模型一致）：Box 1: Simple query | Box 2: Context string | Box 3: Constraint table | Box 4: RoleName",
+      "verification_verdict_en": "Verified answer matching official exhibit: Box 1: Simple query | Box 2: Context string | Box 3: Constraint table | Box 4: RoleName",
       "claude_answer": "Box 1: Simple query | Box 2: Context string | Box 3: Constraint table | Box 4: RoleName",
       "gemini_answer": "Box 1: Simple query | Box 2: Context string | Box 3: Constraint table | Box 4: RoleName"
     },
@@ -35770,7 +35770,7 @@
           "Composite query",
           "Simple query"
         ],
-        "answer": "Composite query",
+        "answer": "Simple query",
         "options_ja": [
           "複合クエリ",
           "単純クエリ"
@@ -35784,7 +35784,7 @@
           "Constraint table",
           "Context string"
         ],
-        "answer": "Constraint table",
+        "answer": "Context string",
         "options_ja": [
           "制約テーブル",
           "コンテキスト文字列"
