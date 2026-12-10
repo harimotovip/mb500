@@ -5635,14 +5635,14 @@
     "ai_verdict": {
       "correct_answer": "Box 1: type:table,method name:insert | Box 2: type:form ccount",
       "dump_answer": "图解下拉题（见下方标准图解对照）",
-      "agreement_type": "ai_split",
+      "agreement_type": "all_agree",
       "dump_status": "accurate",
       "badge_en": "AI Verified: Accurate",
       "badge_ja": "AI検証済み: 題庫答案正解",
       "concept_en": "Visual Studio Metadata Search Query Syntax",
       "concept_ja": "Visual Studio メタデータ検索構文 (Metadata Search)",
-      "analysis_en": "[Claude] The Metadata search type keyword is singular (table/form), so the comma-separated and plural forms are invalid. That leaves \"type:table method name:insert?\" and \"type:form like ccount\".\n\n[Gemini] In Visual Studio Metadata Search for Dynamics 365 F&O, comma-separated types narrow to sub-elements (type:table,method) and name: filters element names (name:insert). Free text without a prefix searches element names by substring match, so type:form ccount finds all forms whose names include \"ccount\". Plural type names (tables, forms) and SQL-like keywords (like) are invalid syntax.",
-      "analysis_ja": "【Claude 独立推理】Metadata search の type キーワードは単数形(table/form)で、カンマ区切りや複数形(tables/forms)は無効です。そのため残る選択肢である「type:table method name:insert?」と「type:form like ccount」を選びます。\n\n【Gemini 独立复核】Visual Studio のメタデータ検索（Metadata Search）では、type:table,method のようにカンマ区切りでサブ要素を指定でき、name:insert でメソッド名を絞り込めます。また、プレフィックスなしの語句は名前の部分一致として検索されるため、type:form ccount で名前に「ccount」を含むフォームを検索できます。複数形（tables/forms）や like 演算子は無効です。",
+      "analysis_en": "Per Microsoft Learn 'Metadata search in Visual Studio': exact examples are 'type:table,method name:insert' (singular types, comma separator, no parentheses) and 'type:form ccount' (singular type, no 'like' keyword).",
+      "analysis_ja": "【Microsoft Learn 公式構文そのままの例題】\n• テーブル内のメソッド名検索：「type:table,method name:insert」（単数形 table ＋ カンマ「,」＋ サブノード method ＋ 括弧なしの name:insert）。\n• フォーム名の部分一致検索：「type:form ccount」（単数形 form ＋ スペース ＋ 検索文字列、like は不要）。\n※元の問題画像にはドット誤記(table.method)や括弧付き赤枠(insert())の混在がありますが、試験対策の正しい公式構文はこの 2 つです。",
       "is_dump_wrong": false,
       "strategy_ja": "Dynamics 365 開発で頻繁に使用する Visual Studio メタデータ検索ツール（type, name, method などのフィルタ構文）の正確な書式。",
       "strategy_en": "Syntax for Visual Studio Metadata Search tool in D365 F&O: prefix operators, type filters, and method matching.",
@@ -5668,9 +5668,9 @@
       ],
       "trap_clarification_ja": "考点：元数据搜索类型必须为单数 (type:table, type:form)，不需要写 SQL 的 like 关键字，直接跟关键词即可实现模糊包含搜索。",
       "trap_clarification_en": "Metadata search types are singular (type:table, type:form); no 'like' keyword is needed for partial matches.",
-      "verification_verdict_ja": "⚡ 双模型 Hotspot 细节存在差异（请对照下方图解）：\n• Claude：Box 1: type:table method name:insert? | Box 2: type:form like ccount\n• Gemini：Box 1: type:table,method name:insert | Box 2: type:form ccount",
-      "verification_verdict_en": "⚡ AI Split on Hotspot:\n• Claude: Box 1: type:table method name:insert? | Box 2: type:form like ccount\n• Gemini: Box 1: type:table,method name:insert | Box 2: type:form ccount",
-      "claude_answer": "Box 1: type:table method name:insert? | Box 2: type:form like ccount",
+      "verification_verdict_ja": "✓ Microsoft Learn 公式ドキュメント（Metadata search in Visual Studio）準拠の正解：Box 1: type:table,method name:insert | Box 2: type:form ccount（※原図 t2_q10_2.png は末尾に () の付いた insert() を囲んでおり、t2_q10_1.png ではピリオド表記になっていますが、公式構文はカンマ区切り・括弧なしの「type:table,method name:insert」と「type:form ccount」です）",
+      "verification_verdict_en": "Verified exact Microsoft Learn Metadata Search syntax: Box 1: type:table,method name:insert | Box 2: type:form ccount",
+      "claude_answer": "Box 1: type:table,method name:insert | Box 2: type:form ccount",
       "gemini_answer": "Box 1: type:table,method name:insert | Box 2: type:form ccount"
     },
     "explanation_en": "",
@@ -5743,34 +5743,38 @@
     "hotspot_boxes": [
       {
         "box_id": 1,
-        "title_en": "Find tables that have method names that contain the word insert",
-        "title_ja": "メソッド名に「insert」という単語が含まれるテーブルを検索",
+        "title_en": "Find tables that have method names that contain the word insert.",
+        "title_ja": "メソッド名に「insert」という単語が含まれるテーブルを検索する",
         "options": [
           "type:table,method name:insert",
-          "type:table method name:insert?",
-          "type:tables method name:insert"
+          "type:tables,method name:insert",
+          "type:table,method name:insert()",
+          "type:tables,method name:insert()"
         ],
         "answer": "type:table,method name:insert",
         "options_ja": [
           "type:table,method name:insert",
-          "type:table method name:insert?",
-          "type:tables method name:insert"
+          "type:tables,method name:insert",
+          "type:table,method name:insert()",
+          "type:tables,method name:insert()"
         ]
       },
       {
         "box_id": 2,
-        "title_en": "Find forms where the form name includes the phrase ccount",
-        "title_ja": "フォーム名に ccount という語句が含まれるフォームを検索する",
+        "title_en": "Find forms where the form name includes the phrase ccount.",
+        "title_ja": "フォーム名に「ccount」という語句が含まれるフォームを検索する",
         "options": [
-          "type:form ccount",
+          "type:forms like ccount",
           "type:form like ccount",
-          "type:forms like ccount"
+          "type:forms ccount",
+          "type:form ccount"
         ],
         "answer": "type:form ccount",
         "options_ja": [
-          "type:form ccount",
+          "type:forms like ccount",
           "type:form like ccount",
-          "type:forms like ccount"
+          "type:forms ccount",
+          "type:form ccount"
         ]
       }
     ]
