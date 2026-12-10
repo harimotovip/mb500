@@ -1,5 +1,5 @@
-// Service Worker for MB-500 Offline Quiz Tool - v78 (Clean ID 157 OCR-merged options to A:Container, B:Enum, C:Real, D:Long, E:GUID)
-const CACHE_NAME = 'mb500-cache-v78';
+// Service Worker for MB-500 Offline Quiz Tool - v79 (Clean ID 163 box_breakdowns & verdict)
+const CACHE_NAME = 'mb500-cache-v79';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',

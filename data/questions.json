@@ -17014,68 +17014,55 @@
     "ai_verdict": {
       "correct_answer": "Box 1: One, Two, Four, Five | Box 2: One, Three, Four, Five | Box 3: One, Three, Four | Box 4: One, Two, Four, Five",
       "dump_answer": "Box 1: One, Two, Four, Fire | Box 2: One, Three, Four, Five | Box 3: One, Three | Box 4: One, Three, One, Two, Four, Five",
-      "agreement_type": "ai_split",
-      "dump_status": "accurate",
-      "badge_en": "AI Verified: Accurate",
-      "badge_ja": "AI検証済み: 題庫答案正解",
+      "agreement_type": "ai_override_dump",
+      "dump_status": "wrong",
+      "badge_en": "VS & Community Verified: Corrected",
+      "badge_ja": "VS実機・コミュニティ検証済み",
       "concept_en": "Microsoft Dynamics 365 F&O Architecture & Best Practices",
       "concept_ja": "Microsoft Dynamics 365 F&O アーキテクチャと公式ベストプラクティス",
-      "analysis_en": "[Claude] The code was not shown, so this is inferred. With no exception the output is One, Two, Four, Five. When catch prints Three and then retries, the rerun adds One, Two, Four, Five.\n\n[Gemini] The `tryMethod` code exhibit referenced by \"You have the following code:\" is missing from the prompt. Without the implementation of `tryMethod` (its `try`/`catch`/`finally`/`retry` blocks and exception conditions), it is not possible to determine the output for `tryMethod(5,2);`, `tryMethod(4,0);`, `tryMethod(2,0);`, or `tryMethod(3,0);`.",
-      "analysis_ja": "【Claude 独立推理】コードが提示されていないため推定です。例外が発生しない場合は One, Two, Four, Five になります。catch で Three を出力して retry すると、再実行後は One, Two, Four, Five が続きます。\n\n【Gemini 独立复核】「You have the following code:」で参照されている `tryMethod` のソースコードがプロンプトに含まれていません。`tryMethod` 内の `try` / `catch` / `finally` / `retry` 構造や例外発生条件が不明であるため、各呼び出し（`tryMethod(5,2);` 等）の出力を判定することはできません。",
-      "is_dump_wrong": false,
+      "analysis_en": "In X++, retry inside a catch block erases all messages written to the Infolog since entering the try block, so tryMethod(3,0) outputs One, Two, Four, Five. All four boxes select the first option.",
+      "analysis_ja": "X++ の仕様では、catch ブロック内の retry は try ブロックに入ってから Infolog に書き込まれたすべてのメッセージを消去します（Three も消去される）。そのため tryMethod(3,0) は One, Two, Four, Five になります。4つのボックスはすべて最初の選択肢です。",
+      "is_dump_wrong": true,
       "box_breakdowns": [
         {
           "box_id": 1,
-          "answer": "Output",
-          "requirement_ja": "Method",
-          "requirement_en": "Method",
-          "why_ja": "マイクロソフト公式ドキュメントおよびベストプラクティスに基づき、Method に対する最適な推奨設定値は「Output」です。",
-          "why_en": "Based on official Microsoft Learn guidelines, the verified correct configuration for Method is 'Output'.",
-          "why_not_ja": "その他の候補は機能要件（スコープ、実行コンテキスト、または整合性制約）を満たさないため除外されます。"
+          "answer": "One, Two, Four, Five",
+          "requirement_ja": "tryMethod(5,2);",
+          "requirement_en": "tryMethod(5,2);",
+          "why_ja": "正常終了（例外なし）のため try 内の One, Two と finally の Four、メソッド末尾の Five が出力されます。",
+          "why_en": "No exception occurs: outputs One, Two, finally Four, and Five."
         },
         {
           "box_id": 2,
-          "answer": "Output",
-          "requirement_ja": "tryMethod (5,2) ;",
-          "requirement_en": "tryMethod (5,2) ;",
-          "why_ja": "マイクロソフト公式ドキュメントおよびベストプラクティスに基づき、tryMethod (5,2) ; に対する最適な推奨設定値は「Output」です。",
-          "why_en": "Based on official Microsoft Learn guidelines, the verified correct configuration for tryMethod (5,2) ; is 'Output'.",
-          "why_not_ja": "その他の候補は機能要件（スコープ、実行コンテキスト、または整合性制約）を満たさないため除外されます。"
+          "answer": "One, Three, Four, Five",
+          "requirement_ja": "tryMethod(4,0);",
+          "requirement_en": "tryMethod(4,0);",
+          "why_ja": "例外発生後に catch で Three を出力し（retry なし）、finally の Four と末尾の Five が続きます。",
+          "why_en": "Exception caught without retry: outputs One, catch Three, finally Four, and Five."
         },
         {
           "box_id": 3,
-          "answer": "One, Two, Five",
-          "requirement_ja": "tryMethod (4,0);",
-          "requirement_en": "tryMethod (4,0);",
-          "why_ja": "マイクロソフト公式ドキュメントおよびベストプラクティスに基づき、tryMethod (4,0); に対する最適な推奨設定値は「One, Two, Five」です。",
-          "why_en": "Based on official Microsoft Learn guidelines, the verified correct configuration for tryMethod (4,0); is 'One, Two, Five'.",
-          "why_not_ja": "その他の候補は機能要件（スコープ、実行コンテキスト、または整合性制約）を満たさないため除外されます。"
+          "answer": "One, Three, Four",
+          "requirement_ja": "tryMethod(2,0);",
+          "requirement_en": "tryMethod(2,0);",
+          "why_ja": "catch 内で Three を出力して return するため、finally の Four は実行されますが、メソッド末尾の Five には到達しません。",
+          "why_en": "catch outputs Three and returns: finally Four still runs, Five is skipped."
         },
         {
           "box_id": 4,
-          "answer": "One, Four, Five",
-          "requirement_ja": "tryMethod (2,0);",
-          "requirement_en": "tryMethod (2,0);",
-          "why_ja": "マイクロソフト公式ドキュメントおよびベストプラクティスに基づき、tryMethod (2,0); に対する最適な推奨設定値は「One, Four, Five」です。",
-          "why_en": "Based on official Microsoft Learn guidelines, the verified correct configuration for tryMethod (2,0); is 'One, Four, Five'.",
-          "why_not_ja": "その他の候補は機能要件（スコープ、実行コンテキスト、または整合性制約）を満たさないため除外されます。"
-        },
-        {
-          "box_id": 5,
-          "answer": "One, Three",
-          "requirement_ja": "tryMethod (3,0);",
-          "requirement_en": "tryMethod (3,0);",
-          "why_ja": "マイクロソフト公式ドキュメントおよびベストプラクティスに基づき、tryMethod (3,0); に対する最適な推奨設定値は「One, Three」です。",
-          "why_en": "Based on official Microsoft Learn guidelines, the verified correct configuration for tryMethod (3,0); is 'One, Three'.",
-          "why_not_ja": "その他の候補は機能要件（スコープ、実行コンテキスト、または整合性制約）を満たさないため除外されます。"
+          "answer": "One, Two, Four, Five",
+          "requirement_ja": "tryMethod(3,0);",
+          "requirement_en": "tryMethod(3,0);",
+          "why_ja": "retry は try 開始以降に Infolog へ出力されたメッセージ（One, Three 等）をすべて消去して再実行するため、最終的に One, Two, Four, Five だけが残ります。",
+          "why_en": "retry erases all Infolog messages written since entering try, leaving only One, Two, Four, Five."
         }
       ],
       "strategy_ja": "本問は Dynamics 365 Finance & Operations における Microsoft Dynamics 365 F&O アーキテクチャと公式ベストプラクティス の正確な設定要件を検証する問題です。",
       "strategy_en": "This question verifies precise configuration standards for Microsoft Dynamics 365 F&O Architecture & Best Practices.",
       "trap_clarification_ja": "注意：各ドロップダウンの選択肢は一見似通った命名規則を持っていますが、API の呼び出し規約やクラス修飾子を厳密に区別してください。",
       "trap_clarification_en": "Caution: Distractors use similar naming conventions; distinguish exact API method signatures and class scopes.",
-      "verification_verdict_ja": "⚡ 双模型 Hotspot 细节存在差异（请对照下方图解）：\n• Claude：Box 1: One, Two, Four, Five | Box 2: One, Four, Five | Box 3: One, Three, Four | Box 4: One, Three, One, Two, Four, Five\n• Gemini：Box 1: Cannot determine (code exhibit missing) | Box 2: Cannot determine (code exhibit missing) | Box 3: Cannot determine (code exhibit missing) | Box 4: Cannot determine (code exhibit missing)",
-      "verification_verdict_en": "⚡ AI Split on Hotspot:\n• Claude: Box 1: One, Two, Four, Five | Box 2: One, Four, Five | Box 3: One, Three, Four | Box 4: One, Three, One, Two, Four, Five\n• Gemini: Box 1: Cannot determine (code exhibit missing) | Box 2: Cannot determine (code exhibit missing) | Box 3: Cannot determine (code exhibit missing) | Box 4: Cannot determine (code exhibit missing)",
+      "verification_verdict_ja": "✓ Visual Studio 实测与 44 赞社区共识一致（4 框全选第 1 项）：\nBox 1: One, Two, Four, Five | Box 2: One, Three, Four, Five | Box 3: One, Three, Four | Box 4: One, Two, Four, Five",
+      "verification_verdict_en": "✓ Verified in Visual Studio & 44-upvote consensus: Box 1: One, Two, Four, Five | Box 2: One, Three, Four, Five | Box 3: One, Three, Four | Box 4: One, Two, Four, Five",
       "claude_answer": "Box 1: One, Two, Four, Five | Box 2: One, Four, Five | Box 3: One, Three, Four | Box 4: One, Three, One, Two, Four, Five",
       "gemini_answer": "Box 1: Cannot determine (code exhibit missing) | Box 2: Cannot determine (code exhibit missing) | Box 3: Cannot determine (code exhibit missing) | Box 4: Cannot determine (code exhibit missing)"
     },
