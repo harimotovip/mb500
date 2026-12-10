@@ -1,5 +1,5 @@
-// Service Worker for MB-500 Offline Quiz Tool - v68 (Support all 4 question types & grading in Exam Mode)
-const CACHE_NAME = 'mb500-cache-v68';
+// Service Worker for MB-500 Offline Quiz Tool - v69 (Fix ID 21 -> Localized financial report)
+const CACHE_NAME = 'mb500-cache-v69';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
