@@ -654,7 +654,7 @@ class MB500App {
   }
 
   handleHotspotDropdownChange(boxId, val) {
-    if (this.answeredState) return;
+    if (this.currentMode !== 'exam' && this.answeredState) return;
     this.userHotspotAnswers[boxId] = val;
     if (window.appInteractions) {
       window.appInteractions.setHotspotSelection(boxId, val);
@@ -662,6 +662,16 @@ class MB500App {
     const selectEl = document.getElementById(`hotspot-select-${boxId}`);
     if (selectEl) {
       selectEl.classList.toggle('has-value', !!val);
+    }
+    if (this.currentMode === 'exam' && window.appExam && window.appExam.isActive) {
+      const selSummary = Object.entries(this.userHotspotAnswers)
+        .filter(([, v]) => !!v)
+        .map(([k, v]) => `Box ${k}: ${v}`)
+        .join(' | ');
+      window.appExam.recordAnswer(window.appExam.currentIndex, {
+        hotspot: { ...this.userHotspotAnswers },
+        selected: selSummary
+      });
     }
   }
 
@@ -1537,6 +1547,41 @@ class MB500App {
     const q = exam.questions[exam.currentIndex];
     const container = document.getElementById('exam-container');
 
+    const questionBodyHtml = q.case_summary
+      ? this.renderCaseStudyQuestionHtml(q)
+      : (this.language === 'en'
+          ? this.escapeHtml(q.question_en)
+          : (this.language === 'ja'
+              ? this.escapeHtml(q.question_ja || q.question_en)
+              : `<div class="bilingual-block"><div class="bilingual-ja">${this.escapeHtml(q.question_ja || q.question_en)}</div><div class="bilingual-en">${this.escapeHtml(q.question_en)}</div></div>`));
+
+    const hasExhibitInImg = (q.answer_images && q.answer_images.length >= 2) ||
+      /following\s+(code|table|exhibit|x\+\+|output|xml|json)/i.test(q.question_en || '');
+    let examImagesHtml = '';
+    if (q.question_images && q.question_images.length > 0 && !(q.type === 'hotspot' && q.hotspot_boxes && q.hotspot_boxes.length > 0 && !hasExhibitInImg)) {
+      examImagesHtml = q.question_images.map(img => `<img src="./${img}" class="exam-img" onclick="window.mbApp.openLightbox('./${img}')" />`).join('');
+    }
+
+    let examInteractiveHtml = '';
+    if (q.type === 'drag_drop') {
+      examInteractiveHtml = `<div class="interactive-area" id="exam-interactive-container">${this.renderDragDropHtml(q)}</div>`;
+    } else if (q.type === 'hotspot' && q.hotspot_boxes && q.hotspot_boxes.length > 0) {
+      this.userHotspotAnswers = { ...(exam.userAnswers[exam.currentIndex]?.hotspot || {}) };
+      examInteractiveHtml = `<div class="interactive-area" id="exam-interactive-container">${this.renderHotspotHtml(q)}</div>`;
+    } else {
+      examInteractiveHtml = `
+        <div class="exam-options">
+          ${(q.options || []).map(opt => `
+            <div class="option-card ${(exam.userAnswers[exam.currentIndex]?.selected || '').includes(opt.key) ? 'selected' : ''}" 
+                 onclick="window.mbApp.selectExamOption('${opt.key}', ${q.type === 'multi_choice'})">
+              <div class="option-indicator">${opt.key}</div>
+              <div class="option-content">${this.language === 'en' ? this.escapeHtml(opt.text_en) : this.escapeHtml(opt.text_ja || opt.text_en)}</div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
     container.innerHTML = `
       <div class="exam-active-layout">
         <div class="exam-top-bar">
@@ -1544,7 +1589,7 @@ class MB500App {
             <span>第 <strong>${exam.currentIndex + 1}</strong> / ${exam.questions.length} 题</span>
             <span class="badge badge-blue">Topic ${q.topic}</span>
           </div>
-          <div class="exam-timer" id="exam-timer">⏱️ 02:00:00</div>
+          <div class="exam-timer" id="exam-timer">⏱️ ${exam.formatTime(exam.timeRemaining)}</div>
           <div class="exam-top-actions">
             <button class="btn btn-sm btn-outline-warning" onclick="window.mbApp.toggleExamFlag()">
               ${exam.flagged.has(exam.currentIndex) ? '🚩 已标记' : '⚐ 标记本题'}
@@ -1557,19 +1602,11 @@ class MB500App {
 
         <div class="exam-card">
           <div class="question-body">
-            <div class="question-text">${this.formatCodeSnippets(this.language === 'en' ? q.question_en : q.question_ja)}</div>
-            ${q.question_images.map(img => `<img src="./${img}" class="exam-img" onclick="window.mbApp.openLightbox('./${img}')" />`).join('')}
+            <div class="question-text">${this.formatCodeSnippets(questionBodyHtml)}</div>
+            ${examImagesHtml}
           </div>
 
-          <div class="exam-options">
-            ${q.options.map(opt => `
-              <div class="option-card ${(exam.userAnswers[exam.currentIndex]?.selected || '').includes(opt.key) ? 'selected' : ''}" 
-                   onclick="window.mbApp.selectExamOption('${opt.key}', ${q.type === 'multi_choice'})">
-                <div class="option-indicator">${opt.key}</div>
-                <div class="option-content">${this.language === 'en' ? opt.text_en : opt.text_ja}</div>
-              </div>
-            `).join('')}
-          </div>
+          ${examInteractiveHtml}
         </div>
 
         <div class="exam-nav-bar">
@@ -1581,7 +1618,7 @@ class MB500App {
         <div class="palette-drawer" id="palette-drawer" style="display:none;">
           <div class="palette-grid">
             ${exam.questions.map((_, i) => {
-      const isAnswered = !!exam.userAnswers[i];
+      const isAnswered = !!(exam.userAnswers[i] && exam.userAnswers[i].selected);
       const isFlag = exam.flagged.has(i);
       const isCurrent = (i === exam.currentIndex);
       return `
@@ -1595,6 +1632,21 @@ class MB500App {
         </div>
       </div>
     `;
+
+    if (q.type === 'drag_drop') {
+      const containerEl = document.getElementById('exam-interactive-container');
+      const savedPlacements = exam.userAnswers[exam.currentIndex]?.placements || {};
+      window.appInteractions.setupDragAndDrop(containerEl, q, (placements) => {
+        const keys = Object.keys(placements).sort((a, b) => Number(a) - Number(b));
+        const sel = keys.map(k => `${parseInt(k) + 1}: ${placements[k].text}`).join(', ');
+        exam.recordAnswer(exam.currentIndex, { placements: { ...placements }, selected: sel });
+      });
+      Object.entries(savedPlacements).forEach(([slotIdx, item]) => {
+        if (item && item.id) {
+          window.appInteractions.placeItemInSlot(item.id, slotIdx, containerEl, null);
+        }
+      });
+    }
   }
 
   selectExamOption(key, isMulti) {
@@ -1645,7 +1697,8 @@ class MB500App {
   }
 
   confirmSubmitExam() {
-    const unanswered = window.appExam.questions.length - Object.keys(window.appExam.userAnswers).length;
+    const answeredCount = Object.values(window.appExam.userAnswers).filter(a => a && a.selected).length;
+    const unanswered = window.appExam.questions.length - answeredCount;
     let msg = '确定要提交试卷吗？';
     if (unanswered > 0) {
       msg = `您还有 ${unanswered} 道题未作答，确定要现在交卷吗？`;

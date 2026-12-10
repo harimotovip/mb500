@@ -1,5 +1,5 @@
-// Service Worker for MB-500 Offline Quiz Tool - v67 (Add recite/auto-reveal mode for rapid review)
-const CACHE_NAME = 'mb500-cache-v67';
+// Service Worker for MB-500 Offline Quiz Tool - v68 (Support all 4 question types & grading in Exam Mode)
+const CACHE_NAME = 'mb500-cache-v68';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',

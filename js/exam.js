@@ -139,14 +139,44 @@ class ExamEngine {
       let isCorrect = false;
 
       if (q.type === 'single_choice' || q.type === 'exhibit_choice') {
-        isCorrect = (userAns.selected.toUpperCase() === targetAns);
+        isCorrect = ((userAns.selected || '').toUpperCase() === targetAns);
       } else if (q.type === 'multi_choice') {
         const u = (userAns.selected || '').split('').sort().join('').toUpperCase();
         const t = targetAns.split('').sort().join('').toUpperCase();
         isCorrect = (u === t);
-      } else {
-        // Hotspot / Drag & Drop
-        isCorrect = userAns.selected ? true : false;
+      } else if (q.type === 'hotspot') {
+        if (q.hotspot_boxes && q.hotspot_boxes.length > 0 && userAns.hotspot) {
+          let correctBoxes = 0;
+          q.hotspot_boxes.forEach(box => {
+            const userVal = (userAns.hotspot[box.box_id] || '').trim();
+            const ansIdx = (box.options || []).findIndex(o => o.trim().toLowerCase() === box.answer.trim().toLowerCase());
+            const ansJa = (ansIdx >= 0 && box.options_ja && box.options_ja[ansIdx]) ? box.options_ja[ansIdx].trim() : '';
+            if (userVal && (
+              userVal.toLowerCase() === box.answer.trim().toLowerCase() ||
+              (ansJa && userVal.toLowerCase() === ansJa.toLowerCase())
+            )) {
+              correctBoxes += 1;
+            }
+          });
+          isCorrect = (correctBoxes === q.hotspot_boxes.length);
+        } else {
+          isCorrect = false;
+        }
+      } else if (q.type === 'drag_drop') {
+        const expected = (window.mbApp && window.mbApp.extractStepsEn) ? window.mbApp.extractStepsEn(q) : [];
+        const norm = s => (window.mbApp && window.mbApp.normalizeDragText)
+          ? window.mbApp.normalizeDragText(s)
+          : (s || '').toLowerCase().replace(/\.$/, '').trim();
+        const placements = userAns.placements || {};
+        let correctSlots = 0;
+        for (let i = 0; i < expected.length; i++) {
+          const placed = placements[i];
+          const userEn = placed ? (placed.enText || placed.text) : '';
+          if (expected[i] && norm(userEn) === norm(expected[i])) {
+            correctSlots += 1;
+          }
+        }
+        isCorrect = (expected.length > 0 && correctSlots === expected.length);
       }
 
       if (isCorrect) correctCount += 1;
