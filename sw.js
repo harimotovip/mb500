@@ -1,5 +1,5 @@
-// Service Worker for MB-500 Offline Quiz Tool - v69 (Fix ID 21 -> Localized financial report)
-const CACHE_NAME = 'mb500-cache-v69';
+// Service Worker for MB-500 Offline Quiz Tool - v70 (Fix drag_drop AI answers for ID 36,37,55,226,241,263,280,335,337)
+const CACHE_NAME = 'mb500-cache-v70';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
