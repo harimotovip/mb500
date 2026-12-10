@@ -1,5 +1,5 @@
-// Service Worker for MB-500 Offline Quiz Tool - v73 (Fix ID 50 hotspot options & exact MS Learn answer)
-const CACHE_NAME = 'mb500-cache-v73';
+// Service Worker for MB-500 Offline Quiz Tool - v74 (Clean contradictory explanation text on ID 55 and 6 drag_drops)
+const CACHE_NAME = 'mb500-cache-v74';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
