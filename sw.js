@@ -1,5 +1,5 @@
-// Service Worker for MB-500 Offline Quiz Tool - v70 (Fix drag_drop AI answers for ID 36,37,55,226,241,263,280,335,337)
-const CACHE_NAME = 'mb500-cache-v70';
+// Service Worker for MB-500 Offline Quiz Tool - v71 (Fix ID 39 -> Cloud, On-premises, On-premises)
+const CACHE_NAME = 'mb500-cache-v71';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
