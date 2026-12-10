@@ -25180,11 +25180,11 @@
         },
         {
           "box_id": 5,
-          "answer": "DataMemberAttribute",
+          "answer": "SRSReportParameterAttribute",
           "requirement_ja": "Which attribute should you use to define the contract class for a provider class?",
           "requirement_en": "Which attribute should you use to define the contract class for a provider class?",
-          "why_ja": "マイクロソフト公式ドキュメントおよびベストプラクティスに基づき、Which attribute should you use to define the contract class for a provider class? に対する最適な推奨設定値は「DataMemberAttribute」です。",
-          "why_en": "Based on official Microsoft Learn guidelines, the verified correct configuration for Which attribute should you use to define the contract class for a provider class? is 'DataMemberAttribute'.",
+          "why_ja": "RDP クラスにコントラクトクラスを関連付ける属性は SRSReportParameterAttribute です。",
+          "why_en": "SRSReportParameterAttribute defines the contract class for an RDP provider class.",
           "why_not_ja": "その他の候補は機能要件（スコープ、実行コンテキスト、または整合性制約）を満たさないため除外されます。"
         }
       ],
@@ -35690,39 +35690,35 @@
       "box_breakdowns": [
         {
           "box_id": 1,
-          "answer": "Composite query",
+          "answer": "Simple query",
           "requirement_ja": "Restrict CustGroup to a value of 12.",
           "requirement_en": "Restrict CustGroup to a value of 12.",
-          "why_ja": "マイクロソフト公式ドキュメントおよびベストプラクティスに基づき、Restrict CustGroup to a value of 12. に対する最適な推奨設定値は「Composite query」です。",
-          "why_en": "Based on official Microsoft Learn guidelines, the verified correct configuration for Restrict CustGroup to a value of 12. is 'Composite query'.",
-          "why_not_ja": "その他の候補は機能要件（スコープ、実行コンテキスト、または整合性制約）を満たさないため除外されます。"
+          "why_ja": "CustGroup を単一値 12 に絞り込むだけなので、Simple query を使用します。",
+          "why_en": "Restricting CustGroup to a single value (12) only requires a Simple query."
         },
         {
           "box_id": 2,
-          "answer": "Constraint table",
+          "answer": "Context string",
           "requirement_ja": "Evaluate whether a policy should be applied.",
           "requirement_en": "Evaluate whether a policy should be applied.",
-          "why_ja": "マイクロソフト公式ドキュメントおよびベストプラクティスに基づき、Evaluate whether a policy should be applied. に対する最適な推奨設定値は「Constraint table」です。",
-          "why_en": "Based on official Microsoft Learn guidelines, the verified correct configuration for Evaluate whether a policy should be applied. is 'Constraint table'.",
-          "why_not_ja": "その他の候補は機能要件（スコープ、実行コンテキスト、または整合性制約）を満たさないため除外されます。"
+          "why_ja": "ポリシーを適用するかどうかを評価するには Context string を使用します。",
+          "why_en": "Context string is used to evaluate whether an XDS policy should be applied."
         },
         {
           "box_id": 3,
           "answer": "Constraint table",
           "requirement_ja": "Set a policy to secure a primary table.",
           "requirement_en": "Set a policy to secure a primary table.",
-          "why_ja": "マイクロソフト公式ドキュメントおよびベストプラクティスに基づき、Set a policy to secure a primary table. に対する最適な推奨設定値は「Constraint table」です。",
-          "why_en": "Based on official Microsoft Learn guidelines, the verified correct configuration for Set a policy to secure a primary table. is 'Constraint table'.",
-          "why_not_ja": "その他の候補は機能要件（スコープ、実行コンテキスト、または整合性制約）を満たさないため除外されます。"
+          "why_ja": "保護対象となるテーブルを指定するには Constraint table を設定します。",
+          "why_en": "Constraint table secures the primary/constrained table under the XDS policy."
         },
         {
           "box_id": 4,
           "answer": "RoleName",
           "requirement_ja": "Set a policy for a specific user role.",
           "requirement_en": "Set a policy for a specific user role.",
-          "why_ja": "マイクロソフト公式ドキュメントおよびベストプラクティスに基づき、Set a policy for a specific user role. に対する最適な推奨設定値は「RoleName」です。",
-          "why_en": "Based on official Microsoft Learn guidelines, the verified correct configuration for Set a policy for a specific user role. is 'RoleName'.",
-          "why_not_ja": "その他の候補は機能要件（スコープ、実行コンテキスト、または整合性制約）を満たさないため除外されます。"
+          "why_ja": "特定のセキュリティロールにポリシーを適用するには ContextType に RoleName を設定します。",
+          "why_en": "RoleName applies the XDS policy to a specific security role."
         }
       ],
       "strategy_ja": "本問は Dynamics 365 Finance & Operations における Microsoft Dynamics 365 F&O アーキテクチャと公式ベストプラクティス の正確な設定要件を検証する問題です。",

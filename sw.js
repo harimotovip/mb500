@@ -1,5 +1,5 @@
-// Service Worker for MB-500 Offline Quiz Tool - v79 (Clean ID 163 box_breakdowns & verdict)
-const CACHE_NAME = 'mb500-cache-v79';
+// Service Worker for MB-500 Offline Quiz Tool - v80 (Sync box_breakdowns on ID 349 & ID 245)
+const CACHE_NAME = 'mb500-cache-v80';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
