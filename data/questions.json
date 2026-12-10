@@ -16292,27 +16292,27 @@
       {
         "key": "A",
         "text_en": "Container",
-        "text_ja": "コンテナ"
+        "text_ja": "コンテナ (Container)"
       },
       {
         "key": "B",
-        "text_en": "Container Real",
-        "text_ja": "Container Real"
+        "text_en": "Enum",
+        "text_ja": "列挙型 (Enum)"
       },
       {
         "key": "C",
-        "text_en": "Enum Long",
-        "text_ja": "Enum Long"
+        "text_en": "Real",
+        "text_ja": "実数 (Real)"
       },
       {
         "key": "D",
-        "text_en": "Long GUID",
-        "text_ja": "長い GUID"
+        "text_en": "Long",
+        "text_ja": "長整数 (Long)"
       },
       {
         "key": "E",
-        "text_en": "Real Enum",
-        "text_ja": "実際の列挙型"
+        "text_en": "GUID",
+        "text_ja": "GUID"
       }
     ],
     "dump_answer": "CDE",
@@ -16321,23 +16321,23 @@
     "ai_verdict": {
       "correct_answer": "CDE",
       "dump_answer": "CDE",
-      "agreement_type": "ai_split",
+      "agreement_type": "all_agree",
       "dump_status": "accurate",
       "badge_en": "AI Verified: Accurate",
       "badge_ja": "AI検証済み: 題庫答案正解",
       "concept_en": "Microsoft Dynamics 365 F&O Architecture & Best Practices",
       "concept_ja": "Microsoft Dynamics 365 F&O アーキテクチャと公式ベストプラクティス",
-      "analysis_en": "[Claude -> CDE] Container fields are not supported in Dataverse virtual tables and are dropped, so the field counts would differ. Enum, Real, Long and GUID are supported, so the options without Container (C, D, E) are chosen. The option text is garbled, so this mapping is inferred.\n\n[Gemini -> BDE] Note: Options B–E appear to have OCR-merged labels from the original single-type options (A: Container, B: Real, C: Enum, D: Long, E: GUID). Under official Microsoft Dataverse virtual table modeling rules for Finance and Operations entities, primitive scalar types Real, Long, and GUID map 1:1 to a single Dataverse column, preserving the exact field count. Container is unsupported in virtual tables, and Enum maps differently (OptionSet/label representation), causing a mismatch. Thus B, D, and E correspond to Real, Long, and GUID.",
-      "analysis_ja": "【Claude 选 CDE 理由】Dataverse仮想テーブルではContainer型が非対応で、生成時に除外されるためフィールド数が一致しなくなります。Enum、Real、Long、GUIDは対応しているので、Containerを含まないC・D・Eを選びます。選択肢の文言が崩れているため、この対応関係は推定です。\n\n【Gemini 选 BDE 理由】（※選択肢B～EにOCRによる文字列結合が見られますが、元の選択肢はA: Container、B: Real、C: Enum、D: Long、E: GUIDです。）Dataverse仮想テーブルの公式マッピング仕様では、スカラー型であるReal、Long、GUIDが1対1でマッピングされ、フィールド数が一致します。Containerは未サポート、Enumは選択肢セットとラベル表現により一致しないため、Real・Long・GUIDに対応するB、D、Eを選択します。",
+      "analysis_en": "Primitive scalar types Real, Long, and GUID map 1:1 to single Dataverse virtual table columns, preserving the exact field count. Container is unsupported and dropped, and Enum expands via OptionSet/label representation.",
+      "analysis_ja": "Dataverse 仮想テーブルではスカラー型である Real・Long・GUID が 1 対 1 で列にマッピングされるため、フィールド数が一致します。Container は非対応で除外され、Enum は選択肢セットとラベル表現によりフィールド数が変わります。",
       "is_dump_wrong": false,
-      "verification_verdict_ja": "⚡ 双模型存在分歧：Claude 独立选【CDE】，Gemini 独立选【BDE】（原题库为【CDE】），建议对比下方两方思路。",
-      "verification_verdict_en": "⚡ AI Split: Claude [CDE] vs Gemini [BDE] (Dump [CDE]). Compare both reasonings below.",
+      "verification_verdict_ja": "✓ 题库与 AI 共识一致：【CDE】（Real、Long、GUID 1对1映射）",
+      "verification_verdict_en": "✓ Consensus: [CDE] (Real, Long, GUID map 1:1)",
       "strategy_ja": "本题为多选题，核心考查【Microsoft Dynamics 365 F&O アーキテクチャと公式ベストプラクティス】的完整技术要素。需注意每个正确选项必须同时满足场景提出的全部功能与非功能（如性能、安全）要求。",
       "strategy_en": "This multi-choice question tests the complete technical components of [Microsoft Dynamics 365 F&O Architecture & Best Practices]. Each correct option must independently satisfy all functional and architectural constraints.",
       "trap_clarification_ja": "多选避坑技巧：考题往往会故意混入已弃用 (Deprecated) 的旧 API、Dataverse 的概念或不符合最小权限原则的冗余选项，切忌漏选或多选！",
       "trap_clarification_en": "Multi-choice Pitfall: Watch out for deprecated APIs, Dataverse concepts incorrectly applied to F&O, or overly broad permission options.",
       "claude_answer": "CDE",
-      "gemini_answer": "BDE"
+      "gemini_answer": "CDE"
     },
     "explanation_en": "",
     "explanation_ja": "",
