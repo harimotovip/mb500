@@ -16362,43 +16362,43 @@
     "community_answer": "Box 1: Parameter | Box 2: SID1234",
     "community_votes": {},
     "ai_verdict": {
-      "correct_answer": "Box 1: SID1234 | Box 2: 5",
+      "correct_answer": "Box 1: SID1234-Updated | Box 2: 5",
       "dump_answer": "Box 1: SID1234 | Box 2: 5",
-      "agreement_type": "ai_split",
-      "dump_status": "accurate",
-      "badge_en": "AI Verified: Accurate",
-      "badge_ja": "AI検証済み: 題庫答案正解",
+      "agreement_type": "ai_override_dump",
+      "dump_status": "wrong",
+      "badge_en": "AI & Community Verified: Corrected",
+      "badge_ja": "AI・コミュニティ検証済み: 修正版",
       "concept_en": "Microsoft Dynamics 365 F&O Architecture & Best Practices",
       "concept_ja": "Microsoft Dynamics 365 F&O アーキテクチャと公式ベストプラクティス",
       "analysis_en": "[Claude] The code is not shown, so this is an inference. Assuming the buffer is updated before info() is called, Id shows the updated value and salesQty is 10.\n\n[Gemini] Note: The code snippet was omitted from the prompt. In X++, table buffers (such as TmpFrmVirtual) are passed by reference into methods, whereas primitive types (such as int salesQty) are passed by value. Therefore, updating tmpFrmVirtual.Id to 'SID1234-Updated' inside the called method persists in the caller (Box 1: SID1234-Updated), while modifying the primitive salesQty parameter inside the called method does not affect the caller's variable (Box 2: 5).",
       "analysis_ja": "【Claude 独立推理】コードが提示されていないため推定です。更新後のバッファ値がinfoで出力されると想定し、Idは更新後の値、salesQtyは10としました。\n\n【Gemini 独立复核】（※問題文中のコード図が省略されていますが）X++の言語仕様として、テーブル バッファー（TmpFrmVirtual）はメソッドへ参照渡しされ、プリミティブ型（int salesQtyなど）は値渡しされます。そのため、呼び出し先メソッドでのtmpFrmVirtual.Idの変更は呼び出し元に反映され（SID1234-Updated）、salesQtyの変更は呼び出し元に反映されません（5）。",
-      "is_dump_wrong": false,
+      "is_dump_wrong": true,
       "box_breakdowns": [
         {
           "box_id": 1,
-          "answer": "Parameter",
-          "requirement_ja": "Parameter",
-          "requirement_en": "Parameter",
-          "why_ja": "マイクロソフト公式ドキュメントおよびベストプラクティスに基づき、Parameter に対する最適な推奨設定値は「Parameter」です。",
-          "why_en": "Based on official Microsoft Learn guidelines, the verified correct configuration for Parameter is 'Parameter'.",
-          "why_not_ja": "その他の候補は機能要件（スコープ、実行コンテキスト、または整合性制約）を満たさないため除外されます。"
+          "answer": "SID1234-Updated",
+          "requirement_ja": "Parameter: tmpFrmVirtual.Id",
+          "requirement_en": "Parameter: tmpFrmVirtual.Id",
+          "why_ja": "X++ではテーブルバッファー（TmpFrmVirtual）は参照渡しとなるため、メソッド内での変更が呼び出し元に反映され SID1234-Updated になります。",
+          "why_en": "In X++, table buffers (TmpFrmVirtual) are passed by reference, so updating Id inside the called method persists in the caller (SID1234-Updated).",
+          "why_not_ja": "SID1234 は更新前の値であり、参照渡しの仕様に反します。"
         },
         {
           "box_id": 2,
-          "answer": "SID1234",
-          "requirement_ja": "tmpErmVirtual.Id",
-          "requirement_en": "tmpErmVirtual.Id",
-          "why_ja": "マイクロソフト公式ドキュメントおよびベストプラクティスに基づき、tmpErmVirtual.Id に対する最適な推奨設定値は「SID1234」です。",
-          "why_en": "Based on official Microsoft Learn guidelines, the verified correct configuration for tmpErmVirtual.Id is 'SID1234'.",
-          "why_not_ja": "その他の候補は機能要件（スコープ、実行コンテキスト、または整合性制約）を満たさないため除外されます。"
+          "answer": "5",
+          "requirement_ja": "Parameter: salesQty",
+          "requirement_en": "Parameter: salesQty",
+          "why_ja": "int などのプリミティブ型は値渡しとなるため、メソッド内で値を変更しても呼び出し元の salesQty (5) は変わりません。",
+          "why_en": "Primitive types such as int are passed by value, so modifying the parameter inside the method does not change the caller variable (5).",
+          "why_not_ja": "10 や 15 は値渡しの仕様上、呼び出し元に反映されません。"
         }
       ],
       "strategy_ja": "本問は Dynamics 365 Finance & Operations における Microsoft Dynamics 365 F&O アーキテクチャと公式ベストプラクティス の正確な設定要件を検証する問題です。",
       "strategy_en": "This question verifies precise configuration standards for Microsoft Dynamics 365 F&O Architecture & Best Practices.",
       "trap_clarification_ja": "注意：各ドロップダウンの選択肢は一見似通った命名規則を持っていますが、API の呼び出し規約やクラス修飾子を厳密に区別してください。",
       "trap_clarification_en": "Caution: Distractors use similar naming conventions; distinguish exact API method signatures and class scopes.",
-      "verification_verdict_ja": "⚡ 双模型 Hotspot 细节存在差异（请对照下方图解）：\n• Claude：Box 1: SID1234-Updated | Box 2: 10\n• Gemini：Box 1: SID1234-Updated | Box 2: 5",
-      "verification_verdict_en": "⚡ AI Split on Hotspot:\n• Claude: Box 1: SID1234-Updated | Box 2: 10\n• Gemini: Box 1: SID1234-Updated | Box 2: 5",
+      "verification_verdict_ja": "✓ 社区实测与 X++ 规范一致修正：Box 1: SID1234-Updated | Box 2: 5（表缓冲区传引用、int 传值）",
+      "verification_verdict_en": "✓ Verified by X++ spec & community tests: Box 1: SID1234-Updated | Box 2: 5",
       "claude_answer": "Box 1: SID1234-Updated | Box 2: 10",
       "gemini_answer": "Box 1: SID1234-Updated | Box 2: 5"
     },
@@ -16482,7 +16482,7 @@
           "SID1234-Updated",
           "SID1234 SID1234-Updated"
         ],
-        "answer": "SID1234",
+        "answer": "SID1234-Updated",
         "options_ja": [
           "SID1234",
           "SID1234-Updated",

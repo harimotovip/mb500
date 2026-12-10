@@ -1,5 +1,5 @@
-// Service Worker for MB-500 Offline Quiz Tool - v76 (Fix ID 131 -> Date | Int matching t3_q65_2.png & MS Learn)
-const CACHE_NAME = 'mb500-cache-v76';
+// Service Worker for MB-500 Offline Quiz Tool - v77 (Fix ID 158 -> SID1234-Updated | 5)
+const CACHE_NAME = 'mb500-cache-v77';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
