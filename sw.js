@@ -1,5 +1,5 @@
-// Service Worker for MB-500 Offline Quiz Tool - v74 (Clean contradictory explanation text on ID 55 and 6 drag_drops)
-const CACHE_NAME = 'mb500-cache-v74';
+// Service Worker for MB-500 Offline Quiz Tool - v75 (Fix ID 62 Step 3 -> Release branch & clean analysis)
+const CACHE_NAME = 'mb500-cache-v75';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
